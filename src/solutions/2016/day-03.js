@@ -19,7 +19,7 @@ const { split } = require('../util');
  * same way as we did in part one.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const triangles = split(input, '\n')
@@ -35,7 +35,7 @@ module.exports = input => {
  * representing the lengths of the sides of a potential triangle, returns
  * the number of valid triangles in the array.
  *
- * @param {Array} triangles - the array of potential triangles
+ * @param {[ number, number, number ][]} triangles - the array of potential triangles
  * @returns {number} - how many valid triangles are in the array
  */
 const countValidTriangles = triangles => triangles.reduce((count, triangle) => {
@@ -46,7 +46,7 @@ const countValidTriangles = triangles => triangles.reduce((count, triangle) => {
  * Given the lengths of the sides of a potential triangle, returns whether the
  * triangle is valid.
  *
- * @param {Array} sides - the lengths of the sides of a potential triangle
+ * @param {[ number, number, number ]} sides - the lengths of the sides of a potential triangle
  * @returns {boolean} - whether the triangle is valid
  */
 const isValidTriangle = sides => {
@@ -60,7 +60,7 @@ const isValidTriangle = sides => {
  * to bottom-right diagonal. This results in the triangles arranged as describe
  * in part two to be flipped so that they now occupy rows.
  *
- * @param {Array} triangles - the array of possible triangles to rearrange
+ * @param {[ number, number, number ][]} triangles - the array of possible triangles to rearrange
  */
 const rearrangeTriangles = triangles => {
   for (let i = 0; i < triangles.length; i += 3) {
@@ -73,7 +73,7 @@ const rearrangeTriangles = triangles => {
 /**
  * Swaps two elements in the given two-dimensional array.
  *
- * @param {Array} triangles - the two-dimensional array
+ * @param {[ number, number, number ][]} triangles - the two-dimensional array
  * @param {number} r0 - the row of the first element
  * @param {number} c0 - the column of the first element
  * @param {number} r1 - the row of the second element

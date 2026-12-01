@@ -91,7 +91,7 @@ class PriorityQueue {
    * Dequeues all elements from this `PriorityQueue` and returns them in an array in the order they
    * were dequeued.
    *
-   * @returns {Array} - the dequeued elements
+   * @returns {any[]} - the dequeued elements
    */
   dequeueAll() {
     const dequeued = [];

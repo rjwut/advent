@@ -83,7 +83,7 @@ const DEFAULT_OPTIONS = {
  * The answer to part two is the value stored in `time` when the loop ends.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, options) => {
   options = {

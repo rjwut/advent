@@ -70,7 +70,7 @@ const { split } = require('../util');
  *     part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const tiles = parse(input);

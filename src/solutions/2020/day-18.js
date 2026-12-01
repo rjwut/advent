@@ -123,7 +123,7 @@ const ORDER_OF_OPERATIONS = [
  * input line.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const tokenLists = parse(input);

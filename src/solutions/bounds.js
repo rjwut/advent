@@ -12,7 +12,7 @@ class Bounds {
    * Returns whether the given coordinates are within the bounds. If no
    * coordinates have been `put()` into the bounds, this will return `false`.
    *
-   * @param {Array} coords - the coordinates to check
+   * @param {number[]} coords - the coordinates to check
    * @returns {boolean} - whether the coordinates are within the bounds
    * @throws {Error} - if there is a dimension count mismatch
    */
@@ -33,7 +33,7 @@ class Bounds {
    * bounds. The point may be inside or outside the bounds. If no bounds have
    * been set, this will return `Infinity`.
    *
-   * @param {Array} coords - the coordinates to check
+   * @param {number[]} coords - the coordinates to check
    * @returns {number} - the distance between the given coordinates and the
    * edge of the bounds
    * @throws {Error} - if there is a dimension count mismatch
@@ -58,7 +58,7 @@ class Bounds {
    * Extends the bounds to include the given coordinates. The bounds expansion
    * cannot be reversed.
    *
-   * @param {Array} coords - the coordinates to include
+   * @param {number[]} coords - the coordinates to include
    * @throws {Error} - if there is a dimension count mismatch
    */
   put(coords) {
@@ -160,7 +160,7 @@ class Bounds {
    * represents one dimension, and is an object with `min` and `max`
    * properties, describing the extent of the bounds in that dimension.
    *
-   * @returns {Array} - the bounds description
+   * @returns {number[]} - the bounds description
    * @throws {Error} - if no bounds have been set
    */
   toArray() {
@@ -174,7 +174,7 @@ class Bounds {
   /**
    * Asserts that the given coordinates have the correct number of dimensions.
    *
-   * @param {Array} coords - the coordinates to check
+   * @param {number[]} coords - the coordinates to check
    */
   #assertDimensions(coords) {
     if (coords.length !== this.#bounds.length) {
@@ -185,8 +185,8 @@ class Bounds {
   /**
    * Ensures that the `dimensions` option for `forEach()` is valid.
    *
-   * @param {Array} dimensions - the dimensions to check
-   * @returns {Array} - the dimensions to use if `dimensions` is `undefined`
+   * @param {number[]} dimensions - the dimensions to check
+   * @returns {number[]} - the dimensions to use if `dimensions` is `undefined`
    * @throws {Error} - if it's invalid
    */
   #assertValidForEachDimensions(dimensions) {

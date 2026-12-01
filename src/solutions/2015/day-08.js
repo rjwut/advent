@@ -15,7 +15,7 @@ const HEX_ESCAPE_REGEXP = /\\x([0-9a-f]{2})/g;
  *   be needed.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const lines = split(input);
@@ -30,7 +30,7 @@ module.exports = input => {
 /**
  * Counts the number of characters used by all the given strings.
  *
- * @param {Array<string>} lines - the lines whose characters should be counted
+ * @param {string[]} lines - the lines whose characters should be counted
  * @returns {number} - the number of characters
  */
 const countChars = lines => lines.reduce((count, line) => count + line.length, 0);

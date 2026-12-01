@@ -12,7 +12,7 @@ const DIVISOR = 33554393;
  * I got to the target cell.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const [ tr, tc ] = input.match(REGEXP)

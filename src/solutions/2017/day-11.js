@@ -46,7 +46,7 @@ const DELTAS = {
  * the largest distance as the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const path = input.trim().split(',');
@@ -64,7 +64,7 @@ module.exports = input => {
  * Computes the "hexagonal Manhattan distance" from the given hexagonal
  * coordinates to the origin.
  *
- * @param {Array} coords - the coordinates
+ * @param {number[]} coords - the coordinates
  * @returns {number} - the distance
  */
 const distance = coords => coords.reduce((sum, coord) => sum + Math.abs(coord), 0) / 2;

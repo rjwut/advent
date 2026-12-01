@@ -45,7 +45,7 @@ const NETWORK_SIZE = 50;
  * 4. Go back to step 1 of the network loop.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   return [ part1, part2 ].map(fn => fn(input));

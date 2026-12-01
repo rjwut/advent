@@ -96,7 +96,7 @@ const BAG = new CubeSet('12 red, 13 green, 14 blue');
  * 5. Sum the `power` property of all games. This is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const games = split(input).map(line => new CubeSet(line));

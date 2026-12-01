@@ -50,7 +50,7 @@ const { split } = require('../util');
  * @param {string} input - the puzzle input
  * @param {number} [preambleSize] - how many numbers are in the preamble
  *   (defaults to 25)
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, preambleSize = 25) => {
   input = split(input, { parseInt: true });

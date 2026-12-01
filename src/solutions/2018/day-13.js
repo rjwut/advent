@@ -137,7 +137,7 @@ const POSITION_SORT = (a, b) => a.y === b.y ? a.x - b.x : a.y - b.y;
  * if there are no surviving carts.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const simulation = parse(input);

@@ -14,7 +14,7 @@ const { split } = require('../util');
  * scores for the first and last boards in the array.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { numbers, boards } = parse(input);

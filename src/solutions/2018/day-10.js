@@ -34,7 +34,7 @@ const INPUT_REGEXP = /^position=<\s?(?<x>-?\d+),\s+(?<y>-?\d+)> velocity=<\s?(?<
  * step of the simulation.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async input => {
   const startPoints = match(

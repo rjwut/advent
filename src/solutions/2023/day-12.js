@@ -182,7 +182,7 @@ const { add } = require('../math2');
  * branches, so that is our answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const foldedSprings = parse(input);
@@ -200,7 +200,7 @@ module.exports = input => {
  * Counts all spring configurations that match the given pattern and rules.
  *
  * @param {string} pattern - the pattern to match
- * @param {Array<number>} rules - the number of consecutive damaged springs in each group
+ * @param {number[]} rules - the number of consecutive damaged springs in each group
  * @returns {number} - the number of configurations that match
  */
 const countPermutations = (pattern, rules) => {
@@ -312,7 +312,7 @@ const countPermutations = (pattern, rules) => {
  * - `rules: Array<number>` - the number of consecutive damaged springs in each group
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Object>} - the parsed input
+ * @returns {Object[]} - the parsed input
  */
 const parse = input => {
   return split(input).map(line => {
@@ -325,8 +325,8 @@ const parse = input => {
 /**
  * Performs the unfold operation for part two.
  *
- * @param {Array<Object>} springs - the folded springs, as returned by `parse()`
- * @returns {Array<Object>} - the unfolded springs
+ * @param {Object[]} springs - the folded springs, as returned by `parse()`
+ * @returns {Object[]} - the unfolded springs
  */
 const unfold = springs => springs.map(({ pattern, rules }) => {
   const newPattern = new Array(5).fill(pattern).join('?');

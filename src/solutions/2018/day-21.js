@@ -70,7 +70,7 @@ const ElfcodeVm = require('./elfcode');
  * increase the likelihood of my solution not working for other inputs.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const vm = new ElfcodeVm();

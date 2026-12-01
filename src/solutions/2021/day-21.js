@@ -91,7 +91,7 @@ const UNIVERSE_SPLITS = [
  * 3. Replace the current game states `Map` with the new one.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const positions = parse(input);

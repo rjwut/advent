@@ -67,7 +67,7 @@ const REPEAT_TIMES = 10_000;
  * The output after two phases is `0438`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part, phases = 100) => {
   input = input.trim();

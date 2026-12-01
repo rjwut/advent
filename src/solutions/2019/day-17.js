@@ -27,7 +27,7 @@ const SEGMENTS = /(?:L|R),\d+/g;
  * - Running the robot: `runRobot()`
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const firstChar = input.charAt(0);
@@ -405,7 +405,7 @@ const iterateGrid = (grid, fn) => {
  * - The corresponding `DIRECTION` index
  *
  * @param {Array} grid - the scaffold map
- * @param {Array} coords - the coordinates of the cells whose neighbors should
+ * @param {number[]} coords - the coordinates of the cells whose neighbors should
  * be iterated
  * @param {Function} fn - the callback function
  */

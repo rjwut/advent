@@ -51,7 +51,7 @@ const DENOMINATOR = 17_161;
  * puzzle text to compute the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, steps) => {
   const grid = new SimpleGrid({ data: input });

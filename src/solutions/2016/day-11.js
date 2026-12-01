@@ -132,7 +132,7 @@ const DIRECTIONS = [ -1, 1 ];
  * are encapsulated in a separate module, `day-11.state.js`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, onlyPart1) => {
   const { state, objectCount } = parse(input);

@@ -85,7 +85,7 @@ const TARGET_AREA_REGEXP = /^target area: x=(?<x0>-?\d+)\.\.(?<x1>-?\d+), y=(?<y
  * the last one we simulate is valid for that axis.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const target = parse(input.trim());
@@ -112,7 +112,7 @@ const parse = input => {
  * Computes the answers to both parts of the puzzle.
  *
  * @param {Object} target - the target area
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const compute = target => {
   // Compute velocity ranges

@@ -14,7 +14,7 @@ const INSTRUCTION_REGEXP = /(?<op>mul|do|don't)\((?:(?<a>\d+),(?<b>\d+))?\)/g;
  * operands was added to both answers; otherwise, only the answer for part one.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const answers = [ 0, 0 ];

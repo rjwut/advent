@@ -44,7 +44,7 @@ const REGISTER_REGEXP = /^Register (?<reg>.): (?<value>\d+)$/gm;
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part of the puzzle to solve (defaults to both)
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const { program, registers } = parse(input);

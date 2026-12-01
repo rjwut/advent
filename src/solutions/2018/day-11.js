@@ -36,7 +36,7 @@ const TABLE_SIZE = 300;
  *    Concatenate its coordinates and size to get the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, coords, size = 1) => {
   const serial = parseInt(input.trim(), 10);

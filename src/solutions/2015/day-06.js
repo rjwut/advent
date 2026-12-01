@@ -32,7 +32,7 @@ const OPERATIONS = [
  * then sum the grid values.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const instructions = match(input, REGEXP, {
@@ -52,7 +52,7 @@ module.exports = input => {
  * `x1`, `y1`). The `operations` object allows you to look up a function that
  * will perform an operation using its name as the lookup key.
  *
- * @param {Array<Object>} instructions - the instruction objects
+ * @param {Object[]} instructions - the instruction objects
  * @param {Object} operations - the operations dictionary to use 
  * @returns 
  */

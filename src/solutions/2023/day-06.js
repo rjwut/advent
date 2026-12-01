@@ -43,7 +43,7 @@ const FORMATTERS = [
  * We can solve for part two simply by removing all space characters from the input before parsing.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => FORMATTERS.map(format => {
   const races = parse(format(input));
@@ -54,7 +54,7 @@ module.exports = input => FORMATTERS.map(format => {
  * Parses the race data out of the input.
  *
  * @param {string} input - the input
- * @returns {Array<Race>} - the parsed `Race` objects
+ * @returns {Race[]} - the parsed `Race` objects
  */
 const parse = input => {
   const [ times, distances ] = split(input)

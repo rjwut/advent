@@ -87,7 +87,7 @@ const Warehouse2 = require('./day-15.warehouse2');
  * `[` instead of `O`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   return [ Warehouse1, Warehouse2 ].map(Warehouse => {

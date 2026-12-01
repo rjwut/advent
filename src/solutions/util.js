@@ -8,8 +8,8 @@ const Util = {
    * Determines whether the two given arrays are equal (have the same lengths and
    * equal elements at each index).
    *
-   * @param {Array} a - the first array
-   * @param {Array} b - the second array
+   * @param {any[]} a - the first array
+   * @param {any[]} b - the second array
    * @returns {boolean} - `true` if they're equal; `false` otherwise
    */
   arraysEqual: (a, b) => a.length === b.length &&
@@ -21,8 +21,8 @@ const Util = {
    *
    * @param {number} width - the width of the new grid
    * @param {number} height - the height of the new grid
-   * @param {*} [fill] - the value with which to populate each cell
-   * @returns {Array} - the new grid
+   * @param {any} [fill] - the value with which to populate each cell
+   * @returns {any[][]} - the new grid
    */
   grid: (width, height, fill) => {
     const grid = Array.from(
@@ -97,7 +97,7 @@ const Util = {
    * @param {string} string - the string to parse
    * @param {RegExp} regexp - the regular expression to use to extract records
    * @param {Function|Object} [coerce] - the coercion functions to use, if any
-   * @returns {Array<Object>} - the extracted records
+   * @returns {Object[]} - the extracted records
    */
   match: (string, regexp, coerce = {}) => {
     if (!regexp.global) {
@@ -149,7 +149,7 @@ const Util = {
    *
    * @param {string} input - the input string
    * @param {Object} options - the options object
-   * @returns {Array<Array<string|number>>} - the two-dimensional array
+   * @returns {string[][]|number[][]} - the two-dimensional array
    */
   parseGrid: (input, options = {}) => {
     input = input.replaceAll('\r', '');
@@ -183,8 +183,8 @@ const Util = {
    * ]
    * ```
    *
-   * @param {Array} elements - the elements to permute
-   * @returns {Array<Array>} - the permutations
+   * @param {any[]} elements - the elements to permute
+   * @returns {any[][]} - the permutations
    */
   permute: elements => {
     const permutations = [];
@@ -208,7 +208,7 @@ const Util = {
    *
    * @param {string} input - the input string to be split
    * @param {Object} options
-   * @returns {Array} - the processed tokens
+   * @returns {string[]} - the processed tokens
    */
   split: (input, options) => {
     options = {
@@ -255,11 +255,11 @@ const Util = {
 /**
  * Recursive internal implementation for `permute()`.
  *
- * @param {Array} selected - the elements selected so far for the current
+ * @param {any[]} selected - the elements selected so far for the current
  * permutation branch
- * @param {Array} remaining - the elements not yet selected for the current
+ * @param {any[]} remaining - the elements not yet selected for the current
  * permutation branch
- * @param {Array<Array>} permutations - the permutations found so far
+ * @param {any[][]} permutations - the permutations found so far
  */
 const permuteInternal = (selected, remaining, permutations) => {
   remaining.forEach((element, i) => {

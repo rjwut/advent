@@ -25,7 +25,7 @@ const STATE_REGEXP = /If the current value is \d:\s+- Write the value (?<write>\
  * `Tape`'s checksum is the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const rules = parse(input);

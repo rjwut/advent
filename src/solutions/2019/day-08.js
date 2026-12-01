@@ -26,7 +26,7 @@ const DEFAULT_HEIGHT = 6;
  * the `ocr` module to get the result.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async (input, part, width = DEFAULT_WIDTH, height = DEFAULT_HEIGHT) => {
   const data = parse(input, width, height);

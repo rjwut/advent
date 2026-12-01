@@ -28,7 +28,7 @@ const PART_REGEXP = /^{x=(?<x>\d+),m=(?<m>\d+),a=(?<a>\d+),s=(?<s>\d+)}$/gm;
  * to get the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { manager, parts } = parse(input);
@@ -59,7 +59,7 @@ class WorkflowManager {
   /**
    * Builds the `Workflow` objects from the input match records.
    *
-   * @param {Array<Object>} records - the `RegExp` match records corresponding to the workflows
+   * @param {Object[]} records - the `RegExp` match records corresponding to the workflows
    */
   constructor(records) {
     this.#workflows = new Map();
@@ -74,7 +74,7 @@ class WorkflowManager {
    * accepted or rejected; this filters the parts list down to those that are accepted, then sums
    * all the values of the accepted parts.
    *
-   * @param {Array<Object>} parts - the parts to sort
+   * @param {Object[]} parts - the parts to sort
    * @returns {number} - the answer to part one
    */
   sortParts(parts) {
@@ -188,7 +188,7 @@ class Workflow {
    *   to another `Workflow`; otherwise, `accepted` will be present instead.
    *
    * @param {FieldRanges} ranges - the part field ranges for the current state
-   * @returns {Array<Object>} - the next states to pursue in the tree search
+   * @returns {Object[]} - the next states to pursue in the tree search
    */
   nextStates(ranges) {
     let nextStates = [];
@@ -276,7 +276,7 @@ class Rule {
    *   to another `Workflow`; otherwise, `accepted` will be present instead.
    *
    * @param {FieldRanges} ranges - the part field ranges for the current state
-   * @returns {Array<Object>} - the next states to pursue in the tree search
+   * @returns {Object[]} - the next states to pursue in the tree search
    */
   nextStates(ranges) {
     const states = [];

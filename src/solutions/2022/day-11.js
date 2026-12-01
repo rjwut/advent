@@ -30,7 +30,7 @@ const MONKEY_SORT = (m1, m2) => m2.inspectCount - m1.inspectCount;
  * the input for part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => ROUNDS.map(rounds => run(input, rounds));
 
@@ -85,7 +85,7 @@ const run = (input, rounds) => {
  * - `ifFalse` (`number`): The index of the recipient monkey if worry isn't divisible by `divisor`
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Object>} - the monkey objects
+ * @returns {Object[]} - the monkey objects
  */
 const parse = input => match(input, MONKEY_REGEXP, {
   items: str => str.split(', ').map(Number),

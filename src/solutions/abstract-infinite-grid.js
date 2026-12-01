@@ -62,7 +62,7 @@ class AbstractInfiniteGrid {
   /**
    * Returns the value of the given coordinates in the grid.
    *
-   * @param {Array} coords - the coordinates of the value to return
+   * @param {number[]} coords - the coordinates of the value to return
    * @returns {*} - the value
    * @throws {Error} - if there is a dimension count mismatch
    */
@@ -76,7 +76,7 @@ class AbstractInfiniteGrid {
    * grid's bounds if required. Note that expansion of the bounds can't be
    * reversed.
    *
-   * @param {Array} coords - the coordinates of the value to store
+   * @param {number[]} coords - the coordinates of the value to store
    * @param {boolean} value - the value to store
    * @throws {Error} - if there is a dimension count mismatch
    */
@@ -95,7 +95,7 @@ class AbstractInfiniteGrid {
    * represents one dimension, and is an object with `min` and `max`
    * properties, describing the extent of the bounds in that dimension.
    *
-   * @returns {Array} - an array describing the current bounds
+   * @returns {number[]} - an array describing the current bounds
    * @throws {Error} - if there are no elements in the grid
    */
   getBounds() {
@@ -107,7 +107,7 @@ class AbstractInfiniteGrid {
    * If no elements have been `put()` into the grid, this will return `false`
    * (because all coordinates are out of bounds).
    *
-   * @param {Array} coords - the coordinates to check
+   * @param {number[]} coords - the coordinates to check
    * @returns {boolean} - whether the coordinates are within the bounds of the
    * grid
    */
@@ -162,7 +162,7 @@ class AbstractInfiniteGrid {
    * The indicated cells will be iterated, even if they lie outside the grid's
    * bounds, and even if no elements have been inserted into the grid at all.
    *
-   * @param {Array} coords - the coordinates at the center of the iterated
+   * @param {number[]} coords - the coordinates at the center of the iterated
    * space
    * @param {Function} callback - the function to invoke for each cell
    * @param {number} [distance=1] - the number of cells in each direction which
@@ -256,7 +256,7 @@ class AbstractInfiniteGrid {
    * dimensions in the grid. No `Error` is thrown if the grid's dimensions
    * haven't yet been set.
    *
-   * @param {Array} coords - the coordinates to check
+   * @param {number[]} coords - the coordinates to check
    */
   #assertDimensions(coords) {
     if (this.#bounds.dimensions !== undefined && coords.length !== this.#bounds.dimensions) {
@@ -271,8 +271,8 @@ class AbstractInfiniteGrid {
    * array, that array is returned; otherwise, a new array is returned with the
    * first two dimensions set to `null` and the rest set to `0`.
    *
-   * @param {Array} dimensions - the dimensions to check
-   * @returns {Array} - the dimensions
+   * @param {number[]} dimensions - the dimensions to check
+   * @returns {number[]} - the dimensions
    */
   #assertValidToStringDimensions(dimensions) {
     if (dimensions === undefined) {

@@ -14,7 +14,7 @@ const { add } = require('../math2');
  * whether `range1` contains either endpoint of `range2`, or if `range2` contains `range1`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const pairs = parse(input);
@@ -25,7 +25,7 @@ module.exports = input => {
  * Parses the input into an array of `Range` pairs.
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Array<Range>>} - the `Range` pairs
+ * @returns {Range[][]} - the `Range` pairs
  */
 const parse = input => split(input).map(
   line => line.split(',').map(str => new Range(str))
@@ -34,7 +34,7 @@ const parse = input => split(input).map(
 /**
  * Returns the number of pairs where one `Range` completely contains the other.
  *
- * @param {Array<Array<Range>>} pairs - the `Range` pairs
+ * @param {Range[][]} pairs - the `Range` pairs
  * @returns {number} - how many pairs exist where one `Range` contains the other
  */
 const countContainingPairs = pairs => add(pairs.map(
@@ -44,7 +44,7 @@ const countContainingPairs = pairs => add(pairs.map(
 /**
  * Returns the number of overlapping `Range` pairs.
  *
- * @param {Array<Array<Range>>} pairs - the `Range` pairs
+ * @param {Range[][]} pairs - the `Range` pairs
  * @returns {number} - how many pairs overlap
  */
 const countOverlappingPairs = pairs => add(pairs.map(

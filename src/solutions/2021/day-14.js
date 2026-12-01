@@ -19,7 +19,7 @@ const { split } = require('../util');
  * element in the pair, and subtract one for the first element.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => run(parse(input));
 
@@ -45,7 +45,7 @@ const parse = input => {
  *
  * @param {string} param.template - the polymer template
  * @param {Object} param.rules - the rules for element insertion
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const run = ({ template, rules }) => {
   let answers = [];

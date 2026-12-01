@@ -50,7 +50,7 @@ const DIRECTIONS = [
  * 5. When all iteration is complete, the value of `cheatCount` is our answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, minCheatThreshold = 100) => {
   const grid = new SimpleGrid({ data: input });

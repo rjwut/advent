@@ -108,7 +108,7 @@ const FIELD_VALIDATORS = [
  * is a string and passes the given regular expression, and use that for both.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
  module.exports = input => {
   input = readPassportData(input);

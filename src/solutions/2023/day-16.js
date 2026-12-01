@@ -79,7 +79,7 @@ Direction.LEFT.symbols = {
  * know that light beam has gone into a loop and I can stop following it.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const contraption = new Contraption(input);

@@ -13,7 +13,7 @@ const INTEGERS_REGEXP = /\d+/g;
  * number that wasn't present in the right list.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   // Extract the integers from the input and split them into two lists.

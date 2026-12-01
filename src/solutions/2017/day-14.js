@@ -39,7 +39,7 @@ const GRID_SIZE = 128;
  * have been assigned had there been another region is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = input.trim();
@@ -61,7 +61,7 @@ module.exports = input => {
    *
    * @param {number} i - the index of the grid cell whose neighbors you want to
    * find
-   * @returns {Array} - the neighbors' indexes
+   * @returns {number[]} - the neighbors' indexes
    */
   const getAdjacent = i => {
     const adjacent = [];

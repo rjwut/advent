@@ -20,7 +20,7 @@ const LETTERS_BY_VALUE = ' abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
  * scores (by looking up their indexes in `LETTERS_BY_VALUE`) and summed.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const sacks = split(input);
@@ -34,8 +34,8 @@ module.exports = input => {
 /**
  * Splits each sack into two parts.
  *
- * @param {Array<string>} sacks - the strings representing the contents of the sacks
- * @returns {Array<Array<string>} - the split sacks
+ * @param {string[]} sacks - the strings representing the contents of the sacks
+ * @returns {string[][]} - the split sacks
  */
 const group1 = sacks => sacks.map(sack => {
   const halfPos = sack.length / 2;
@@ -48,8 +48,8 @@ const group1 = sacks => sacks.map(sack => {
 /**
  * Groups the sacks into groups of three.
  *
- * @param {Array<string>} sacks - the strings representing the contents of the sacks
- * @returns {Array<Array<string>} - the groups
+ * @param {string[]} sacks - the strings representing the contents of the sacks
+ * @returns {string[][]} - the split sacks
  */
 const group2 = sacks => {
   const groups = [];
@@ -68,15 +68,15 @@ const group2 = sacks => {
 /**
  * Finds the common letter for each of the given groups of strings.
  *
- * @param {Array<Array<string>>} groups - the groups
- * @returns {Array<string>} - the common letters
+ * @param {string[][]} groups - the groups
+ * @returns {string[]} - the common letters
  */
 const findCommonLettersForGroups = groups => groups.map(findCommonLetterInGroup);
 
 /**
  * Finds the common letter for the given group of strings.
  *
- * @param {Array<string>} group - the group of strings
+ * @param {string[]} group - the group of strings
  * @returns {string} - the common letter
  */
 const findCommonLetterInGroup = group => {
@@ -104,7 +104,7 @@ const intersection = (set1, set2) => new Set(
 /**
  * Computes the score for the given letters.
  *
- * @param {Array<string>} arr - the letters to score
+ * @param {string[]} arr - the letters to score
  * @returns {number} - the score
  */
 const score = arr => {

@@ -32,7 +32,7 @@ const ROW_CHARS = Math.log2(ROW_COUNT);
  * statement.) This leaves only one seat: ours!
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input).map(decode);

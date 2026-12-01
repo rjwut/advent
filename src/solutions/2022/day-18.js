@@ -39,7 +39,7 @@ const DIRECTIONS = [
  * When the queue is empty, the surface area value is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { grid, surfaceArea } = buildDroplet(input);

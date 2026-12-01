@@ -41,7 +41,7 @@ const GROUP_SORT = (g1, g2) => {
  *    its quantum entanglement value is the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const weights = split(input, { parseInt: true }).reverse();
@@ -58,10 +58,10 @@ module.exports = input => {
  * Finds all possible groups of packages whose combined weights equal
  * `groupWeight`.
  *
- * @param {Array<number>} weights - the weights of the packages, in descending
+ * @param {number[]} weights - the weights of the packages, in descending
  * order
  * @param {number} groupWeight - the target group weight
- * @returns {Array<Group>} - the possible groups
+ * @returns {Group[]} - the possible groups
  */
 const findGroups = (weights, groupWeight) => {
   const groups = [];
@@ -98,7 +98,7 @@ const findGroups = (weights, groupWeight) => {
  * then recursing until `groupCount` groups are selected. If this is
  * successful, the selected group in the outermost loop is Santa's compartment.
  *
- * @param {Array<Group>} groups - the possible groups
+ * @param {Group[]} groups - the possible groups
  * @param {number} groupCount - the target number of groups
  * @returns {Group} - Santa's compartment (or one of the other compartments in
  * recursions)
@@ -125,7 +125,7 @@ class Group {
   /**
    * Creates a new `Group` containing the packages that have the named weights.
    *
-   * @param {Array<number>} weights - the package weights
+   * @param {number[]} weights - the package weights
    */
   constructor(weights) {
     this.#weights = weights;

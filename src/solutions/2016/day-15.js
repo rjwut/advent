@@ -36,7 +36,7 @@ const DISC_REGEXP = /Disc #(?<number>\d+) has (?<positions>\d+) positions; at ti
  * again.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const discs = parse(input);
@@ -53,7 +53,7 @@ module.exports = input => {
 /**
  * Computes the correct time to drop the ball for the given discs.
  *
- * @param {Array} discs - the discs in the machine
+ * @param {Object[]} discs - the discs in the machine
  * @returns {number} - the correct time index
  */
 const computeDropTime = discs => {
@@ -85,7 +85,7 @@ const computeDropTime = discs => {
  * - `start` (number): the starting position of the disc
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the parsed discs
+ * @returns {Object[]} - the parsed discs
  */
 const parse = input => match(input, DISC_REGEXP, {
   number: Number,

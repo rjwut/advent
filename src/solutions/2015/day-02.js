@@ -10,13 +10,13 @@ const NUMERIC_SORT = (a, b) => a - b;
  * simply sort the dimensions by size so that the ones at indexes `0` and `1`
  * are the smallest. The amount of paper used for a box (assuming the
  * dimensions from smallest to largest are called `l`, `w`, and `h`) is:
- * 
+ *
  * ```
  * 3 * l * w + 2 * w * h + 2 * h * l
  * ```
- * 
+ *
  * ...while the amount of ribbon is:
- * 
+ *
  * ```
  * 2 * l + 2 * w + l * w * h
  * ```
@@ -24,7 +24,7 @@ const NUMERIC_SORT = (a, b) => a - b;
  * Add them up for each box to get the answers.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => compute(parse(input));
 
@@ -32,7 +32,7 @@ module.exports = input => compute(parse(input));
  * Parses the box dimensions.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - a two-dimensional array of box dimensions
+ * @returns {number[][]} - a two-dimensional array of box dimensions
  */
 const parse = input => split(input)
   .map(line => line.split('x').map(Number).sort(NUMERIC_SORT));
@@ -40,8 +40,8 @@ const parse = input => split(input)
 /**
  * Computes the paper and ribbon requirements.
  *
- * @param {Array} boxen - the box dimensions array
- * @returns {Array} - the puzzle answers
+ * @param {number[][]} boxen - the box dimensions array
+ * @returns {any[]} - the puzzle answers
  */
 const compute = boxen => {
   const result = boxen.map(([ l, w, h ]) => ({

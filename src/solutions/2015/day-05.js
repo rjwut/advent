@@ -36,7 +36,7 @@ const PART1_NAUGHTY_PAIRS = {
  * iterating without fulfilling both rules, it's naughty.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const lines = split(input);

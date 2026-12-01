@@ -31,7 +31,7 @@ const REGION_REGEXP = /^(?<width>\d+)x(?<height>\d+): (?<shapeCounts>(?:\d+ )+\d
  * Anyway, so there's no test case for this, since it wouldn't work. Grr.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const regions = parse(input);

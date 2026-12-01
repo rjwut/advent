@@ -10,7 +10,7 @@ const intcode = require('./intcode/ascii');
  * raw Intcode output and an ASCII-encoded version.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => [ part1, part2 ].map(fn => fn(input));
 

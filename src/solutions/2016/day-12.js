@@ -8,7 +8,7 @@ const AssembunnyVm = require('./assembunny');
  * class for details.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   return [ 0, 1 ].map(initValue => {

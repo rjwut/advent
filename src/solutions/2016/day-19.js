@@ -17,7 +17,7 @@
  * [point you at their article](https://github.polettix.it/ETOOBUSY/2021/01/25/aoc2016-19-halving-josephus/).
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const n = parseInt(input.trim(), 10);

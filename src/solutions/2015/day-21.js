@@ -26,7 +26,7 @@ const RINGS = [
 ];
 const RING_COMBINATIONS = (() => {
   const combinations = [ [ RINGS[0], RINGS[0] ] ];
-  
+
   const max = RINGS.length - 1;
 
   for (let i = 0; i < max; i++) {
@@ -54,7 +54,7 @@ const PARTS = [
  * # [Advent of Code 2015 Day 21](https://adventofcode.com/2015/day/21)
  *
  * The steps to solve both parts are:
- * 
+ *
  * 1. Parse the input to get the boss's beginning stats.
  * 2. Generate a list of all possible permutations of gear.
  * 3. Iterate the gear permutations:
@@ -129,7 +129,7 @@ const PARTS = [
  * evaluated, I simply return the costs of the best results.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solver = input => {
   const boss = parse(input);
@@ -165,7 +165,7 @@ const parse = input => Object.fromEntries(
  * is an array containing the items the player is wearing. Each item is
  * represented by an array of attribute deltas applied by that item.
  *
- * @param {Array<Array>} gear - the gear the player is wearing
+ * @param {Object[][]} gear - the gear the player is wearing
  * @returns {Object} - the player's stats
  */
 const equip = gear => gear.reduce((stats, item) => {
@@ -178,7 +178,7 @@ const equip = gear => gear.reduce((stats, item) => {
 /**
  * Produces an iterator for all possible permutations of gear.
  *
- * @returns {Iterator<Array<Array>>} - the gear permutation iterator
+ * @returns {Iterator<Object[][]>} - the gear permutation iterator
  */
 function* buildGearPermutationIterator() {
   for (const weapon of WEAPONS) {

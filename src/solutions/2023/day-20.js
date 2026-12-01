@@ -76,7 +76,7 @@ const ACTIVATION_MODULE = 'rx';
  * the collected button press counts. This is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const system = new System(input);
@@ -278,7 +278,7 @@ class Module extends EventEmitter {
   }
 
   /**
-   * @returns {Array<Module>} - the modules that receive pulses from this module
+   * @returns {Module[]} - the modules that receive pulses from this module
    */
   get targets() {
     return this.#targets;

@@ -28,7 +28,7 @@ const PHASE_SETTINGS = [
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part whose answer should be returned
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   if (part !== undefined) {

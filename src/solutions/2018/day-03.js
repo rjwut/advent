@@ -123,7 +123,7 @@ const CLAIM_REGEXP = /^#(?<id>\d+) @ (?<x>\d+),(?<y>\d+): (?<w>\d+)x(?<h>\d+)$/g
  * that hasn't been marked as overlapping, and return its ID.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const claims = parse(input);

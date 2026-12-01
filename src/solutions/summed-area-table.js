@@ -11,7 +11,7 @@ class SummedAreaTable {
    * Builds a new `SummedArrayTable` based on the given two-dimensional array
    * of values.
    *
-   * @param {Array} table - the two-dimensional array of values
+   * @param {number[][]} table - the two-dimensional array of values
    */
   constructor(table) {
     this.#sumTable = new Array(table.length);

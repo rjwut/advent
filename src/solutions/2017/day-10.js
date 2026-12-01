@@ -53,7 +53,7 @@ const DEFAULT_SIZE = 256;
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part of the puzzle to solve
  * @param {number} [size=256] - the size of the circle
- * @returns {Array} - the puzzle answer(s)
+ * @returns {any[]} - the puzzle answer(s)
  */
 module.exports = (input, part, size = DEFAULT_SIZE) => {
   const parts = [ part1, part2 ];

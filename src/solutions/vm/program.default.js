@@ -14,7 +14,7 @@ class DefaultProgram extends Program {
    * - `args` (`Array<number|string>`): The instruction arguments; either integers or the string
    *   names of registers
    *
-   * @param {Array<Object>} instructions - the instructions
+   * @param {Object[]} instructions - the instructions
    */
   constructor(instructions) {
     super();

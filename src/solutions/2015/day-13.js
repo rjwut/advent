@@ -35,7 +35,7 @@ const REGEXP = /^(?<subject>\w+) would (?<dir>gain|lose) (?<delta>\d+) happiness
  * changes, I just run the calculation again and get the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { nodes, edges } = parse(input);
@@ -86,7 +86,7 @@ const computeMaxHappiness = (nodes, edges) => permute([ ...nodes ])
 /**
  * Computes the happiness of a given permutation of people at the table.
  *
- * @param {Array<string>} table - the order in which people are seated
+ * @param {string[]} table - the order in which people are seated
  * @param {Map<string, number>} edges - the relationship graph edges
  * @returns {number} - how happy that table is
  */
@@ -100,7 +100,7 @@ const computeHappinessForTable = (table, edges) => table.reduce(
  *
  * @param {string} name - the name of the subject
  * @param {number} i - the subject's seating index
- * @param {Array<string>} table - the order in which people are seated
+ * @param {string[]} table - the order in which people are seated
  * @param {Map<string, number>} edges - the relationship graph edges
  * @returns {number} - how happy that person is
  */

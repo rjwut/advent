@@ -6,8 +6,8 @@ const Math2 = {
    * Returns the sum of the numbers in the given array, or `0` if the array is
    * empty. Supports numbers or `bigint`s.
    *
-   * @param {Array} terms - the numbers to add together
-   * @returns {number|BigInt} - the sum
+   * @param {number[]|bigint[]} terms - the numbers to add together
+   * @returns {number|bigint} - the sum
    */
   add: terms => terms.reduce(
     (sum, value) => sum + value,
@@ -18,7 +18,7 @@ const Math2 = {
    * Returns all factors of `n`.
    *
    * @param {number} n - the number to factor
-   * @returns {Array<number>} - the factors of `n`
+   * @returns {number[]} - the factors of `n`
    */
   factor: n => {
     const limit = Math.floor(Math.sqrt(n));
@@ -89,8 +89,8 @@ const Math2 = {
    * n-dimensional space, where each coordinate is an array with n elements. If
    * only one point is given, it will compute its distance from the origin.
    *
-   * @param {Array} coords1 - the first coordinates
-   * @param {Array} [coords2] - the second coordinates
+   * @param {number[]} coords1 - the first coordinates
+   * @param {number[]} [coords2] - the second coordinates
    * @returns {number} - the computed distance
    */
   manhattanDistance: (coords1, coords2) => {
@@ -115,8 +115,8 @@ const Math2 = {
    * one value. This function will work even on large arrays where `Math.max()`
    * fails.
    *
-   * @param {Array} terms - the numbers to search
-   * @returns {number} - the maximum
+   * @param {number[]|bigint} terms - the numbers to search
+   * @returns {number|bigint} - the maximum
    */
   max: terms => terms.reduce((max, value) => max > value ? max : value),
 
@@ -125,8 +125,8 @@ const Math2 = {
     * one value. This function will work even on large arrays where `Math.min()`
     * fails.
     *
-    * @param {Array} terms - the numbers to search
-    * @returns {number} - the minimum
+    * @param {number[]|bigint[]} terms - the numbers to search
+    * @returns {number|bigint} - the minimum
     */
   min: terms => terms.reduce((min, value) => min < value ? min : value),
 
@@ -148,8 +148,8 @@ const Math2 = {
    * Returns the product of the numbers in the given array, or `1` if the array
    * is empty. Supports numbers or `BigInt`s.
    *
-   * @param {Array} terms - the numbers to multiply together
-   * @returns {number} - the product
+   * @param {number[]|bigint[]} terms - the numbers to multiply together
+   * @returns {number|bigint} - the product
    */
   multiply: terms => terms.reduce(
     (product, value) => product * value,
@@ -160,7 +160,7 @@ const Math2 = {
    * Computes the area of a simple (non-self-intersecting) polygon, optionally specifying the width
    * of the edges, which can be included or excluded from the area.
    *
-   * @param {Array<Array<number>>} vertices - an array of vertices, each of which is an array of
+   * @param {number[][]} vertices - an array of vertices, each of which is an array of
    * two coordinate values
    * @param {number} [width=0] - the width of the polygon's edges; a positive value includes the
    * edges in the polygon's area, while a negative value excludes them

@@ -38,7 +38,7 @@ const PERIMETER_SCAN = [
  * location of the distress beacon.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, yTarget = 2_000_000, searchSize = 4_000_000) => {
   const records = match(input, REGEXP, record => new Record(record));
@@ -51,7 +51,7 @@ module.exports = (input, yTarget = 2_000_000, searchSize = 4_000_000) => {
 /**
  * Computes the answer for part one.
  *
- * @param {Array<Record>} records - the parsed `Record`s
+ * @param {Record[]} records - the parsed `Record`s
  * @param {number} yTarget - the Y coordinate for the target line
  * @returns {number} - the answer to part one
  */
@@ -76,7 +76,7 @@ const answerPart1 = (records, yTarget) => {
  *
  * @param {Record} records - the parsed `Record`s
  * @param {number} y - the Y coordinate of the line
- * @returns {Array<Range>} - the detected intersections
+ * @returns {Range[]} - the detected intersections
  */
 const getRanges = (records, y) => records.reduce((ranges, { sensor, distance }) => {
   const halfWidth = distance - Math.abs(sensor[1] - y)
@@ -96,7 +96,7 @@ const getRanges = (records, y) => records.reduce((ranges, { sensor, distance }) 
  * Modifies the given array to contain a minimal number of `Range`s that represent the union of the
  * given `Range`s.
  *
- * @param {Array<Range>} ranges - the array to modify
+ * @param {Range[]} ranges - the array to modify
  */
 const consolidateRanges = ranges => {
   let foundIntersections;
@@ -125,8 +125,8 @@ const consolidateRanges = ranges => {
 /**
  * Returns an array containing the distinct beacons listed in the given `Record`s.
  *
- * @param {Array<Record>} records - the `Record`s
- * @returns {Array<Array<number>>} - the coordinates of the distinct beacons
+ * @param {Record[]} records - the `Record`s
+ * @returns {number[][]} - the coordinates of the distinct beacons
  */
 const uniquifyBeacons = records => {
   const beacons = new Map();
@@ -144,8 +144,8 @@ const uniquifyBeacons = records => {
  * originally passed in are returned instead.
  *
  * @param {Map<string, Array<number>>} map - the cache
- * @param {Array<number>} coords - the coordinates to find in the cache
- * @returns {Array<number>} - the uniquified beacon coordinates
+ * @param {number[]} coords - the coordinates to find in the cache
+ * @returns {number[]} - the uniquified beacon coordinates
  */
 const uniquifyBeacon = (map, coords) => {
   const key = coords.join(',');
@@ -162,9 +162,9 @@ const uniquifyBeacon = (map, coords) => {
 /**
  * Locates the distress beacon for part two.
  *
- * @param {Array<Record>} records - the parsed `Record`s
+ * @param {Record[]} records - the parsed `Record`s
  * @param {number} searchSize - the size of the search area
- * @returns {Array<number>} - the beacon coordinates
+ * @returns {number[]} - the beacon coordinates
  */
 const findDistressBeacon = (records, searchSize) => {
   for (const record of records) {
@@ -181,10 +181,10 @@ const findDistressBeacon = (records, searchSize) => {
  * to see if that location is within the range of any other sensor and is inside our search area.
  * The first location that meets those criteria is returned.
  *
- * @param {Array<Record>} records - the parsed `Record`s
+ * @param {Record[]} records - the parsed `Record`s
  * @param {Record} record - the `Record` of the sensor whose perimeter should be checked
  * @param {number} searchSize - the size of the search area
- * @returns {Array<number>|undefined} - the distress beacon's location, if found
+ * @returns {number[]|undefined} - the distress beacon's location, if found
  */
 const checkPerimeter = (records, record, searchSize) => {
   const coords = [ record.sensor[0], record.sensor[1] - record.distance - 1 ];
@@ -240,7 +240,7 @@ class Record {
    * coordinates.
    *
    * @param {number} y - the Y coordinate for the intersection
-   * @returns {Array<number>} - the X coordinates where the intersection occurs
+   * @returns {number[]} - the X coordinates where the intersection occurs
    */
   findBorderIntersectionsAtY(y) {
     const [ xSensor, ySensor ] = this.sensor;
@@ -263,7 +263,7 @@ class Record {
   /**
    * Determines whether the given coordinates are within the sensor's detection range.
    *
-   * @param {Array<number>} coords - the coordinates to test
+   * @param {number[]} coords - the coordinates to test
    * @returns {boolean} - whether they're within range
    */
   isInsideRange(coords) {

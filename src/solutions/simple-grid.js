@@ -152,7 +152,7 @@ class SimpleGrid {
    * arguments.
    *
    * @param {Function} predicate - the filter
-   * @returns {Array<Object>} - the results
+   * @returns {Object[]} - the results
    */
   findAll(predicate) {
     const results = [];

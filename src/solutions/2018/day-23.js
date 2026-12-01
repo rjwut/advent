@@ -138,7 +138,7 @@ const CUBE_SORT = (a, b) => {
  * intersect; otherwise, they don't.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const nanobots = match(input, NANOBOT_REGEXP, groups => new Nanobot(groups));
@@ -289,7 +289,7 @@ class Cube {
    * smallest coordinates is at `coords`. If `nanobots` is specified, we'll
    * also count how many intersections with nanobot ranges it has.
    *
-   * @param {Array} coords - the vertex that anchors this `Cube`
+   * @param {number[]} coords - the vertex that anchors this `Cube`
    * @param {number} size - the length of this `Cube`'s sides
    * @param {Array} [nanobots] - the nanobots to check for intersections 
    */

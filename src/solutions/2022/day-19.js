@@ -25,7 +25,7 @@ const BLUEPRINT_REGEXP = /Each (?<output>\w+?) robot costs (?<cost>.+?)\./g;
  *   branch where that number of geodes is less than the current best.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   let blueprints = split(input).map(line => new Blueprint(line));
@@ -184,7 +184,7 @@ class Blueprint {
    *
    * @param {Object} resources - the resources on hand
    * @param {Object} robots - the robot inventory
-   * @returns {Array<Object>} - the results
+   * @returns {Object[]} - the results
    */
   #timeToBuy(resources, robots) {
     const buyable = [];

@@ -18,7 +18,7 @@ const { split } = require('../util');
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part to solve
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const boxIds = split(input);

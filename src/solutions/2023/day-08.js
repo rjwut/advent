@@ -31,7 +31,7 @@ const LINE_REGEXP = /^(?<id>.{3}) = \((?<left>.{3}), (?<right>.{3})\)$/gm;
  * cycle lengths, which is the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const simulation = new Simulation(input);

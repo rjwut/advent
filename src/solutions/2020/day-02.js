@@ -19,7 +19,7 @@ const ENTRY_REGEX = /^(?<val1>\d+)-(?<val2>\d+) (?<chr>\S): (?<password>\S+)$/;
  * together, and asserts that the result equals `1`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
  module.exports = input => {
   input = split(input);

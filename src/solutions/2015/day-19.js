@@ -81,7 +81,7 @@ const ELEMENT_REGEXP = /[A-Z][a-z]?/g;
  * elements appear in the molecule and plug that into the formula.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { molecule, rules } = parse(input);
@@ -114,8 +114,8 @@ const parse = input => {
 /**
  * Solves part one of the puzzle.
  *
- * @param {Array<string>} molecule - the starting molecule
- * @param {Array<Object>} rules - the replacement rules
+ * @param {string[]} molecule - the starting molecule
+ * @param {Object[]} rules - the replacement rules
  * @returns {number} - the number of possible unique molecules after one
  * replacement
  */
@@ -139,8 +139,8 @@ const part1 = (molecule, rules) => {
 /**
  * Solves part two of the puzzle.
  *
- * @param {Array<string>} molecule - the target molecule
- * @param {Array<Object>} rules - the replacement rules
+ * @param {string[]} molecule - the target molecule
+ * @param {Object[]} rules - the replacement rules
  * @returns {number} - the number of replacements required to go from `e` to
  * the target molecule
  */
@@ -155,7 +155,7 @@ const part2 = molecule => {
  * Splits a string describing a molecule into an array of elements.
  *
  * @param {string} molecule - the molecule string
- * @returns {Array<string>} - the elements in the molecule
+ * @returns {string[]} - the elements in the molecule
  */
 const parseMolecule = molecule => [ ...molecule.matchAll(ELEMENT_REGEXP) ]
  .map(el => el[0]);
@@ -163,9 +163,9 @@ const parseMolecule = molecule => [ ...molecule.matchAll(ELEMENT_REGEXP) ]
 /**
  * Returns all indexes where the named element occurs in the given molecule.
  *
- * @param {Array<string>} molecule - the molecule to search
+ * @param {string[]} molecule - the molecule to search
  * @param {string} element - the element to find
- * @returns {Array<number>} - the located indexes
+ * @returns {number[]} - the located indexes
  */
 const findAllIndexes = (molecule, element) => {
   const indexes = [];

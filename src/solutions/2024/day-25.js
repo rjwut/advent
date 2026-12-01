@@ -15,7 +15,7 @@ const SimpleGrid = require('../simple-grid');
  * how many fits we find in all combinations to produce the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const grids = input.split('\n\n')

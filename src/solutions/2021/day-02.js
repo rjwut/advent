@@ -44,7 +44,7 @@ const COMMANDS = [
  * product of the distance and the depth.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const course = parse(input);

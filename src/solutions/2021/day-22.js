@@ -96,7 +96,7 @@ const LINE_REGEXP = /^(?<state>on|off) x=(?<x0>-?\d+)\.\.(?<x1>-?\d+),y=(?<y0>-?
  * cuboids, positive or negative.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solution = input => {
   return [ true, false ].map(init => {

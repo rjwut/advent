@@ -25,7 +25,7 @@ module.exports = (input, part) => {
 /**
  * Calls `fn()` on each row of the given array, and sums the return values.
  *
- * @param {Array} rows - the array of rows
+ * @param {number[][]} rows - the array of rows
  * @param {Function} fn - the function to invoke on each row
  * @returns {number} - the sum of the values returned by `fn()`
  */
@@ -34,7 +34,7 @@ const sumResults = (rows, fn) => rows.reduce((sum, row) => sum + fn(row), 0);
 /**
  * Computes the difference between the largest and smallest values in `row`.
  *
- * @param {Array} row - an array of numbers
+ * @param {number[]} row - an array of numbers
  * @returns {number} - the difference
  */
 const maximumDifference = row => Math.max(...row) - Math.min(...row);
@@ -43,7 +43,7 @@ const maximumDifference = row => Math.max(...row) - Math.min(...row);
  * Computes the quotient of the only two numbers in `row` where one is evenly
  * divisible by the other.
  *
- * @param {Array} row - an array of numbers 
+ * @param {number[]} row - an array of numbers
  * @returns {number} - the quotient
  */
 const onlyEvenlyDivisible = row => {

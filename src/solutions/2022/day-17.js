@@ -62,7 +62,7 @@ const PATTERN_ROWS = 10;
  * pre-cycle height from the height of the stack at that time to get the height of the remainder.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const findHeight = buildHeightFn(input);
@@ -185,7 +185,7 @@ class Chamber {
   /**
    * Gets the ID of the `Shape` found at the given coordinates.
    *
-   * @param {Array<number>} param0 - the coordinates
+   * @param {number[]} param0 - the coordinates
    * @returns {number} - the `Shape` ID, or `0` if no `Shape` is there.
    */
   #get([ r, c ]) {
@@ -208,7 +208,7 @@ class Chamber {
    * Determines whether a `Shape` can be placed at a particular location.
    *
    * @param {Shape} shape - the `Shape` to test
-   * @param {Array<number>} anchor - the coordinates of the `Shape`'s lower-left corner
+   * @param {number[]} anchor - the coordinates of the `Shape`'s lower-left corner
    * @returns {boolean} - whether the shape can be placed there
    */
   #fits(shape, anchor) {
@@ -222,7 +222,7 @@ class Chamber {
    * same arguments.
    *
    * @param {Shape} shape - the `Shape` to place
-   * @param {Array<number>} anchor - the coordinates of the `Shape`'s lower-left corner
+   * @param {number[]} anchor - the coordinates of the `Shape`'s lower-left corner
    */
   #place(shape, anchor) {
     const rowsToAdd = Math.max(shape.height - anchor[0] - 1, 0);
@@ -314,7 +314,7 @@ class Shape {
    * to the lower-left corner of the shape.
    *
    * @param {number} index - the shape index
-   * @param {Array<string>} def - the shape definition
+   * @param {string[]} def - the shape definition
    */
   constructor(index, def) {
     this.#id = index + 1;
@@ -353,8 +353,8 @@ class Shape {
   /**
    * Computes the absolute coordinates of this `Shape`'s tiles.
    *
-   * @param {Array<number>} anchor - the absolute position of the lower-left corner of the `Shape`
-   * @returns {Array<number>} - the absolute coordinates of the tiles
+   * @param {number[]} anchor - the absolute position of the lower-left corner of the `Shape`
+   * @returns {number[]} - the absolute coordinates of the tiles
    */
   toAbsoluteCoords(anchor) {
     return this.#coords.map(coords => coords.map((coord, i) => coord + anchor[i]));

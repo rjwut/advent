@@ -53,7 +53,7 @@ const { split } = require('../util');
  * contain the puzzle answers.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const caves = parse(input);
@@ -118,7 +118,7 @@ const parse = input => {
  * cave. Then both counters are returned in an array.
  *
  * @param {Map} caves - the cave `Map`
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const walk = caves => {
   let partOneCount = 0;

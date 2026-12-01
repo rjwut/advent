@@ -27,7 +27,7 @@ const Vm = require('../vm');
  * `Vm`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solve = input => {
   const vm = new Vm({
@@ -51,7 +51,7 @@ const OPERATIONS = {
    * Halves the named register value.
    *
    * @param {Vm} vm - the `Vm` instance
-   * @param {Array} args - the register to modify
+   * @param {[ number ]} args - the register to modify
    */
   hlf: (vm, [ r ]) => {
     vm.setRegister(r, Math.floor(vm.getRegister(r) / 2));
@@ -61,7 +61,7 @@ const OPERATIONS = {
    * Triples the named register value.
    *
    * @param {Vm} vm - the `Vm` instance
-   * @param {Array} args - the register to modify
+   * @param {[ number ]} args - the register to modify
    */
   tpl: (vm, [ r ]) => {
     vm.setRegister(r, vm.getRegister(r) * 3);
@@ -71,7 +71,7 @@ const OPERATIONS = {
    * Increments the named register value.
    *
    * @param {Vm} vm - the `Vm` instance
-   * @param {Array} args - the register to modify
+   * @param {[ number ]} args - the register to modify
    */
   inc: (vm, [ r ]) => {
     vm.addRegister(r, 1);
@@ -81,7 +81,7 @@ const OPERATIONS = {
    * Moves the instruction pointer by the given number of places.
    *
    * @param {Vm} vm - the `Vm` instance
-   * @param {Array} args - the pointer offset
+   * @param {[ number ]} args - the pointer offset
    */
   jmp: (vm, [ offset ]) => {
     vm.ip += vm.eval(offset);
@@ -91,7 +91,7 @@ const OPERATIONS = {
    * Jumps the instruction pointer if the named register value is even.
    *
    * @param {Vm} vm - the `Vm` instance
-   * @param {Array} args - the register to check and the pointer offset
+   * @param {[ string, number ]} args - the register to check and the pointer offset
    */
   jie: (vm, [ r, offset ]) => {
     if (vm.eval(r) % 2 === 0) {
@@ -103,7 +103,7 @@ const OPERATIONS = {
    * Jumps the instruction pointer if the named register value is `1`.
    *
    * @param {Vm} vm - the `Vm` instance
-   * @param {Array} args - the register to check and the pointer offset
+   * @param {[ string, number ]} args - the register to check and the pointer offset
    */
   jio: (vm, [ r, offset ]) => {
     if (vm.eval(r) === 1) {

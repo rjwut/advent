@@ -27,7 +27,7 @@ const INSTRUCTION_REGEXP = /^move (?<count>\d+) from (?<from>\d+) to (?<to>\d+)$
  * to grab all the crates at once from the source stack and append them to the target stack.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { stacks, instructions } = parse(input);
@@ -41,7 +41,7 @@ module.exports = input => {
 /**
  * Parse the input. The returned object has two properties:
  *
- * - `stacks` (`Array<Array<string>>`): Represents each stack of crates
+ * - `stacks` (`string[][]`): Represents each stack of crates
  * - `instructions` (`Object`): The instructions for moving the crates:
  *   - `count` (`number`): The number of crates to move
  *   - `from` (`number`): The stack number to move crates from
@@ -62,8 +62,8 @@ const parse = input => {
 /**
  * Parses the stacks diagram in the input.
  *
- * @param {Array<string>} lines - the input lines for the stack diagram
- * @returns {Array<Array<string>>} - the stack arrays
+ * @param {string[]} lines - the input lines for the stack diagram
+ * @returns {string[][]} - the stack arrays
  */
 const parseStacks = lines => {
   const indexes = lines[lines.length - 1].trim();
@@ -90,8 +90,8 @@ const parseStacks = lines => {
 /**
  * Parses the crate moving instructions.
  *
- * @param {Array<string>} lines - the input lines for the instructions
- * @returns {Array<Object>} - the instructions
+ * @param {string[]} lines - the input lines for the instructions
+ * @returns {Object[]} - the instructions
  */
 const parseInstructions = lines => lines.map(line => line.trim())
   .filter(line => line)
@@ -104,8 +104,8 @@ const parseInstructions = lines => lines.map(line => line.trim())
 /**
  * Clones the given stacks array.
  *
- * @param {Array<Array<string>>} stacks - the stacks array
- * @returns {Array<Array<string>>} - the clone
+ * @param {string[][]} stacks - the stacks array
+ * @returns {string[][]} - the clone
  */
 const cloneStacks = stacks => stacks.map(stack => [ ...stack ]);
 
@@ -113,8 +113,8 @@ const cloneStacks = stacks => stacks.map(stack => [ ...stack ]);
  * Runs the instructions on the given stacks. Actual execution of each move is delegated to the
  * given `moveFn` function.
  *
- * @param {Array<Array<string>>} stacks - the stacks to run the instructions on
- * @param {Array<Object>} instructions - the instructions to execute
+ * @param {string[][]} stacks - the stacks to run the instructions on
+ * @param {Object[]} instructions - the instructions to execute
  * @param {Function} moveFn - the function that actually performs a move
  */
 const executeInstructions = (stacks, instructions, moveFn) => {
@@ -129,8 +129,8 @@ const executeInstructions = (stacks, instructions, moveFn) => {
  * Performs a move instruction for part one.
  *
  * @param {number} count - the number of crates to move
- * @param {Array<string>} from - the stack from which to move crates
- * @param {Array<string>} to - the stack to which to move crates
+ * @param {string[]} from - the stack from which to move crates
+ * @param {string[]} to - the stack to which to move crates
  */
 const move1 = (count, from, to) => {
   for (let i = 0; i < count; i++) {
@@ -142,8 +142,8 @@ const move1 = (count, from, to) => {
  * Performs a move instruction for part two.
  *
  * @param {number} count - the number of crates to move
- * @param {Array<string>} from - the stack from which to move crates
- * @param {Array<string>} to - the stack to which to move crates
+ * @param {string[]} from - the stack from which to move crates
+ * @param {string[]} to - the stack to which to move crates
  */
 const move2 = (count, from, to) => {
   to.splice(to.length, 0, ...from.splice(from.length - count));

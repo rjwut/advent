@@ -33,7 +33,7 @@ const SAND_SOURCE = [0, 500];
  * two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const grid = parse(input);
@@ -80,8 +80,8 @@ const parse = input => {
  * Draws a line of stone on the grid.
  *
  * @param {InfiniteGrid} grid - the grid
- * @param {Array<number>} from - the coordinates of one end of the line
- * @param {Array<number>} to - the coordinates of the other end of the line
+ * @param {number[]} from - the coordinates of one end of the line
+ * @param {number[]} to - the coordinates of the other end of the line
  */
 const drawLine = (grid, from, to) => {
   const dr = Math.sign(to[0] - from[0]);

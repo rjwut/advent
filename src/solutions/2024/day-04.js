@@ -47,7 +47,7 @@ const VALID_CORNERS = new Set(['MMSS', 'SMMS', 'SSMM', 'MSSM']);
  * 5. The final count is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const grid = new SimpleGrid({ data: input });

@@ -33,7 +33,7 @@ const SCANS = [
  * no movement. The number of steps performed is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   let grid = parse(input);
@@ -96,7 +96,7 @@ const parse = input => {
  * - `moved`: A `boolean` indicating whether any elves moved
  *
  * @param {InfiniteGrid} grid - the grid
- * @param {Array<Object>} scans - the scans in the order for this step
+ * @param {Object[]} scans - the scans in the order for this step
  * @returns {Object} - the result object
  */
 const step = (grid, scans) => {
@@ -115,7 +115,7 @@ const step = (grid, scans) => {
  * passes. See the `SCANS` constant at the top of the file to see what this looks like.
  *
  * @param {InfiniteGrid} grid - the grid
- * @param {Array<Object>} scans - the scans in the order for this step
+ * @param {Object[]} scans - the scans in the order for this step
  * @returns {Map<string, Array<number>>} - the movement proposals
  */
 const makeProposals = (grid, scans) => {

@@ -28,7 +28,7 @@ const REGEXES = [ /^(\d+)\1$/, /^(\d+)\1+$/ ];
  * add it to the sum for that part. After iterating all values, the sum is the answer for that part.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   // Parse input into an array of range objects

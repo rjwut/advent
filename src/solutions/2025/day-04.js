@@ -11,7 +11,7 @@ const SimpleGrid = require('../simple-grid');
  *    and sum these for the answer to part 2. Stop when a pass removes no cells.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   // Parse the grid

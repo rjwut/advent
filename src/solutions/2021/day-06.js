@@ -35,7 +35,7 @@ const SIMULATION_DAYS = [ 80, 256 ];
  * sum of all the values in the array.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const fishCounters = split(input, { delimiter: ',', parseInt: true });

@@ -116,7 +116,7 @@ const Pipes = {
  * After casting a ray for each row of the grid, the counter contains the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const grid = new PipeGrid(input);

@@ -20,7 +20,7 @@ const DIRECTIONS = [
  * the direction index turns right; adding `3` turns left (modulo 4).
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const directions = split(input, { delimiter: ', ' })

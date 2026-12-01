@@ -29,7 +29,7 @@ const ROBOT_REGEXP = /^p=(?<px>\d+),(?<py>\d+) v=(?<vx>-?\d+),(?<vy>-?\d+)$/gm;
  * condition that when the average dropped under 50, assume that was the moment the tree appeared.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, w = 101, h = 103) => {
   // Parse out the robot record

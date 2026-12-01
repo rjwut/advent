@@ -12,7 +12,7 @@
  * where the 4-character marker started, since it can't possibly be found before it.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = input.trim();

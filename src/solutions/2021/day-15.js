@@ -25,7 +25,7 @@ const DIRECTIONS = [
  * original cell and wrapped back around to `1` if needed.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const smallGrid = parseGrid(input, { parseInt: true });

@@ -84,7 +84,7 @@ const MOVES = {
  *
  * @param {string} input - the puzzle input
  * @param {number} [size=16] - the size of the program array
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, size = DEFAULT_SIZE) => {
   const moves = parse(input);

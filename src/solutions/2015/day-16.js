@@ -51,7 +51,7 @@ const PREDICATES = [
  * the correct one, and I return her number as the puzzle answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const sues = parse(input);
@@ -72,7 +72,7 @@ module.exports = input => {
  *   - `value` (`number`): The property value
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Object>} - the Sue objects
+ * @returns {Object[]} - the Sue objects
  */
 const parse = input => match(input, REGEXP, {
   id: Number,

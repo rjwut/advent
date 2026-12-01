@@ -28,7 +28,7 @@ const AssembunnyVm = require('./assembunny');
  * all of the above conditions; that's our answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const seenStates = new Set();

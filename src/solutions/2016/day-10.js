@@ -31,9 +31,9 @@ const NUMERIC_SORT = (a, b) => a - b;
  * `2` to get the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @param {Array} [chips=[17,61]] - the target chips we're looking for for part
+ * @param {number[]} [chips=[17,61]] - the target chips we're looking for for part
  * one
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, chips = [ 17, 61 ]) => {
   chips.sort(NUMERIC_SORT);
@@ -81,8 +81,8 @@ const parse = input => {
  * Runs the simulation according to the rules, and returns the puzzle answers.
  *
  * @param {Object} rules - the rules object
- * @param {Array} targetChips - the target chips we're looking for for part one
- * @returns {Array} - the puzzle answers
+ * @param {number[]} targetChips - the target chips we're looking for for part one
+ * @returns {any[]} - the puzzle answers
  */
 const simulate = (rules, targetChips) => {
   const bots = new Map();

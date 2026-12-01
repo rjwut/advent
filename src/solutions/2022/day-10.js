@@ -26,7 +26,7 @@ const OPERATIONS = [
  * leverages my `Vm` class to do a lot of the work for me.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async input => {
   const vm = buildVm(input);

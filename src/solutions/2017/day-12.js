@@ -29,7 +29,7 @@ const { split } = require('../util');
  * size.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const groups = parse(input);
@@ -45,7 +45,7 @@ module.exports = input => {
  * of all nodes in the subgraph.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the connected subgraphs
+ * @returns {Set<number>[]} - the connected subgraphs
  */
 const parse = input => {
   const map = split(input).reduce((map, line) => {

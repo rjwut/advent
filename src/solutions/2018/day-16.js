@@ -45,7 +45,7 @@ const BEFORE_AND_AFTER_REGEXP = /^.+:\s+\[(\d+), (\d+), (\d+), (\d+)\]$/;
  * two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solver = input => {
   const { samples, program } = parse(input);

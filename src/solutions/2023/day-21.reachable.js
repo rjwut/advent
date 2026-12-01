@@ -11,8 +11,8 @@ const Directions = [
  *
  * @param {SimpleGrid} grid - the grid to evaluate
  * @param {Object} start - the start position (`{r, c}`)
- * @param {Array<number>} steps - the step counts to report on
- * @returns {Array<number>} - the number of reachable positions corresponding to each `steps` entry
+ * @param {number[]} steps - the step counts to report on
+ * @returns {number[]} - the number of reachable positions corresponding to each `steps` entry
  */
 module.exports = (grid, start, steps) => {
   const maxSteps = Math.max(...steps);

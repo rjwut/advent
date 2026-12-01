@@ -22,7 +22,7 @@ const DIRECTIONS = [
  * an obstruction is placed there. That was the answer to part 2.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   // Part 1: Build the grid and perform the initial simulation

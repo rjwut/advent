@@ -7,8 +7,8 @@ const TARGET_ROOM_NAME = 'northpole object storage';
 /**
  * Sorts letter count object entries by descending count, then alphabetically.
  *
- * @param {Array} a - the first entry
- * @param {Array} b - the second entry
+ * @param {[ string, number ]} a - the first entry
+ * @param {[ string, number ]} b - the second entry
  * @returns {number} - the comparison result
  */
 const LETTER_COUNT_SORT = (a, b) => {
@@ -27,7 +27,7 @@ const LETTER_COUNT_SORT = (a, b) => {
  * discovered by examining the decrypted room names).
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   let sectorIdSum = 0, target;

@@ -72,7 +72,7 @@ const MINUTES_PER_HOUR = 60;
  * two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const events = parse(input);

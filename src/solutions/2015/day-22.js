@@ -30,7 +30,7 @@ const doTurn = require('./day-22.state');
  * pruned much sooner.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solve = (input, me) => {
   const boss = parse(input);

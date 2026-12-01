@@ -25,7 +25,7 @@ const { split } = require('../util');
  * 50 more times and call `count()` again to get part two's answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const originalStones = parse(input);

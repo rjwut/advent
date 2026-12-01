@@ -94,7 +94,7 @@ let Context, em;
  * summing the results gives the answer for part 2.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async input => {
   // Set up Z3

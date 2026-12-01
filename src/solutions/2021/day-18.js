@@ -17,7 +17,7 @@ const EXPLODE_CHECK = (node, depth) => depth > 3 &&
  * test them independently.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solver = input => [ part1(input), part2(input) ];
 

@@ -19,7 +19,7 @@ const { split } = require('../util');
  * or negative value for additional fuel.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input, { parseInt: true });

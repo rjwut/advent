@@ -47,7 +47,7 @@ const PROGRAM_REGEXP = /^(?<name>\w+)\s\((?<weight>\d+)\)(?:\s->\s(?<above>.+))?
  * so that it gets passed back up the recursion chain.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const tower = parse(input);

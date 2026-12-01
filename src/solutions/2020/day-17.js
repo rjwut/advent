@@ -149,7 +149,7 @@ const parse = (input, n) => {
   /**
    * Returns the number of active cells adjacent to the given coordinates.
    *
-   * @param {Array} coords - the coordinates
+   * @param {number[]} coords - the coordinates
    */
   const countAdjacent = coords => {
     let count = 0;

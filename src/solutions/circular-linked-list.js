@@ -258,8 +258,8 @@ class CircularLinkedList {
    * - If no elements were inserted or removed, no pointers will change.
    *
    * @param {number} remove - the number of elements to remove
-   * @param {Array} [insert=[]] - the elements to insert
-   * @param {nunber=0} [pointerId=0] - the ID of the pointer to use
+   * @param {any[]} [insert=[]] - the elements to insert
+   * @param {number} [pointerId=0] - the ID of the pointer to use
    * @throws {TypeError} - if `remove` is not an integer or less than `0`
    * @throws {Error} - if `remove` is greater than the number of elements in
    * the list
@@ -460,7 +460,7 @@ class CircularLinkedList {
    * pointing at the given node.
    *
    * @param {Object} node - the node to query for
-   * @returns {Array} - the IDs of the pointers at this node
+   * @returns {number[]} - the IDs of the pointers at this node
    */
   #findPointersAt(node) {
     const pointers = [];

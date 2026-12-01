@@ -46,7 +46,7 @@ const Range = require('../range');
  *   them.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   let groups = split(input, { group: true });
@@ -59,7 +59,7 @@ module.exports = input => {
  * Solves part 1 of the puzzle.
  *
  * @param {MappingSystem} system - the mapping system built by the input
- * @param {Array<number>} seedNumbers - the seed numbers parsed from the input
+ * @param {number[]} seedNumbers - the seed numbers parsed from the input
  * @returns {number} - the answer to part 1
  */
 const part1 = (system, seedNumbers) => system.mapValues(seedNumbers).reduce(
@@ -71,7 +71,7 @@ const part1 = (system, seedNumbers) => system.mapValues(seedNumbers).reduce(
  * Solves part 2 of the puzzle.
  *
  * @param {MappingSystem} system - the mapping system built by the input
- * @param {Array<number>} seedNumbers - the seed numbers parsed from the input
+ * @param {number[]} seedNumbers - the seed numbers parsed from the input
  * @returns {number} - the answer to part 2
  */
 const part2 = (system, seedNumbers) => {
@@ -90,7 +90,7 @@ const part2 = (system, seedNumbers) => {
  */
 class MappingSystem {
   /**
-   * @param {Array<Array<string>>} groups - the groups of lines from the input describing the
+   * @param {string[][]} groups - the groups of lines from the input describing the
    * mapping system; each inner array of strings is a single tier
    */
   constructor(groups) {
@@ -100,8 +100,8 @@ class MappingSystem {
   /**
    * Maps an array of individual values through the `MappingSystem`.
    *
-   * @param {Array<number>} values - the values to map
-   * @returns {Array<number>} - the output values
+   * @param {number[]} values - the values to map
+   * @returns {number[]} - the output values
    */
   mapValues(values) {
     return values.map(
@@ -115,8 +115,8 @@ class MappingSystem {
   /**
    * Maps an array of `Range`s through the `MappingSystem`.
    *
-   * @param {Array<Range>} ranges - the `Range`s to map
-   * @returns {Array<Range>} - the output `Range`s
+   * @param {Range[]} ranges - the `Range`s to map
+   * @returns {Range[]} - the output `Range`s
    */
   mapRanges(ranges) {
     return this.tiers.reduce(
@@ -131,7 +131,7 @@ class MappingSystem {
  */
 class MappingTier {
   /**
-   * @param {Array<string>} group - a group of input lines describing this tier
+   * @param {string[]} group - a group of input lines describing this tier
    */
   constructor(group) {
     this.mappings = group.slice(1).map(line => new Mapping(line));
@@ -159,7 +159,7 @@ class MappingTier {
    * Maps a single `Range` through this `MappingTier`.
    *
    * @param {Range} range - the `Range` to map
-   * @returns {Array<Range>} - the output `Range`s
+   * @returns {Range[]} - the output `Range`s
    */
   mapRange(range) {
     const mappedFrom = [];

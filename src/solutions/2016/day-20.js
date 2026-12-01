@@ -14,11 +14,11 @@ const IP_COUNT = 4294967296;
  * move to the first address after that range, and continue with the next range
  * until we find an unblocked address.
  *
- * Part two is solved simply by summing the sizes of all the consolidated 
+ * Part two is solved simply by summing the sizes of all the consolidated
  * ranges, and subtracting that from the total number of addresses.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const ranges = match(input, IP_RANGE_REGEXP)
@@ -31,7 +31,7 @@ module.exports = input => {
  * Consolidates the given list of potentially overlapping `Range` objects so
  * that you end with only non-overlapping `Range`s.
  *
- * @param {Array} ranges - the `Range`s to consolidate
+ * @param {Range[]} ranges - the `Range`s to consolidate
  */
 const consolidateRanges = ranges => {
   for (let i = ranges.length - 2; i >= 0; i--) {
@@ -53,7 +53,7 @@ const consolidateRanges = ranges => {
  * Returns the smallest IP address that is not blocked by any of the given
  * ranges, which are assumed to sorted and not overlapping.
  *
- * @param {Array} ranges - the `Range`s to check
+ * @param {Range[]} ranges - the `Range`s to check
  * @returns {number} - the smallest unblocked IP
  */
 const findSmallestUnblocked = ranges => {
@@ -74,7 +74,7 @@ const findSmallestUnblocked = ranges => {
  * Counts the number of addresses not blocked by any of the given ranges, which
  * are assumed to not overlap.
  *
- * @param {Array} ranges - the `Range`s to check
+ * @param {Range[]} ranges - the `Range`s to check
  * @returns {number} - the number of unblocked addresses
  */
 const countUnblocked = ranges => ranges.reduce((unblocked, range) => unblocked - range.size, IP_COUNT);
@@ -88,7 +88,7 @@ class Range {
 
   /**
    * Constructs a new `Range` from a `RegExp` match.
-   * @param {*} obj 
+   * @param {*} obj
    */
   constructor(obj) {
     this.#min = parseInt(obj.min, 10);

@@ -234,7 +234,7 @@ const PART_2_MINUTES = 200;
  * the number of entries in our `Set`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solver = (input, minutes) => [ part1, part2 ].map(fn => fn(input, minutes));
 

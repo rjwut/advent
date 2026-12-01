@@ -63,7 +63,7 @@ const START_REPLACEMENT = [
  *
  * @param {string} input - the puzzle input
  * @param {number} part - the part of the puzzle to solve
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const parts = [ part1, part2 ];

@@ -35,7 +35,7 @@ const CONNECTION_REGEXP = /^([a-z]+)-([a-z]+)$/gm;
  * sort its members by name and concatenate their names together. This is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const nodes = parse(input);

@@ -33,7 +33,7 @@ const { split } = require('../util');
  *     game, it uses part one's rule to determine the winner instead.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const decks = parse(input);

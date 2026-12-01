@@ -17,7 +17,7 @@ const DIRECTIONS = [
  * part two as long as we haven't passed 50 steps yet.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, targetCoords = [ 31, 39 ]) => {
   const favoriteNumber = parseInt(input.trim(), 10);
@@ -28,7 +28,7 @@ module.exports = (input, targetCoords = [ 31, 39 ]) => {
    * Returns the keys for all cells adjacent to the given one that are open.
    *
    * @param {string} key - the key for the cell to check
-   * @returns {Array} - the keys for the adjacent open cells
+   * @returns {string[]} - the keys for the adjacent open cells
    */
   const getNeighbors = key => {
     let neighbors = neighborCache.get(key);
@@ -67,7 +67,7 @@ module.exports = (input, targetCoords = [ 31, 39 ]) => {
    * Performs the breadth-first search. The return value is an array containing
    * answers for parts one and two.
    *
-   * @returns {Array} - the answers to the puzzle
+   * @returns {any[]} - the answers to the puzzle
    */
   const search = () => {
     let stepsToTarget, withinFifty = 1;

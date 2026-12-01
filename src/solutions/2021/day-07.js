@@ -22,7 +22,7 @@ const COST_FUNCTION = [
  * ([Gauss's formula](https://nrich.maths.org/2478)).
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const positions = split(input, { delimiter: ',', parseInt: true });

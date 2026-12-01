@@ -69,7 +69,7 @@ const FILE_POSITION_SORT = (a, b) => a.index - b.index;
  * files to produce the drive's checksum.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => [ Drive1, Drive2 ].map(DriveClass => {
   const drive = new DriveClass(input);

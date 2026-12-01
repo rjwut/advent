@@ -39,7 +39,7 @@ const TARGET_OUTPUT = 19690720;
  * into a separate own module with its own tests.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => [ part1, part2 ].map(fn => fn(input));
 

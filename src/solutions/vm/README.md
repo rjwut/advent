@@ -10,7 +10,7 @@ This class lets you define and build a simple virtual machine that executes prog
 - `Program`: An interface which represents the code being executed. Can execute any single instruction given its offset.
 - `DefaultProgram`: The default implementation of `Program` which will be used when another is not provided.
 
-Since JavaScript does not have the explicit concept of an interface, `Parser` and `Program` are implemented as classes whose methods throw `Error`s. When you extend these interfaces, you must override the methods with your own implementations.
+Since JavaScript does not have the explicit concept of an interface, `Parser` and `Program` are implemented as classes whose methods throw `Error`s. When you extend these classes, you must override the methods with your own implementations.
 
 ## Basic Usage
 
@@ -32,9 +32,7 @@ For example, suppose we have the following scenario:
 This is what that would look like:
 
 ```js
-const vm = new Vm({
-  registerNames: [ 'a', 'b' ],
-});
+const vm = new Vm({ registerNames: [ 'a', 'b' ] });
 vm.parser.opcode('add', add);
 vm.parser.opcode('jump', jump);
 vm.load(source);
@@ -46,15 +44,14 @@ console.log(vm.getRegister('a'));
 
 The `Vm` constructor accepts one optional argument: an options object. The following properties are supported:
 
-- `bindIp: string`: If this option is specified, the named register will be bound to the instruction
-  pointer; a change to one will update the other. Since the instruction pointer is a `number` and not a `bigint`, an `Error` will be thrown if this option is specified when the `bigint` option is `true`.
-- `bigint: boolean`: By default, the `Vm`'s input, output, and registers use `number` types. To use `bigint`s instead, set this option to `true`.
+- `bindIp: string`: If this option is specified, the named register will be bound to the instruction pointer; a change to one will update the other. Since the instruction pointer is a `number` and not a `bigint`, an `Error` will be thrown if this option is specified when the `bigint` option is `true`.
+- `bigint: boolean`: By default, the `Vm`'s input, output, and registers use `number` types. To use `bigint`s instead, set this option to `true`. This option is incompatible with `bindIp`, since the instruction pointer is always a `number`.
 - `ipIncrement: string`: Sets the policy that controls when the `Vm` automatically increments the instruction pointer after executing an instruction:
-  - `'never'`: The instruction pointer will only move if explicitly changed by an instruction or an event listener.
-  - `'unchanged'` (default): The instruction pointer will move only if it hasn't been changed by the instruction or an event listener.
+  - `'never'`: The instruction pointer will only move if explicitly changed by an instruction, event listener, or patch.
+  - `'unchanged'` (default): The instruction pointer will move only if it hasn't been changed by the instruction, event listener, or patch.
   - `'always'`: The instruction pointer will always be incremented, even if it has been changed.
 - `parser: Parser`: The parser instance to use. If not provided, a new instance of `DefaultParser` will be used.
-- `registerNames: Array<any>`: An array of register names to declare. If this option is specified, any attempt to read or write a register not declared in this list will result in an error. If this option is not specified, registers will be automatically provisioned (initialized to `0`) as needed.
+- `registerNames: string[]`: An array of register names to declare. If this option is specified, any attempt to read or write a register not declared in this list will result in an error. If this option is not specified, registers will be automatically provisioned (initialized to `0`) as needed.
 - `throwUnheardErrors: boolean`: The `Vm` will emit an `error` event if an error occurs. If no listener is registered for this event, the `Vm` will throw the error instead by default. Set this to `false` to prevent errors from being thrown. Note that the most recent error is always available from the `Vm`'s  read-only `error` property.
 
 ## Registers
@@ -63,11 +60,11 @@ Registers can be used to store integer values. There are no registers by default
 
 There are several methods for working with registers:
 
-- `hasRegister(string)`: Checks whether a register exists. (Does not trigger auto-provisioning under when the `registerNames` names option is omitted.)
-- `getRegister(string)`: Returns a register's current value.
+- `hasRegister(string): boolean`: Checks whether a register exists. (Does not trigger auto-provisioning.)
+- `getRegister(string): number`: Returns a register's current value.
 - `setRegister(string, number)`: Sets a register's value.
 - `addRegister(string, number)`: Adds a value to a register's existing value.
-- `exportRegisters()`: Returns the current state of the registers as a plain object.
+- `exportRegisters(): Object`: Returns the current state of the registers as a plain object.
 
 ## `Parser`
 
@@ -79,7 +76,7 @@ The default implementation of `Parser` is `DefaultParser`. It expects the source
 
 Before parsing, opcodes must be registered by invoking `opcode()` on the parser. This is how you provide the behavior for each opcode. If an unknown opcode is encountered, an error will be thrown.
 
-The `opcode()` method expects two arguments: the opcode string to register, and a function implementing that operation. The implementation function will receive to arguments when invoked: a reference to the `Vm` instance, and an array of the arguments for the instruction. Each argument is either an integer, or string giving the name of a register whose value to be used. (An argument token will be considered an integer if it matches the `RegExp` `/^[+-]?\d+$/`). When implementing an operation, you can use the `eval()` method on the `Vm` instance will automatically coerce arguments to their actual values for you.
+The `opcode()` method expects two arguments: the opcode string to register, and a function implementing that operation. The implementation function will receive to arguments when invoked: a reference to the `Vm` instance, and an array of the arguments for the instruction. Each argument is either an integer, or string giving the name of a register whose value to be used. (An argument token will be considered an integer if it matches the `RegExp` `/^[+-]?\d+$/`). The `Vm` instance has a convenience method called `eval()` that will convert the arguments array to an array of actual values for you.
 
 ### Custom `Parser` Implementations
 
@@ -98,7 +95,7 @@ The `Program` interface is for objects that are responsible for actually executi
 The `DefaultProgram` class is the default implementation of `Program`. Its constructor expects to get an array of objects, each representing an instruction. Each instruction object has the following properties:
 
 - `op: Function`: A function that implements the operation to perform.
-- `args: Array<number|string>`: The arguments to pass to the function; each argument is either an integer or the name of a register.
+- `args: (number|string)[]`: The arguments to pass to the function; each argument is either an integer or the name of a register.
 
 To execute an instruction, it selects the instruction in the array at the index corresponding to the current instruction offset, then invokes `op`, passing in `args`.
 
@@ -180,9 +177,9 @@ Output can be retrieved from the `Vm` in two different ways:
 - The `Vm` emits an `output` event each time output is produced; register a listener for this event to receive the output.
 - Output is also automatically collected into a queue. You may interact with the queue with the following properties and methods:
   - `outputLength: number`: A read-only property that returns the number of values in the output queue.
-  - `cloneOutput(): number[]|bigint[]`: Returns a copy of the output queue. The values remained enqueued.
+  - `cloneOutput(): (number[]|bigint[])`: Returns a copy of the output queue. The values remained enqueued.
   - `dequeueOutput(): number|bigint|undefined`: Dequeues and returns the next value in the output queue.
-  - `dequeueAllOutput(): number[]|bigint[]`: Dequeues and returns all values in the output queue.
+  - `dequeueAllOutput(): (number[]|bigint[])`: Dequeues and returns all values in the output queue.
 
 To emit output in your operation implementation, invoke the `output()` method. Only integers are valid output values.
 

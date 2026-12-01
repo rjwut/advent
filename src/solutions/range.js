@@ -116,7 +116,7 @@ class Range {
    * this `Range` that aren't in any of the given `Range`s.
    *
    * @param {Range} that - the other `Range`
-   * @param {Array<Range>} - the remaining sub-`Ranges`
+   * @param {Range[]} - the remaining sub-`Ranges`
    */
   subtract(...others) {
     let ranges = [ this ];
@@ -160,7 +160,7 @@ class Range {
   }
 
   /**
-   * @returns {Array<number>} - an array containing the `min` and `max` values of this `Range`
+   * @returns {number[]} - an array containing the `min` and `max` values of this `Range`
    */
   toArray() {
     return [ this.min, this.max ];

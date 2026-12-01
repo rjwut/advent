@@ -48,7 +48,7 @@
  * affect one another), and add the results together to get the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const bricks = parse(input);
@@ -60,7 +60,7 @@ module.exports = input => {
  * Parse the puzzle input.
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Brick>} - the parsed `Brick`s
+ * @returns {Brick[]} - the parsed `Brick`s
  */
 const parse = input => {
   const coords = [ ...input.matchAll(/\d+/g) ].map(match => parseInt(match[0], 10));
@@ -78,8 +78,8 @@ const parse = input => {
  * Drops all the `Brick`s until all of them are supported, and determines the supporting `Brick`s
  * for each `Brick`.
  *
- * @param {Array<Brick>} bricks - the `Brick`s to drop
- * @returns {Map<Brick, Array<Brick>>} - a `Map` of `Brick`s to their supporting `Brick`s
+ * @param {Brick[]} bricks - the `Brick`s to drop
+ * @returns {Map<Brick, Brick[]>} - a `Map` of `Brick`s to their supporting `Brick`s
  */
 const drop = bricks => {
   const supportMap = new Map();
@@ -222,7 +222,7 @@ class Brick {
   /**
    * Creates the `Brick` from the given coordinates parsed from the input.
    *
-   * @param {Array<number>} param0 - the coordinates
+   * @param {number[]} param0 - the coordinates
    */
   constructor([ x0, y0, z0, x1, y1, z1 ]) {
     // Determine Z coordinate range

@@ -158,7 +158,7 @@ const INSTRUCTIONS = {
  * that I end up with the cards back in their original order.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, config) => {
   const instructions = parse(input);
@@ -182,7 +182,7 @@ module.exports = (input, config) => {
  *   present.
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Object>} - the parsed instruciton objects
+ * @returns {Object[]} - the parsed instruciton objects
  */
 const parse = input => match(input, REGEXP, ({ fn, n }) => ({
   op: INSTRUCTIONS[fn],
@@ -192,7 +192,7 @@ const parse = input => match(input, REGEXP, ({ fn, n }) => ({
 /**
  * Solves part one of the puzzle.
  *
- * @param {Array<Object>} instructions - the parsed instruction objects
+ * @param {Object[]} instructions - the parsed instruction objects
  * @param {Object} config - shuffle configuration
  * @param {number} config.deckSize - the number of cards in the deck
  * @param {number} config.cardToFind - the number of the card to locate
@@ -206,7 +206,7 @@ const part1 = (instructions, { deckSize, cardToFind }) => {
 /**
  * Solves part two of the puzzle.
  *
- * @param {Array<Object>} instructions - the parsed instruction objects
+ * @param {Object[]} instructions - the parsed instruction objects
  * @param {Object} config - shuffle configuration
  * @param {number} config.deckSize - the number of cards in the deck
  * @param {number} config.iterations - the number of times to perform the
@@ -247,7 +247,7 @@ const modInverse = (a, m) => {
 /**
  * Composes the instructions together into a single `LinearFunction`.
  *
- * @param {Array<Object>} instructions - the instruction objects
+ * @param {Object[]} instructions - the instruction objects
  * @param {number} deckSize - the number of cards in the deck
  * @param {number} direction - `0` for forward, `1` for backward
  * @returns {LinearFunction} - the `LinearFunction` to perform the shuffle

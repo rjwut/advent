@@ -209,7 +209,7 @@ const CONSTANT_LOCATIONS = [ 5, 15 ];
  * answer is `17115131916112`.
  *
  * @param {string} source - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = source => {
   const constants = extractSubroutineConstants(source);

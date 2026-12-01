@@ -27,7 +27,7 @@ const DEFAULT_TIME_LIMIT = 2503;
  *
  * @param {string} input - the puzzle input
  * @param {number} [timeLimit=2503] - the number of seconds the reindeer race
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, timeLimit = DEFAULT_TIME_LIMIT) => {
   const reindeer = match(input, REGEXP, {
@@ -62,9 +62,9 @@ module.exports = (input, timeLimit = DEFAULT_TIME_LIMIT) => {
  * - `timeLeft` (`number`): How much longer the reindeer will fly/rest
  * - `score` (`number`): The reindeer's score
  *
- * @param {Array<Object>} reindeer - the reindeer to race
+ * @param {Object[]} reindeer - the reindeer to race
  * @param {number} timeLimit - how long the race is in seconds
- * @returns {Array<Object>} - the results of the race
+ * @returns {Object[]} - the results of the race
  */
 const simulate = (reindeer, timeLimit) => {
   // Create initial state

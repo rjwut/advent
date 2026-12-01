@@ -21,7 +21,7 @@ const DIRECTIONS = [
  * then feed those glyphs into my `ocr` module to get the solution.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async input => {
   return [ part1(input), await part2(input) ];

@@ -28,7 +28,7 @@ const { add } = require('../math2');
  * instructions in the puzzle.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const steps = input.trim().split(',');
@@ -57,7 +57,7 @@ const hash = string => {
 /**
  * Creates a `Boxes` instance and runs the given steps on it.
  *
- * @param {Array<string>} steps - the steps to run
+ * @param {string[]} steps - the steps to run
  * @returns {Boxes} - a populated `Boxes` instance
  */
 const buildBoxes = steps => {

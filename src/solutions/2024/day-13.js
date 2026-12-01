@@ -9,7 +9,7 @@ const MACHINE_REGEXP = /Button A: X\+(?<xa>\d+), Y\+(?<ya>\d+)\sButton B: X\+(?<
  * document that explains my solution for this puzzle](day-13.md).
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const machines = match(

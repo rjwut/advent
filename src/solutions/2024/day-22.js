@@ -27,7 +27,7 @@ const { split } = require('../util');
  * we haven't used that key yet.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input, { parseInt: true });

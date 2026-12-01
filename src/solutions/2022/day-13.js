@@ -30,7 +30,7 @@ const { add, multiply } = require('../math2');
  * list. Locate the divider packets and multiply their (1-based) indexes for the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const pairs = split(input, { group: true })
@@ -78,7 +78,7 @@ const compare = (pkt1, pkt2) => {
 /**
  * Solves part one.
  *
- * @param {Array<Array<Array<Array|number>>>} pairs - the grouped pairs
+ * @param {(Array|number)[][][]} pairs - the grouped pairs
  * @returns {number} - the answer to part one
  */
 const part1 = pairs => {
@@ -89,7 +89,7 @@ const part1 = pairs => {
 /**
  * Solves part two.
  *
- * @param {Array<Array<Array<Array|number>>>} pairs - the grouped pairs
+ * @param {(Array|number)[][][]} pairs - the grouped pairs
  * @returns {number} - the answer to part two
  */
 const part2 = pairs => {

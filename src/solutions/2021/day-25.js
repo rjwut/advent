@@ -23,7 +23,7 @@ const { parseGrid } = require('../util');
  * performed.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   let map = parseGrid(input);

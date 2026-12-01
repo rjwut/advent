@@ -26,7 +26,7 @@ const MAX_VALUE_2 = 50_000_000;
  * got tracked for position 1 is the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const forwardSteps = parseInt(input.trim(), 10);

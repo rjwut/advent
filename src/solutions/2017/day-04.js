@@ -16,7 +16,7 @@ const { split } = require('../util');
  * word first.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const passphrases = split(input).map(line => line.split(' '));
@@ -28,7 +28,7 @@ module.exports = input => {
 /**
  * Predicate function that only accepts passphrases with no repeated words.
  *
- * @param {Array} passphrase - the passphrase to test
+ * @param {string[]} passphrase - the passphrase to test
  * @returns {boolean} - `true` if the passphrase contains no repeated words;
  * `false` otherwise
  */
@@ -37,7 +37,7 @@ const repeatFilter = passphrase => new Set(passphrase).size === passphrase.lengt
 /**
  * Predicate function that only accepts passphrases with no anagrams.
  *
- * @param {Array} passphrase - the passphrase to test
+ * @param {string[]} passphrase - the passphrase to test
  * @returns {boolean} - `true` if the passphrase contains no anagrams; `false`
  * otherwise
  */

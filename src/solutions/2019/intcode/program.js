@@ -11,7 +11,7 @@ class IntcodeProgram extends Program {
    * Creates a new Intcode program.
    *
    * @param {IntcodeParser} parser - the parser instance
-   * @param {Array<Array<number>>} memory - the initial memory state (with program data loaded)
+   * @param {number[][]} memory - the initial memory state (with program data loaded)
    */
   constructor(parser, memory) {
     super();
@@ -43,7 +43,7 @@ class IntcodeProgram extends Program {
   }
 
   /**
-   * @returns {Array<number>} - the memory array
+   * @returns {number[]} - the memory array
    */
   get memory() {
     return this.#memory;

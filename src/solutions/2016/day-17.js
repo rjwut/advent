@@ -15,7 +15,7 @@ const DIRECTIONS = [
  * the last one is the longest. That's all there really is to this puzzle.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = input.trim();

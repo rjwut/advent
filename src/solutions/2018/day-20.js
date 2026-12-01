@@ -27,7 +27,7 @@ const Directions = {
  * there is no guarantee that we are following shortest paths.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const graph = buildGraph(input);

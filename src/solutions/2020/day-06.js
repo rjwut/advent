@@ -36,7 +36,7 @@ for (let i = 97; i < 123; i++) {
  * of groups with the aggregation strategy, and add up the results.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input, { group: true });

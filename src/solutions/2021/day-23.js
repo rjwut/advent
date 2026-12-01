@@ -100,7 +100,7 @@ const INSERTED_LINES = '  #D#C#B#A#\n  #D#B#A#C#';
  * algorithm is the same, but `roomSize` is now `4` instead of `2`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = input.trim();

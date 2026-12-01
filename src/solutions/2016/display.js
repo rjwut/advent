@@ -75,7 +75,7 @@ class Display {
    *   spaces to rotate the column or row
    *
    * @param {string} input - the puzzle input
-   * @returns {Array} - the parsed instructions
+   * @returns {Object[]} - the parsed instructions
    */
   #parse(instructions) {
     return match(instructions, INSTRUCTION_REGEXP, record => {

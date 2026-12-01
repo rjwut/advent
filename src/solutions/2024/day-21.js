@@ -46,7 +46,7 @@ const DIRECTIONAL_KEYPAD = ' ^A\n<v>';
  * code, sums the complexities, and returns the result as the answer to the puzzle.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const codes = split(input);

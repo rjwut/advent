@@ -285,7 +285,7 @@ const DIRECTIONS = [
  * turn instruction.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const data = parse(input);
@@ -353,10 +353,10 @@ const parse = input => {
  *
  * @param {Object} param0 - the parsed input
  * @param {Object} param0.gridSpec - the grid spec object which applies to this input
- * @param {Array<SimpleGrid>} param0.squares - the six squares
+ * @param {SimpleGrid[]} param0.squares - the six squares
  * @param {Object} param0.state - the initial state
- * @param {Array<string|number>} param0.instructions - the parsed instructions
- * @param {Array<string|number>} partIndex - `0` or `1`, indicating the part we're running
+ * @param {(string|number)[]} param0.instructions - the parsed instructions
+ * @param {(string|number)[]} partIndex - `0` or `1`, indicating the part we're running
  * @returns {number} - the answer for this part
  */
 const execute = ({ gridSpec, squares, state, instructions }, partIndex) => {

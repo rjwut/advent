@@ -17,7 +17,7 @@ const { split } = require('../util');
  * any of the `Range`s. Part 2 is even easier: we just sum the sizes of the `Range`s.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const [ freshLines, ids ] = split(input, { group: true });

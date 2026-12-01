@@ -129,7 +129,7 @@ const SWITCH_COST = 7;
  * the one with the torch equipped.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const caveData = parse(input);
@@ -158,7 +158,7 @@ const parse = input => {
    * - `type` (number): The region type: `0` for rocky, `1` for wet, and `2`
    *    for narrow
    *
-   * @param {Array} coords - the coordinates of the region
+   * @param {number[]} coords - the coordinates of the region
    * @returns {Object} - the region data object
    */
   const get = coords => {
@@ -240,7 +240,7 @@ const part2 = caveData => {
    *   node
    * - `visited (boolean): Whether this node has been visited yet
    *
-   * @param {Array} coords - the node coordinates
+   * @param {number[]} coords - the node coordinates
    * @returns {Object} - the node
    */
   const get = coords => {

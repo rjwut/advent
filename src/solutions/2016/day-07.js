@@ -15,7 +15,7 @@ const { split } = require('../util');
  * instead of four times.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const analyses = split(input).map(analyze);
@@ -88,11 +88,11 @@ const hasAbba = part => {
 };
 
 /**
- * Returns the `BAB` patterns corresponding to the  `ABA` patterns found in
+ * Returns the `BAB` patterns corresponding to the `ABA` patterns found in
  * this address part.
  *
  * @param {string} part - the address part to search
- * @returns {Array} - the `BAB` patterns
+ * @returns {string[]} - the `BAB` patterns
  */
 const findAbas = part => {
   const babs = [];

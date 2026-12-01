@@ -20,7 +20,7 @@ const Display = require('./display');
  * it gets reused in the bonus challenge.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solver = async input => {
   const display = new Display(6, 50);

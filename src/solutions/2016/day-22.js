@@ -112,7 +112,7 @@ const WALL_THRESHOLD = 100;
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the puzzle part to solve
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const nodes = match(input, NODE_REGEXP, {
@@ -134,7 +134,7 @@ module.exports = (input, part) => {
 /**
  * Returns the number of viable pairs of nodes, as requested for part one.
  *
- * @param {Array} nodes - the parsed nodes
+ * @param {Object[]} nodes - the parsed nodes
  * @returns {number} - the answer to part one
  */
 const countViablePairs = nodes => {
@@ -153,7 +153,7 @@ const countViablePairs = nodes => {
  * Returns the number of steps to move the data to the origin, as requested for
  * part two.
  *
- * @param {Array} nodes - the parsed nodes
+ * @param {Object[]} nodes - the parsed nodes
  * @returns {number} - the answer to part two
  */
 const countSteps = nodes => {
@@ -170,7 +170,7 @@ const countSteps = nodes => {
  * - `xMax` (number): The largest X coordinate of any node
  * - `wall` (object): The coordinates of the leftmost wall node
  * - `empty` (object): The coordinates of the empty node
- * @param {Array} nodes - the parsed nodes
+ * @param {Object[]} nodes - the parsed nodes
  * @returns {Object} - the points of interest object
  */
 const findPois = nodes => {

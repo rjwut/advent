@@ -9,7 +9,7 @@ const IntcodeVm = require('./intcode');
  * new feature.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => [ 1, 2 ].map(value => run(input, value));
 

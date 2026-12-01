@@ -32,7 +32,7 @@ const DIRECTIONS = {
  * code string.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const instructions = split(input).map(line => [ ...line ]);

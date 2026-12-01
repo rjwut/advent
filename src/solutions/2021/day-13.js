@@ -26,7 +26,7 @@ const FOLD_REGEXP = /^fold along (?<axis>[xy])=(?<coord>\d+)$/;
  * resulting glyphs.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async (input, skipOcr) => {
   const { marks, folds } = parse(input);

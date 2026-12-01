@@ -9,7 +9,7 @@ const { split } = require('../util');
  * safe. If it is, I increment the second counter and break the inner loop.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input).map(

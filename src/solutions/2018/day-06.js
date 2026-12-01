@@ -25,7 +25,7 @@ const DEFAULT_PROXIMITY_THRESHOLD = 10_000;
  * counter, which is the answer to part two when the iteration is complete.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, proximityThreshold = DEFAULT_PROXIMITY_THRESHOLD) => {
   const { targets, bounds } = parse(input);
@@ -106,7 +106,7 @@ const part2 = (targets, bounds, proximityThreshold) => {
  * coordinates of that target. If there is a tie for the closest target, this
  * function will return `undefined`.
  *
- * @param {Array} coords - the coordinates to find the closest target for
+ * @param {number[]} coords - the coordinates to find the closest target for
  * @param {Array} targets - the list of target coordinates
  * @returns {Array|undefined} - the coordinates of the closest target, or
  * `undefined` if there is a tie

@@ -55,7 +55,7 @@ const START = new SimpleGrid({ data: '.#.\n..#\n###' })
  * @param {number} [enhancements] - If provided, the module simply enhances the
  * starting grid the indicated number of times and returns the number of lit
  * pixels, instead of computing the answers to each part.
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, enhancements) => {
   const rules = parse(input);

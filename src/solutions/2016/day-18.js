@@ -17,7 +17,7 @@ const RULES = [
  * count the safe tiles right then and add it to a running total.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => solve(input, [ 40, 400000 ]);
 
@@ -26,8 +26,8 @@ module.exports = input => solve(input, [ 40, 400000 ]);
  * indicated numbers of rows.
  *
  * @param {string} firstRow - the first row, using `.` and `^` characters
- * @param {Array} rowCounts - the row counts of the grids
- * @returns {Array} - the corresponding number of safe tiles
+ * @param {number[]} rowCounts - the row counts of the grids
+ * @returns {number[]} - the corresponding number of safe tiles
  */
 const solve = (firstRow, rowCounts) => {
   firstRow = [ ...firstRow.trim() ].map(chr => chr === '.' ? false : true);
@@ -38,7 +38,7 @@ const solve = (firstRow, rowCounts) => {
  * Computes the number of safe tiles in a tile grid with the indicated number
  * of rows.
  *
- * @param {Array} firstRow - an array of booleans, where `true` indicates a
+ * @param {boolean[]} firstRow - an array of booleans, where `true` indicates a
  * trap
  * @param {number} rowsToGenerate - the number of rows for this grid
  * @returns {number} - the number of safe tiles

@@ -40,7 +40,7 @@ const { split } = require('../util');
  * 2. Return the list of subgraphs.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part1ConnectionCount = 1000) => {
   const junctions = split(input).map(line => new Junction(line));

@@ -78,7 +78,7 @@ const WRITE_REGEXP = /^mem\[(?<address>\d+)\] = (?<value>\d+)$/;
  * Then we just sum all the property values to produce the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const instructions = parseInstructions(input);

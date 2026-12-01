@@ -41,7 +41,7 @@ const BASIN_SORT = (a, b) => b.size - a.size;
  * size, then compute the product of the largest three.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const basins = computeBasins(input);

@@ -71,7 +71,7 @@ const OPERATIONS = {
  * operands in order and the expected answer and get the unknown value.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => [ part1, part2 ].map(part => part(input));
 

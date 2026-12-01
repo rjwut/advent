@@ -65,7 +65,7 @@ const COMPARATORS = [ STRONGER, LONGER_THEN_STRONGER ];
  * 5. Return the strength of the best bridge for each part.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   // Parse the input into a list of components

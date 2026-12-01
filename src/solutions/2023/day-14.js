@@ -56,7 +56,7 @@ const CYCLE_COUNT = 1_000_000_000;
  * 14. Use that final state to compute the load. This is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => [ part1(input), part2(input) ];
 
@@ -128,7 +128,7 @@ class Platform extends SimpleGrid {
   /**
    * Tilts the `Platform` in the indicated direction.
    *
-   * @param {Array<number>} direction - the direction to tilt the `Platform`
+   * @param {number[]} direction - the direction to tilt the `Platform`
    */
   tilt(direction) {
     const [ dr, dc ] = direction;
@@ -164,7 +164,7 @@ class Platform extends SimpleGrid {
    * @param {Object} param0 - the stone's location
    * @param {number} param0.r - the stone's row
    * @param {number} param0.c - the stone's column
-   * @param {Array<number>} direction - the direction to roll the stone
+   * @param {number[]} direction - the direction to roll the stone
    */
   #roll({ r, c }, direction) {
     const [ dr, dc ] = direction;

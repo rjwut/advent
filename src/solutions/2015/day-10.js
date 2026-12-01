@@ -9,7 +9,7 @@ const ITERATIONS_2 = 50;
  * compute values until it gets to 50 passes.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const solver = input => {
   let value = input.trim();

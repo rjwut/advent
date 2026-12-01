@@ -17,7 +17,7 @@ const { add } = require('../math2')
  *    the answer to part 2.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const groups = split(input, { group: true, parseInt: true });

@@ -9,7 +9,7 @@ const NORMALIZED_DIGITS = [ 'o1e', 't2o', 't3e', 'f4r', 'f5e', 's6x', 's7n', 'e8
  * Extracts all digits from the given string.
  *
  * @param {string} str - the string to search
- * @returns {Array<number>} - the digits
+ * @returns {number[]} - the digits
  */
 const extractDigits = str => str.match(/\d/g)
   .map(digit => parseInt(digit, 10));
@@ -56,7 +56,7 @@ const DIGIT_FINDERS = [
  * digits from the resulting string the same way we do for part one.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const lines = split(input);
@@ -71,7 +71,7 @@ module.exports = (input, part) => {
 /**
  * Solve the puzzle for the given lines and digit finding function.
  *
- * @param {Array<string>} lines - the input lines
+ * @param {string[]} lines - the input lines
  * @param {Function} fn - a function which extracts all the digits
  * @returns {number} - the answer for this part
  */

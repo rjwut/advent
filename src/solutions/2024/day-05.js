@@ -24,7 +24,7 @@ const { arraysEqual, split } = require('../util');
  * more pages remain in the update. The update is now sorted.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { rules, updates } = parse(input);

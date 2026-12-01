@@ -66,7 +66,7 @@ const SPELL_LOOKUP = Object.fromEntries(
  * - `spells: string[]`: The spells cast by the player so far
  *
  * @param {Object} state - the current game state
- * @returns {Array<Object>} - the possible next states
+ * @returns {Object[]} - the possible next states
  */
 module.exports = state => {
   /**
@@ -89,7 +89,7 @@ module.exports = state => {
    * Determines what spells the player can cast and what next states would
    * result.
    *
-   * @returns {Array<Object>} - the resulting states
+   * @returns {Object[]} - the resulting states
    */
   const castSpell = () => {
     const canCast = spell => state.me.mana >= spell.cost && (
@@ -122,7 +122,7 @@ module.exports = state => {
   /**
    * Applies the boss's attack.
    *
-   * @returns {Array<Object>} - the resulting state
+   * @returns {Object[]} - the resulting state
    */
   const bossAttack = () => {
     const damage = Math.max(state.boss.damage - state.me.armor, 1);

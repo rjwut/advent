@@ -29,7 +29,7 @@ const SCREEN_SIZE = { x: 42, y: 25 };
  * @param {string} input - the puzzle input
  * @param {boolean} debug - if `true`, the game is rendered on the screen for
  * part 2
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, debug) => {
   return [ part1(input), part2(input, debug) ];
@@ -175,7 +175,7 @@ class Screen {
   /**
    * Writes a tile to the tile array.
    *
-   * @param {Array} coords - the tile coordinates
+   * @param {number[]} coords - the tile coordinates
    * @param {number} tile - the tile ID
    */
   write(coords, tile) {

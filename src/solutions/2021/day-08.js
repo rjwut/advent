@@ -33,7 +33,7 @@ const UNIQUE_PATTERN_LENGTHS = [ 2, 3, 4, 7 ];
  * output value for each display and sum them up.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = parse(input);

@@ -94,7 +94,7 @@ const RECURSION_LIMIT = 5;
  * expression and count up the ones that match.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { rules, messages } = parse(input);

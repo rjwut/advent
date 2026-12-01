@@ -67,7 +67,7 @@ module.exports = (input, part) => {
  *
  * @param {Array} seed - the starting recipes
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 const run = (seed, input) => {
   input = input.trim();

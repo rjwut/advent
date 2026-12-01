@@ -39,7 +39,7 @@ const TURNS = [ 1, 3 ];
  *   more than once. The size of the `Set` is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const maze = new SimpleGrid({ data: input });

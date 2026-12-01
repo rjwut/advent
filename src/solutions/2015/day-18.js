@@ -18,7 +18,7 @@ const DEFAULT_STEPS = 100;
  *
  * @param {string} input - the puzzle input
  * @param {number} [steps=100] - the number of steps to simulate
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, steps = DEFAULT_STEPS) => {
   const games = [

@@ -25,7 +25,7 @@ const THROWS = {
  * them up to get the answer for that part.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const throws = split(input);

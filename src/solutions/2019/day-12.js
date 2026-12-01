@@ -25,7 +25,7 @@ const AXIS_INDEXES = [ 0, 1, 2 ];
  * for all three axes are found.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, targetSteps = 1000) => {
   const system = parse(input);

@@ -26,7 +26,7 @@ const LONGEST_PATH_FN = (p1, p2) => p2.distance - p1.distance;
  * distance, and return the shortest/longest one.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const graph = parse(input);

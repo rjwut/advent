@@ -32,7 +32,7 @@ const { add } = require('../math2');
  * restore the cell to its original value and continue searching.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const grids = input.split('\n\n')

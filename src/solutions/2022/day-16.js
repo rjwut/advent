@@ -38,7 +38,7 @@ const START_VALVE_ID = 'AA';
  * from each. The scenario that produces the best sum is the one we want.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const graph = parse(input);
@@ -199,8 +199,8 @@ const findOptimalPath = (start, toOpen, pathMap, maxTime) => {
  * `Valve`s (plus or minus one) and there are no duplicates where the two sub-lists are simply
  * switched.
  *
- * @param {Array<Valve>} - the `Valve`s
- * @returns {Array<Array<Valves>>} - the two sub-arrays
+ * @param {Valve[]} valves - the `Valve`s
+ * @returns {Valve[][]} - the two sub-arrays
  */
 const divideWork = valves => {
   const half = Math.floor(valves.length / 2);
@@ -251,7 +251,7 @@ const divideWork = valves => {
  * `findOptimalPath()`.
  *
  * @param {Valve} start - the start `Valve`
- * @param {Array<Array<Array<Valve>>>} scenarios - the list of scenarios
+ * @param {Valve[][][]} scenarios - the list of scenarios
  * @param {Map<string, Map<string, number>>} pathMap - the optimized graph
  * @returns {number} - the most released pressure of any scenario
  */

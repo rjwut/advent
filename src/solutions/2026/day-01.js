@@ -13,7 +13,7 @@ const { split } = require('../util');
  * parts.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   // Build a Map of the number of times each value occurs

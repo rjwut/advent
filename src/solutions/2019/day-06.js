@@ -25,7 +25,7 @@ const LINE_REGEXP = /^(?<orbitee>\w+)\)(?<orbiter>\w+)$/;
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part to return
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, part) => {
   const tree = buildTree(input);

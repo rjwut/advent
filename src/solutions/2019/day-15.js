@@ -74,7 +74,7 @@ const Tile = {
  *    answer to part two. See the documenation for `oxygenate()` for details.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { grid, o2 } = explore(input);
@@ -278,7 +278,7 @@ class Grid {
    * Retrieves the `Cell` at the given coordinates. If no `Cell` exists there,
    * a new `EMPTY` `Cell` is created.
    *
-   * @param {Array} coords - the coordinates of the `Cell` to retrieve
+   * @param {number[]} coords - the coordinates of the `Cell` to retrieve
    * @returns {Cell} - the `Cell` at those coordinates
    */
   get(coords) {
@@ -296,7 +296,7 @@ class Grid {
    * Updates an `UNKNOWN` `Cell` in response to the `Droid`'s attempt to move
    * into it.
    *
-   * @param {Array} coords - the coordinates from which the `Droid` attempted
+   * @param {number[]} coords - the coordinates from which the `Droid` attempted
    * to move
    * @param {Object} direction - the direction in which the `Droid` attempted
    * to move
@@ -385,7 +385,7 @@ class Grid {
   /**
    * Finds adjacent `Cell`s which contain the indicated tile.
    *
-   * @param {Array} coords - the coordinates of the starting `Cell`
+   * @param {number[]} coords - the coordinates of the starting `Cell`
    * @param {string} tile - the tile to match
    * @returns {Array} - a list of direction objects pointing to adjacent
    * `Cell`s which contain the indicated tile
@@ -448,7 +448,7 @@ class Grid {
  * Returns the coordinates which are adjacent to the given coordinates in the
  * named direction.
  *
- * @param {Array} coords - the starting coordinates
+ * @param {number[]} coords - the starting coordinates
  * @param {Object} direction - the direction to look
  * @returns {Array} - the adjacent coordinates
  */
@@ -467,7 +467,7 @@ class Cell {
    * Creates a new `Cell` with the given coordinates. Starts out containing
    * `UNKNOWN`.
    *
-   * @param {Array} coords - the coordinates of the cell
+   * @param {number[]} coords - the coordinates of the cell
    */
   constructor(coords) {
     this.coords = coords;

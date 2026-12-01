@@ -30,7 +30,7 @@ const LINE_REGEXP = /^(?<depth>\d+): (?<range>\d+)$/gm;
  * to be fast, but the answer came back in less than a second on my machine.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const scanners = match(input, LINE_REGEXP, matchObj => ({
@@ -46,7 +46,7 @@ module.exports = input => {
  * multiply together the `depth` and `range` of each scanner and sum the
  * products.
  *
- * @param {Array} scanners - the list of scanners
+ * @param {Object[]} scanners - the list of scanners
  * @returns {number} - the answer to part one
  */
 const part1 = scanners => scanners.filter(({ depth, cycle }) => depth % cycle === 0)
@@ -56,7 +56,7 @@ const part1 = scanners => scanners.filter(({ depth, cycle }) => depth % cycle ==
  * Determine the smallest delay that allows us to pass all scanners without
  * getting caught.
  *
- * @param {Array} scanners - the list of scanners
+ * @param {Object[]} scanners - the list of scanners
  * @returns {number} - the answer to part two
  */
 const part2 = scanners => {

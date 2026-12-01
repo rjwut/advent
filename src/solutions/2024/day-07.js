@@ -36,7 +36,7 @@ const OPERATIONS = [
  * The answers for all equations found to be possibly true are summed to produce the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const equations = parse(input);

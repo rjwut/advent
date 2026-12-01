@@ -39,7 +39,7 @@ const OPS = {
  * summed to get the answer to part 2.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const { grid, ops } = parse(input);

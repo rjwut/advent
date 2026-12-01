@@ -26,7 +26,7 @@ const INVALID_CHAR_CODES = [ 'i', 'l', 'o' ].map(chr => chr.charCodeAt(0));
  * password.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const codes = toCodeArray(input.trim());
@@ -37,7 +37,7 @@ module.exports = input => {
  * Returns the next valid password after the one represented by the given array
  * of character codes.
  *
- * @param {Array<number>} codes - the current password's character codes
+ * @param {number[]} codes - the current password's character codes
  * @returns {string} - the next password
  */
 const findNextValidPassword = codes => {
@@ -54,7 +54,7 @@ const findNextValidPassword = codes => {
  * `o`), this will iterate to the first password after it that doesn't contain
  * any of them. Note that the resulting password may still not be valid.
  *
- * @param {Array<number>} codes - the character codes of the password to check
+ * @param {number[]} codes - the character codes of the password to check
  */
 const incrementPastInvalidCodes = codes => {
   const index = codes.findIndex(code => INVALID_CHAR_CODES.includes(code));
@@ -69,7 +69,7 @@ const incrementPastInvalidCodes = codes => {
  * Determines whether the password contains a three-character straight of
  * increasing characters.
  *
- * @param {Array<number>} codes - the character codes of the password to check
+ * @param {number[]} codes - the character codes of the password to check
  * @returns {boolean} - whether the required straight was found
  */
 const hasThreeSequentials = codes => {
@@ -90,7 +90,7 @@ const hasThreeSequentials = codes => {
  * Determines whether the password contains two sets of adjacent doubled
  * characters.
  *
- * @param {Array<number>} codes - the character codes of the password to check
+ * @param {number[]} codes - the character codes of the password to check
  * @returns {boolean} - whether the required straight was found
  */
 const hasTwoDoubles = codes => {
@@ -116,7 +116,7 @@ const hasTwoDoubles = codes => {
  * Increments the character at given index. If it rolls over from `z` back to
  * `a`, the character to its left will roll over as well, and so on.
  *
- * @param {Array<number>} codes - the character codes of the password
+ * @param {number[]} codes - the character codes of the password
  * @param {number} index - the character index to increment
  */
 const incrementAt = (codes, index) => {
@@ -137,7 +137,7 @@ const incrementAt = (codes, index) => {
  * Converts the given password to an array of character codes.
  *
  * @param {string} password - the password to convert
- * @returns {Array<number>} - the character codes
+ * @returns {number[]} - the character codes
  */
 const toCodeArray = password => {
   const codes = [];
@@ -152,7 +152,7 @@ const toCodeArray = password => {
 /**
  * Converts an array of character codes to a string.
  *
- * @param {Array<number>} codes - the array of character codes
+ * @param {number[]} codes - the array of character codes
  * @returns {string} - the corresponding password
  */
 const toPassword = codes => codes.map(code => String.fromCharCode(code)).join('');

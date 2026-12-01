@@ -104,7 +104,7 @@ const COMPARATORS = [
  * times its (one-based) position in the sorted array.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const hands = split(input).map(line => new Hand(line));
@@ -130,7 +130,7 @@ class Hand {
    * 6. high card
    *
    * @param {string} cards - the cards, as a string like `'7K4JK'`
-   * @returns {Array<number>} - the sort order of the detected hand type for each part
+   * @returns {number[]} - the sort order of the detected hand type for each part
    */
   static computeTypes(cards) {
     const typeWithoutWild = HandType.detect(cards);
@@ -201,7 +201,7 @@ class Hand {
   }
 
   /**
-   * @returns {Array<number>} - the sort order of the detected hand type for each part
+   * @returns {number[]} - the sort order of the detected hand type for each part
    */
   get types() {
     return this.#types;
@@ -214,7 +214,7 @@ class Hand {
  * return value of `[ 2, 3 ]` would also constitute a full house.)
  *
  * @param {string} cards - the cards in this `Hand`, as a string like `'7K4JK'`
- * @returns {Array<number>} - the number of cards in each distinct rank in the hand
+ * @returns {number[]} - the number of cards in each distinct rank in the hand
  */
 const groupCards = cards => {
   const map = [ ...cards ].reduce((groups, card) => {

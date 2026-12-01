@@ -35,7 +35,7 @@ const DECRYPTION_KEY = 811589153;
  * produces the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const values = split(input, { parseInt: true });
@@ -48,7 +48,7 @@ module.exports = input => {
 /**
  * Performs the mixing operation and returns the resulting answer.
  *
- * @param {Array<number>} values - the input values
+ * @param {number[]} values - the input values
  * @param {number} decryptionKey - the decryption key
  * @param {number} times - the number of times to perform the mix
  * @returns {number} - the answer

@@ -54,7 +54,7 @@ const ARGS = [
  * of times the values produced by the `Generator`s match.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const seeds = input.match(INPUT_REGEXP).slice(1).map(Number);

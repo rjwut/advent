@@ -9,7 +9,7 @@ const ANGLE_SORT = (a, b) => a.angle - b.angle;
  * any other asteroid.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const asteroids = parse(input);

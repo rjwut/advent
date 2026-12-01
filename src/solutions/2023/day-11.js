@@ -41,7 +41,7 @@ const EXPANSION = [ 1, 999_999 ];
  * each pair of galaxies and sum the distances together to get the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const grid = new SimpleGrid({ data: input });
@@ -63,9 +63,9 @@ module.exports = input => {
  * expects coordinates to be arrays of the form `[ r, c ]`. So this function also performs that
  * conversion while it's doing the expansion.
  *
- * @param {Array<Object>} galaxies - the galaxy coordinates before expansion
+ * @param {Object[]} galaxies - the galaxy coordinates before expansion
  * @param {number} expansion - the number of rows/columns to expand each empty row/column by
- * @returns {Array<Array<number>>} - the galaxy coordinates after expansion
+ * @returns {number[][]} - the galaxy coordinates after expansion
  */
 const expand = (galaxies, expansion) => {
   // Find the empty rows and columns
@@ -93,7 +93,7 @@ const expand = (galaxies, expansion) => {
  * Compute the distance between every pair of coordinates in the given array, and sum the
  * distances.
  *
- * @param {Array<Array<number>>} galaxies - the galaxy coordinates
+ * @param {number[][]} galaxies - the galaxy coordinates
  * @returns {number} - the sum of the distances
  */
 const computeDistances = galaxies => {

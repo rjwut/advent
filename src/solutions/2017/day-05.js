@@ -9,7 +9,7 @@ const { split } = require('../util');
  * amount by which it should be moved _before_ you change it, not after.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const jumps = split(input, { parseInt: true });

@@ -291,7 +291,7 @@ class Vm extends EventEmitter {
   }
 
   /**
-   * @returns {Array<number|bigint>} - a copy of the output array (the output is not dequeued)
+   * @returns {number[]|bigint[]} - a copy of the output array (the output is not dequeued)
    */
   cloneOutput() {
     return [ ...this.#output ];
@@ -305,7 +305,7 @@ class Vm extends EventEmitter {
   }
 
   /**
-   * @returns {Array<number|bigint>} - a copy of the output array (which is now dequeued)
+   * @returns {number[]|bigint[]} - a copy of the output array (which is now dequeued)
    */
   dequeueAllOutput() {
     const output = this.#output;

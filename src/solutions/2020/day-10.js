@@ -38,7 +38,7 @@ const NUMERIC_SORT = (a, b) => a - b;
  * whether the value of that index is found in our input list.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input, { parseInt: true }).sort(NUMERIC_SORT);

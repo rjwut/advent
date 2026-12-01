@@ -49,7 +49,7 @@ const OPERATIONS = [
  * depend on those previous wires, and so on until all the wires are set.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const instructions = sort(split(input).map(parse));
@@ -103,8 +103,8 @@ const parse = line => {
 /**
  * Sorts the instructions according to the order in which they should be executed.
  *
- * @param {Array<Object>} instructions - the instruction objects
- * @returns {Array<Object>} - the sorted instructions
+ * @param {Object[]} instructions - the instruction objects
+ * @returns {Object[]} - the sorted instructions
  */
 const sort = instructions => {
   const sorted = [];

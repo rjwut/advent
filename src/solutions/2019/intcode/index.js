@@ -23,7 +23,7 @@ class IntcodeVm extends Vm {
    * Evaluates an argument to its actual value. This considers the current parameter mode and
    * whether the value is intended to be a destination address for writing a value.
    *
-   * @param {Array<number>} args - the arguments array
+   * @param {number[]} args - the arguments array
    * @param {number} index - the index of the argument to evaluate
    * @param {boolean} forWriting - whether the argument is an address to which a value should be
    * written

@@ -33,7 +33,7 @@ const DIRECTIONS = {
  * of visited coordinates. When all moves have been executed, the size of that `Set` is the answer.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const moves = parse(input);
@@ -44,7 +44,7 @@ module.exports = input => {
  * Parse the input into an array of move deltas.
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Array<number>>} - the move deltas
+ * @returns {number[][]} - the move deltas
  */
 const parse = input => {
   return match(input, REGEXP, { steps: Number })
@@ -63,7 +63,7 @@ const parse = input => {
  * Simulates the movement of the rope.
  *
  * @param {number} ropeLength - the length of the rope
- * @param {Array<Array<number>>} moves - the moves to execute on the head of the rope
+ * @param {number[][]} moves - the moves to execute on the head of the rope
  * @returns {number} - the number of unique positions occupied by the tail of the rope
  */
 const simulate = (ropeLength, moves) => {

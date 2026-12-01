@@ -18,7 +18,7 @@ const FILTERS = [ NO_FILTER, TARGET_CALORIES_FILTER ];
  * there produce the recipe's score. The `#analyze()` method does this,
  * returning an object representing the results of the analysis: the recipe's
  * `score` and number of `calories`.
- * 
+ *
  * The difference between the two parts is the definition of the "best" recipe:
  * for part one, it's the one that has the best overall score. For part two,
  * there's an additional requirement that the cookie must have exactly 500
@@ -29,7 +29,7 @@ const FILTERS = [ NO_FILTER, TARGET_CALORIES_FILTER ];
  * score of `-Infinity`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   return new Kitchen(input).findBestRecipes(FILTERS);
@@ -73,12 +73,12 @@ class Kitchen {
    * This is a recursive function; the latter two arguments are used to pass
    * along recursion state.
    *
-   * @param {Array<Function>} filters - the filter functions
-   * @param {Array<Array<string,number>>} [currentRecipe] - the partial recipe
+   * @param {Function[]} filters - the filter functions
+   * @param {(string|number)[][]} [currentRecipe] - the partial recipe
    * being built in this recursion branch
    * @param {number} teaspoonsLeft - the number of teaspoons of ingredients
    * that can still be added to the recipe
-   * @returns {Array<number>} - the best recipe score for each of the given
+   * @returns {number[]} - the best recipe score for each of the given
    * `filters`
    */
   findBestRecipes(filters, currentRecipe = [], teaspoonsLeft = MAX_TEASPOONS) {
@@ -126,7 +126,7 @@ class Kitchen {
    *
    * The returned object has `score` and `calories` properties.
    *
-   * @param {Array<Array<string,number>>} recipe - the recipe to analyze
+   * @param {(string|number)[][]} recipe - the recipe to analyze
    * @returns {Object} - the result of the analysis
    */
   #analyze(recipe) {

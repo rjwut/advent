@@ -43,7 +43,7 @@ const LIMIT = 100;
  * Both parts of the puzzle can be solved in a single pass.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const turns = split(

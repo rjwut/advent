@@ -26,7 +26,7 @@ const ElfcodeVm = require('./elfcode');
  * we just compute its factors and add them up.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const vm = new ElfcodeVm();

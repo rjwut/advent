@@ -24,7 +24,7 @@ const PART_2_INDEX = 49;
  * out-of-bounds pixel is queried.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const image = new Image(input);

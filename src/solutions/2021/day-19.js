@@ -71,7 +71,7 @@ const ORIENTATIONS = [
  * their positions are known.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const scanners = parse(input);
@@ -244,7 +244,7 @@ class Beacon {
   /**
    * Constructs a new `Beacon` from the given coordinates.
    *
-   * @param {Array} coords - the coordinates of this `Beacon` 
+   * @param {number[]} coords - the coordinates of this `Beacon` 
    */
   constructor(coords) {
     if (typeof coords === 'string') {

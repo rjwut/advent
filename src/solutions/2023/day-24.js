@@ -85,7 +85,7 @@ const COORD_MAX = 400_000_000_000_000;
  * together its coordinates is the answer to part two.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = async (input, coordMin = COORD_MIN, coordMax = COORD_MAX) => {
   const hailstones = parse(input);
@@ -99,7 +99,7 @@ module.exports = async (input, coordMin = COORD_MIN, coordMax = COORD_MAX) => {
  * Parses the input into an array of `Hailstone` objects.
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Hailstone>} - the parsed hailstones
+ * @returns {Hailstone[]} - the parsed hailstones
  */
 const parse = input => match(input, HAILSTONE_REGEXP, {
   px: Number, py: Number, pz: Number, vx: Number, vy: Number, vz: Number,
@@ -109,7 +109,7 @@ const parse = input => match(input, HAILSTONE_REGEXP, {
  * Counts the number of intersections of the hailstones' paths on the XY plane that occur in the
  * future within the given range of values.
  *
- * @param {Array<Hailstone>} hailstones - the hailstones
+ * @param {Hailstone[]} hailstones - the hailstones
  * @param {number} coordMin - the minimum value of X and Y
  * @param {number} coordMax - the maximum value of X and Y
  * @returns {number} - the number of intersections

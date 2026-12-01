@@ -33,7 +33,7 @@ const ACTIONS = {
  * which we've already computed.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const instructions = match(input, INSTRUCTION_REGEXP, {

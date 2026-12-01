@@ -8,7 +8,7 @@ const { split } = require('../util');
  * one using a window size of `1` and part two using a window size of `3`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const depths = split(input, { parseInt: true });

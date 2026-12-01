@@ -124,7 +124,7 @@ const MAX_DISTANCE = 3;
  * have been grouped by their constellations. In this case, the answer is `3`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const points = split(input).map(line => line.split(',').map(Number));

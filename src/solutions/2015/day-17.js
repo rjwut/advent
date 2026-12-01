@@ -37,7 +37,7 @@ const DEFAULT_TARGET_LITERS = 150;
  *
  * @param {string} input - the puzzle input
  * @param {number} [targetLiters=150] - the number of liters of eggnog to store
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, targetLiters = DEFAULT_TARGET_LITERS) => {
   const containers = split(input, { parseInt: true });

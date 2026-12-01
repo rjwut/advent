@@ -11,7 +11,7 @@ const { add } = require('../math2');
  * numbers, I added `5` to the `copies` property of the next `2` cards.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const cards = split(input).map(line => new Card(line));
@@ -21,7 +21,7 @@ module.exports = input => {
 /**
  * Solves part one by adding together the scores for each `Card`.
  *
- * @param {Array<Card>} cards - the `Card`s to score
+ * @param {Card[]} cards - the `Card`s to score
  * @returns {number} - the total score
  */
 const part1 = cards => add(cards.map(card => card.score));
@@ -29,7 +29,7 @@ const part1 = cards => add(cards.map(card => card.score));
 /**
  * Solves part two by determining how many `Card`s we have.
  *
- * @param {Array<Card>} cards - the `Card`s to score
+ * @param {Card[]} cards - the `Card`s to score
  * @returns {number} - the number of `Card`s
  */
 const part2 = cards => {
@@ -86,7 +86,7 @@ class Card {
  * Converts a string of space-separated numbers to an array of numbers.
  *
  * @param {string} str - the number string
- * @returns {Array<number>} - the actual values
+ * @returns {number[]} - the actual values
  */
 const numbersStrToNumbers = str => str.trim()
   .split(/\s+/)

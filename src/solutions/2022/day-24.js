@@ -42,7 +42,7 @@ const ELF_DIRECTIONS = [
  * index for the start so that blizzard positions would be correct for each leg.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const valley = new Valley(input);
@@ -59,8 +59,8 @@ module.exports = input => {
  * assuming you start at the time `t0`.
  *
  * @param {Valley} valley - the `Valley` instance that stores the blizzard information
- * @param {Array<number>} start - the spacial coordinates of the starting location
- * @param {Array<number>} goal - the spacial coordinates of the goal location
+ * @param {number[]} start - the spacial coordinates of the starting location
+ * @param {number[]} goal - the spacial coordinates of the goal location
  * @param {number} t0 - the starting time index
  * @returns {number} - the time index when you arrive at `goal`
  */
@@ -146,7 +146,7 @@ class Valley {
    * Given the spacial and temporal coordinates of a location, returns whether it is safe to be
    * there at that time.
    *
-   * @param {Array<number} param0 - the coordinates (row, column, time)
+   * @param {number[]} param0 - the coordinates (row, column, time)
    * @returns {boolean} - whether that location is safe
    */
   isSafe([ r, c, t ]) {
@@ -221,7 +221,7 @@ class Blizzard {
    * @param {number} cols - the number of columns in the valley interior
    * @param {number} r - the starting row for the blizzard
    * @param {number} c - the starting column for the blizzard
-   * @param {Array<number>} dir
+   * @param {number[]} dir
    */
   constructor(rows, cols, r, c, dir) {
     const index0 = r * cols + c;

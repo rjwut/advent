@@ -38,7 +38,7 @@ const DIRECTIONS = [
  * part two answer until I realized I had the coordinates swapped!
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = (input, size = 71, part1Bytes = 1024) => {
   const goal = [ size - 1, size - 1 ];

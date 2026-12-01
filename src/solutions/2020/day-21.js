@@ -34,7 +34,7 @@ const LINE_REGEXP = /^(?<ingredients>.+) \(contains (?<allergens>.+)\)$/;
  *   extract their ingredients and `join()` them.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const foods = parse(input);

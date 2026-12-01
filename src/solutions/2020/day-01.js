@@ -13,7 +13,7 @@ const TARGET = 2020;
  * that would add up to the target sum is present in the array.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = split(input, { parseInt: true });

@@ -10,7 +10,7 @@
  * bit you read.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   input = input.trim();
@@ -33,7 +33,7 @@ const solve = (input, length) => computeChecksum(generateData(input, length));
  *
  * @param {string} input - the initial state (the puzzle input)
  * @param {number} length - the desired data length
- * @returns {Array} - the generated data
+ * @returns {string[]} - the generated data
  */
 const generateData = (input, length) => {
   let bits = [ ...input ];
@@ -53,7 +53,7 @@ const generateData = (input, length) => {
 /**
  * Computes the checksum for the given bits.
  *
- * @param {Array} bits - the bits to compute the checksum for
+ * @param {string[]} bits - the bits to compute the checksum for
  * @returns {string} - the checksum
  */
 const computeChecksum = bits => {

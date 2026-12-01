@@ -53,7 +53,7 @@ const { max, min, multiply } = require('../math2');
  * multiply them together, and return the product.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const values = parse(input);

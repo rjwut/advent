@@ -54,7 +54,7 @@ const Directions = Object.values(Direction);
  * discrepancy.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
 module.exports = input => {
   const steps = parse(input);
@@ -70,7 +70,7 @@ module.exports = input => {
  * step is an object with a `dir`ection and a `dist`ance.
  *
  * @param {string} input - the puzzle input
- * @returns {Array<Array<Object>>} - the parsed steps
+ * @returns {Object[][]} - the parsed steps
  */
 const parse = input => {
   return match(input, STEP_REGEXP, ({ dir0, dist0, dist1, dir1 }) => {
@@ -86,8 +86,8 @@ const parse = input => {
  * Converts an array of steps to an array of vertices. Each vertex is an array of two coordinate
  * values.
  *
- * @param {Array<Object>} steps - the steps to convert
- * @returns {Array<Array<number>>} - the vertices
+ * @param {Object[]} steps - the steps to convert
+ * @returns {number[][]} - the vertices
  */
 const buildVertices = steps => {
   let pos = [ 0, 0 ];

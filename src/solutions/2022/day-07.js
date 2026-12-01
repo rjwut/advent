@@ -26,7 +26,7 @@ const REQUIRED_FREE = 30_000_000;
  *   directory encountered that is at least as large as the space you need to free up.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the puzzle answers
+ * @returns {any[]} - the puzzle answers
  */
  module.exports = input => {
   const root = parse(input);

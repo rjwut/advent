@@ -3,11 +3,11 @@ const { split } = require('../util');
 /**
  * # [Advent of Code 2026 Day 4](https://adventofcode.com/2026/day/4)
  *
- * The brute force approach would involve generating instruction sequences to try and test them
- * against the barcode. However, each additional instruction multiplies the number of combinations
- * by six, resulting in exponential growth that quickly becomes infeasible. Instead, we can do the
- * opposite: starting with a length of `1`, generate an empty array of instructions, and fill it as
- * you iterate through the barcode. If the current color in the barcode is `?`, we simply skip it.
+ * The brute force approach would involve generating instruction sequences to test against a
+ * barcode. However, each additional instruction multiplies the number of combinations by six,
+ * resulting in exponential growth that quickly becomes infeasible. Instead, we can do the opposite:
+ * starting with a length of `1`, generate an empty array of instructions, and fill it as you
+ * iterate through the barcode. If the current color in the barcode is `?`, we simply skip it.
  * Otherwise, we compare that color against the corresponding instruction. If the current
  * instruction is empty, we write the current color into that slot. Otherwise, we continue if the
  * colors match. If they don't, the current instruction length won't work and abort and move to the

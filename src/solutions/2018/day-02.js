@@ -34,7 +34,7 @@ module.exports = (input, part) => {
 /**
  * Produces the answer to part one of the puzzle.
  *
- * @param {Array} boxIds - the box IDs
+ * @param {string[]} boxIds - the box IDs
  * @returns {number} - the answer to part one
  */
 const part1 = boxIds => {
@@ -53,7 +53,7 @@ const part1 = boxIds => {
 /**
  * Produces the answer to part two of the puzzle.
  *
- * @param {Array} boxIds - the box IDs
+ * @param {string[]} boxIds - the box IDs
  * @returns {string} - the answer to part two
  */
 const part2 = boxIds => {
@@ -78,7 +78,7 @@ const part2 = boxIds => {
  * given box ID.
  *
  * @param {string} boxId - the box ID
- * @returns {Map} - the character counts
+ * @returns {Map<string, number>} - the character counts
  */
 const countLetters = boxId => [ ...boxId ].reduce((map, chr) => {
   map.set(chr, (map.get(chr) ?? 0) + 1);

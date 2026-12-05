@@ -5,8 +5,8 @@ const MOVES = {
   /**
    * Swaps the programs at the given indices.
    *
-   * @param {Array} programs - the program array
-   * @param {Array} args - two elements: the indexes to swap
+   * @param {string[]} programs - the program array
+   * @param {[ number, number ]} args - two elements: the indexes to swap
    */
   exchange: (programs, [ index0, index1 ]) => {
     const temp = programs[index0];
@@ -17,8 +17,8 @@ const MOVES = {
   /**
    * Swaps the two named programs.
    *
-   * @param {Array} programs - the program array
-   * @param {Array} args - two elements: the programs to swap
+   * @param {string[]} programs - the program array
+   * @param {[ string, string ]} args - two elements: the programs to swap
    */
   partner: (programs, [ parter0, partner1 ]) => {
     MOVES.exchange(programs, [ programs.indexOf(parter0), programs.indexOf(partner1) ]);
@@ -28,8 +28,8 @@ const MOVES = {
    * Takes the given number of programs from the end of the array and moves
    * them to the front of the array.
    *
-   * @param {Array} programs - the program array
-   * @param {Array} args - one element: the number of programs to spin
+   * @param {string[]} programs - the program array
+   * @param {[ number ]} args - one element: the number of programs to spin
    */
   spin: (programs, [ amount ]) => {
     programs.splice(0, 0, ...programs.splice(programs.length - amount, amount));
@@ -96,12 +96,12 @@ module.exports = (input, size = DEFAULT_SIZE) => {
  * Parses the input into an array of move objects. Each move object has the
  * following properties:
  *
- * - `type` (string): One of `'exchange'`, `'partner'`, or `'spin'`
- * - `args` (`Array`): An array of arguments for the move; there may be one or
+ * - `type: string`: One of `'exchange'`, `'partner'`, or `'spin'`
+ * - `args: number[]|string[]`: An array of arguments for the move; there may be one or
  *   two elements, and they may be integers or characters, depending on `type`.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the parsed moves
+ * @returns {Object[]} - the parsed moves
  */
 const parse = input => [ ...input.matchAll(MOVES_REGEXP) ]
   .map(match => {
@@ -117,7 +117,7 @@ const parse = input => [ ...input.matchAll(MOVES_REGEXP) ]
  * so that we don't have to brute force it all the way to the target number of
  * dances.
  *
- * @param {Array} moves - the moves to be performed for each dance
+ * @param {Object[]} moves - the moves to be performed for each dance
  * @param {number} size - the size of the program array
  * @returns {Function} - the function that can produce the state after the
  * desired number of dances
@@ -131,7 +131,7 @@ const buildDanceComputer = (moves, size) => {
   }
 
   const startState = programs.join('');
-  // Create lookup Array
+  // Create lookup array
   const states = [];
   states[0] = startState;
   let danceCount = 0, cycleLength = 0;

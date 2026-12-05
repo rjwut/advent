@@ -16,7 +16,7 @@ const { split } = require('../util');
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part to solve
- * @returns {Array} - the puzzle solution(s)
+ * @returns {any[]} - the puzzle solution(s)
  */
 module.exports = (input, part) => {
   const changes = split(input, { parseInt: true });
@@ -32,7 +32,7 @@ module.exports = (input, part) => {
 /**
  * Produces the answer to part two of the puzzle.
  *
- * @param {Array} changes - the changes array
+ * @param {number[]} changes - the changes array
  * @returns {number} - the answer to part two
  */
 const part2 = changes => {

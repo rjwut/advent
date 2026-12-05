@@ -69,8 +69,8 @@ const part2 = vm => {
 /**
  * Computes all factors of the given number.
  *
- * @param {nunber} n - the number to factorize
- * @returns {Array} - the factors of `n`
+ * @param {number} n - the number to factorize
+ * @returns {number[]} - the factors of `n`
  */
 const computeFactors = n => {
   const factors = [];

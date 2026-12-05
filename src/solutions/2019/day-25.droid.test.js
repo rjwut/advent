@@ -114,7 +114,7 @@ describe('2019 Day 25 - droid', () => {
     /**
      * Build the events for getting rejected by security.
      *
-     * @returns {Array} - the events for the rejection
+     * @returns {Object[]} - the events for the rejection
      */
      const buildRejection = () => {
       const events = [

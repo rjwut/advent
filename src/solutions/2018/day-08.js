@@ -48,7 +48,7 @@ const parse = input => {
  * 7. Increase `node.width` by `metadataLength`.
  * 8. Return `node`.
  *
- * @param {Array} license - the license values 
+ * @param {number[]} license - the license values
  * @param {number} index - the current index in the license array
  * @returns {Object} - the parsed node object
  */
@@ -85,7 +85,7 @@ const parse = input => {
  * 3. Return the sum.
  *
  * @param {Object} node - the node to compute the sum for
- * @returns {number} - the sum of all metadate entries at or under this node
+ * @returns {number} - the sum of all metadata entries at or under this node
  */
 const sumMetadata = node => add(node.metadata) +
   node.children.reduce((sum, child) => sum + sumMetadata(child), 0);

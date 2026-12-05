@@ -30,9 +30,9 @@ const MINUTES_PER_HOUR = 60;
  * I then iterate the events and compile a sleep profile for each guard. Each
  * profile has the following properties:
  *
- * - `id` (number): The ID of the guard
- * - `timeAsleep` (number): The total time the guard was asleep
- * - `minutes` (Array): An array of 60 elements corresponding to the minutes
+ * - `id: number`: The ID of the guard
+ * - `timeAsleep: number`: The total time the guard was asleep
+ * - `minutes: number[]`: An array of 60 elements corresponding to the minutes
  *   being tracked. Each element contains the number of times that the guard
  *   has been observed sleeping at that minute.
  *
@@ -41,7 +41,7 @@ const MINUTES_PER_HOUR = 60;
  * - `'begins shift'`
  *   1. Note the current guard ID.
  * - `'falls asleep'`
- *   2. Note the current minute.
+ *   1. Note the current minute.
  * - `'wakes up'`
  *   1. Retrieve the profile for the current guard, creating a new profile if
  *      this is the first time we've seen them.
@@ -93,7 +93,7 @@ module.exports = input => {
  *   asleep'`, or `'wakes up'`)
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the parsed events
+ * @returns {Object[]} - the parsed events
  */
 const parse = input => match(input, EVENT_REGEXP, {
   month: Number,
@@ -106,14 +106,14 @@ const parse = input => match(input, EVENT_REGEXP, {
 /**
  * Compiles the events into a sleep profile object for each guard:
  *
- * - `id` (number): The ID of the guard
- * - `timeAsleep` (number): The total time the guard was asleep
- * - `minutes` (Array): An array of 60 elements corresponding to the minutes
+ * - `id: number`: The ID of the guard
+ * - `timeAsleep: number`: The total time the guard was asleep
+ * - `minutes: number[]`: An array of 60 elements corresponding to the minutes
  *   being tracked. Each element contains the number of times that the guard
  *   has been observed sleeping at that minute.
  *
- * @param {Array} events - the events objects
- * @returns {Array} - the guard sleep profile objects
+ * @param {Object[]} events - the events objects
+ * @returns {Object[]} - the guard sleep profile objects
  */
 const compile = events => {
   const guards = new Map();
@@ -165,7 +165,7 @@ const compile = events => {
  * 2. Determine which minute that guard is most often sleeping.
  * 3. Return the product of the two values.
  *
- * @param {Array} guards - the guard sleep profiles
+ * @param {Object[]} guards - the guard sleep profiles
  * @return {number} - the answer for part one
  */
 const part1 = guards => {
@@ -186,7 +186,7 @@ const part1 = guards => {
  * The function then returns the product of the worst offender's ID and their
  * sleepiest minute.
  *
- * @param {Array} guards - the guard sleep profiles
+ * @param {Object[]} guards - the guard sleep profiles
  * @returns {number} - the answer for part two
  */
 const part2 = guards => {
@@ -209,7 +209,7 @@ const part2 = guards => {
  * Returns the sleep profile for the guard that spent the most total time
  * asleep.
  *
- * @param {Array} guards - the guard sleep profiles
+ * @param {Object[]} guards - the guard sleep profiles
  * @returns {Object} - the sleep profile for the sleepiest guard
  */
 const getSleepiestGuard = guards => guards.reduce((sleepiest, guard) => {

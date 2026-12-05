@@ -141,7 +141,7 @@ class Group {
    * `Group`s to attack. If a target is selected, it will be removed from the
    * `untargeted` array and returned; otherwise, `null` is returned.
    *
-   * @param {Array} untargeted - the `Group`s that are not yet targeted by any
+   * @param {Group[]} untargeted - the `Group`s that are not yet targeted by any
    * `Group`
    * @returns {Group|null} - the targeted `Group`, or `null` if no target was
    * selected

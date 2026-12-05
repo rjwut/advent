@@ -246,7 +246,7 @@ class Droid {
    * security.)
    *
    * @param {string} list - the list of items in the room
-   * @returns {Array|undefined} - the commands to issue, if any
+   * @returns {string[]|undefined} - the commands to issue, if any
    */
   #itemsListed(list) {
     if (this.#phase === 1) {

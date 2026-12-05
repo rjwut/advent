@@ -13,8 +13,8 @@ const PriorityQueue = require('./priority-queue');
  * - `h` (number): The heuristic cost of moving to this node; does it get us
  *   closer to the goal or further away?
  *
- * @param {*} startNode - The starting node from which to perform the search.
- * @param {*} goal - A reference to the goal node, or a `Function` to be used
+ * @param {any} startNode - The starting node from which to perform the search.
+ * @param {any} goal - A reference to the goal node, or a `Function` to be used
  * as a predicate to test whether the node passed into it is a goal node. The
  * latter can enable more complex functionality such as real-time goal testing
  * or allowing multiple possible goals.

@@ -57,11 +57,11 @@ const solver = input => {
  * Parses the input into a set of samples and a program. The returned object
  * has the following properties:
  *
- * - `samples' (`Array`): An array of sample objects:
- *   - `before` (`Array`): The register values before the instruction
- *   - `instruction` (`Array`): An opcode and three arguments
- *   - `after` (`Array`): The register values after the instruction
- * - `program` (`Array`): An array of instructions, where each is an array
+ * - `samples: Object[]`: An array of sample objects:
+ *   - `before: number[]`: The register values before the instruction
+ *   - `instruction: number[]`: An opcode and three arguments
+ *   - `after: number[]`: The register values after the instruction
+ * - `program: number[][]`: An array of instructions, where each is an array
  *   containing an opcode and three arguments
  *
  * @param {string} input - the puzzle input
@@ -78,7 +78,7 @@ const parse = input => {
 /**
  * Computes the answer to part one.
  *
- * @param {Array} samples - the sample objects
+ * @param {Object[]} samples - the sample objects
  * @returns {number} - the answer to part one
  */
 const part1 = samples => samples.reduce(
@@ -89,8 +89,8 @@ const part1 = samples => samples.reduce(
  * Computes the answer to part two (the value in register `0` after the program
  * has been run).
  *
- * @param {Array} samples - the sample objects
- * @param {Array} program - the program instructions
+ * @param {Object[]} samples - the sample objects
+ * @param {number[][]} program - the program instructions
  * @returns {number} - the answer to part two
  */
 const part2 = (samples, program) => {
@@ -119,7 +119,7 @@ const part2 = (samples, program) => {
  * }
  * ```
  *
- * @param {Array} lines - the input lines
+ * @param {string[]} lines - the input lines
  * @returns {Object} - the scenario object
  */
  const parseSample = lines => {
@@ -159,8 +159,8 @@ const analyzeSample = sample => {
  * the index is the opcode and the value is the corresponding operation object
  * in the `OPERATIONS` array.
  *
- * @param {Array} samples - the analyzed sample objects
- * @returns {Array} - the operation lookup table
+ * @param {Object[]} samples - the analyzed sample objects
+ * @returns {Object[]} - the operation lookup table
  */
 const deduceOpcodes = samples => {
   // Create our initial unsolved opcodes list
@@ -209,9 +209,9 @@ const deduceOpcodes = samples => {
 /**
  * Runs the program using the opcode lookup table we built.
  *
- * @param {Array} program - the program instructions
- * @param {Array} opcodeTable - the opcode lookup table
- * @returns {Array} - the register values after the program has been run
+ * @param {number[][]} program - the program instructions
+ * @param {Object[]} opcodeTable - the opcode lookup table
+ * @returns {number[]} - the register values after the program has been run
  */
 const run = (program, opcodeTable) => {
   const regs = [ 0, 0, 0, 0 ];
@@ -232,9 +232,11 @@ const run = (program, opcodeTable) => {
  * Returns a `Set` containing only those values found in both of the input
  * `Set`s.
  *
- * @param {Set} set1 - the first `Set`
- * @param {Set} set2 - the second `Set`
- * @returns {Set} - the intersection of the two `Set`s
+ * TODO Replace with native `Set` intersection
+ *
+ * @param {Set<any>} set1 - the first `Set`
+ * @param {Set<any>} set2 - the second `Set`
+ * @returns {Set<any>} - the intersection of the two `Set`s
  */
 const intersection = (set1, set2) => new Set(
   [ ...set1 ].filter(x => set2.has(x))
@@ -243,7 +245,7 @@ const intersection = (set1, set2) => new Set(
 /**
  * Provide testing access to the sample analysis functionality.
  *
- * @param {Array} input - the lines for a sample
+ * @param {string[]} input - the lines for a sample
  * @returns {Object} - the resulting sample object
  */
 solver.analyzeSample = input => {

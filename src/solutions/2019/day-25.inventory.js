@@ -112,7 +112,7 @@ class Inventory {
   /**
    * Returns the contents of the inventory as an array.
    *
-   * @returns {Array} - the contents of the inventory
+   * @returns {string[]} - the contents of the inventory
    */
   toArray() {
     return [ ...this.#held ];

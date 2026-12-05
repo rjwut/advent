@@ -38,12 +38,12 @@ const PREFIX = 'departure';
  * 1, which asks me to sum all the invalid values found on tickets. All I have
  * to do is iterate the tickets in the `invalid` bucket, collect their invalid
  * values into an array, then add them together.
- * 
+ *
  * ## Part 2
  *
  * This part is more involved. You have to figure out which column corresponds
  * to which field. This is done in a two-stage process:
- * 
+ *
  * 1. For each column, determine which fields accept all the values in that
  *    column among the valid tickets.
  * 2. Assign fields to columns by the process of elimination.
@@ -69,7 +69,7 @@ const PREFIX = 'departure';
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - which part to solve
- * @returns {array|number} - the puzzle answers, or the solution for one part
+ * @returns {number[]|number} - the puzzle answers, or the solution for one part
  * if `part` is specified
  */
 module.exports = (input, part) => {
@@ -82,7 +82,7 @@ module.exports = (input, part) => {
  * Parses the puzzle input into an array of ticket objects.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the parsed tickets
+ * @returns {Object[]} - the parsed tickets
  */
 const parse = input => {
   let [ fields, myTicket, nearbyTickets ] = split(input, { group: true });
@@ -102,13 +102,13 @@ const part2 = input => {
 /**
  * Parses the input lines for field definitions. Each input line looks like
  * this:
- * 
+ *
  * ```
  * <field>: <min1>-<max1> or <min2>-<max2>
  * ```
- * 
+ *
  * The corresponding object looks like this:
- * 
+ *
  * ```
  * {
  *   name: '<field>',
@@ -118,8 +118,8 @@ const part2 = input => {
  *   ],
  * }
  * ```
- * @param {Array} lines - the input lines for the field definitions section
- * @returns {Array} - the parsed field definitions
+ * @param {string[]} lines - the input lines for the field definitions section
+ * @returns {Object[]} - the parsed field definitions
  */
 const parseFields = lines => lines.map(line => {
   const match = line.match(FIELD_DEFINITION_REGEXP).groups;
@@ -135,16 +135,17 @@ const parseFields = lines => lines.map(line => {
 /**
  * Parses the "your ticket" section of the input.
  *
- * @param {Array} lines - the input lines for the "your ticket" section
- * @returns {Array} - the field values from my ticket
+ * @param {string[]} lines - the input lines for the "your ticket" section
+ * @returns {number[]} - the field values from my ticket
  */
-const parseMyTicket = lines => lines[1].split(',').map(value => parseInt(value, 10));
+const parseMyTicket = lines => lines[1].split(',')
+  .map(value => parseInt(value, 10));
 
 /**
  * Parses the "nearby tickets" section of the input.
  *
- * @param {Array} lines - the input lines for the "nearby tickets" section
- * @returns {Array} - the field values from each ticket (an array of arrays)
+ * @param {string[]} lines - the input lines for the "nearby tickets" section
+ * @returns {Object[][]} - the field values from each ticket (an array of arrays)
  */
 const parseNearbyTickets = (lines, fields) => {
   lines.shift(); // skip header line
@@ -164,7 +165,7 @@ const parseNearbyTickets = (lines, fields) => {
  * Parses a single ticket line.
  *
  * @param {string} line - the line for the ticket
- * @param {Array} fields - the field definitions
+ * @param {Object[]} fields - the field definitions
  */
 const parseTicket = (line, fields) => line.split(',').map(value => {
   value = parseInt(value, 10);
@@ -177,8 +178,8 @@ const parseTicket = (line, fields) => line.split(',').map(value => {
 /**
  * Returns all invalid values from the given array of invalid tickets.
  *
- * @param {Array} invalidTickets - the invalid tickets
- * @returns {Array} - the invalid values
+ * @param {Object[]} invalidTickets - the invalid tickets
+ * @returns {number[]} - the invalid values
  */
 const collectInvalidValues = invalidTickets => {
   const values = [];
@@ -214,6 +215,9 @@ const computeFields = input => {
  *       `Set` for the corresponding column.
  *    b. If a field is found for which that value is not legal, remove it from
  *       the `Set`.
+ *
+ * @param {Object} input - the parsed puzzle input
+ * @return {Set<Object>[]} - the possible fields for each column
  */
 const computePossibleFieldsForColumns = input => {
   const tickets = input.nearbyTickets.valid;
@@ -240,7 +244,7 @@ const computePossibleFieldsForColumns = input => {
  * 3. Remove that field as a possibility from all other columns.
  * 4. Repeat steps 1-3 until all fields are accounted for.
  *
- * @param {*} possibleFieldsForColumns 
+ * @param {Object[]} possibleFieldsForColumns
  */
 const assignFields = (fields, possibleFieldsForColumns) => {
   let unassignedFieldsCount = fields.length;
@@ -280,7 +284,7 @@ const multiplyFields = (input, prefix) => multiply(
  * Returns whether the given value is valid for any field field.
  *
  * @param {number} value - the value to test
- * @param {Array} field - the fields to test against
+ * @param {Object[]} field - the fields to test against
  * @returns {boolean}
  */
  const isValueValidForAnyField = (value, fields) => fields.some(field => isValueValidForField(value, field));

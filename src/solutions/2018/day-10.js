@@ -52,11 +52,11 @@ module.exports = async input => {
  * the Y axis, which is when the message appears. The returned object has two
  * properties:
  *
- * - `points` (Array): The positions of the points at the time they formed the
+ * - `points: Object[]`: The positions of the points at the time they formed the
  * message
  * - `time` (number): How many seconds elapsed before the message appeared
  *
- * @param {Array} points - the starting points for the lights
+ * @param {Object[]} points - the starting points for the lights
  * @returns {Object} - the result object described above
  */
 const simulate = points => {
@@ -94,7 +94,7 @@ const simulate = points => {
 /**
  * Converts the points into a rendinering of the glyphs that form the message.
  *
- * @param {Array} points - the points to render 
+ * @param {Object[]} points - the points to render
  * @returns {string} - the message rendering
  */
 const render = points => {

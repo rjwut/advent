@@ -52,7 +52,7 @@ const parse = input => {
 /**
  * Produces the answer to part one.
  *
- * @param {Array} targets - the list of target coordinates
+ * @param {number[][]} targets - the list of target coordinates
  * @param {Bounds} bounds - the bounds object
  * @returns {number} - the answer to part one
  */
@@ -82,7 +82,7 @@ const part1 = (targets, bounds) => {
 /**
  * Produces the answer to part two.
  *
- * @param {Array} targets - the list of target coordinates
+ * @param {number[][]} targets - the list of target coordinates
  * @param {Bounds} bounds - the bounds object
  * @param {number} proximityThreshold - the proximity threshold
  * @returns {number} - the answer to part one
@@ -107,8 +107,8 @@ const part2 = (targets, bounds, proximityThreshold) => {
  * function will return `undefined`.
  *
  * @param {number[]} coords - the coordinates to find the closest target for
- * @param {Array} targets - the list of target coordinates
- * @returns {Array|undefined} - the coordinates of the closest target, or
+ * @param {number[][]} targets - the list of target coordinates
+ * @returns {number[]|undefined} - the coordinates of the closest target, or
  * `undefined` if there is a tie
  */
 const findClosestTarget = (coords, targets) => {

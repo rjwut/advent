@@ -31,7 +31,7 @@ module.exports = input => {
  * Performs all the reactions on the given polymer and reports the length of
  * the resulting polymer.
  *
- * @param {Array} polymer - the input polymer
+ * @param {string[]} polymer - the input polymer
  * @returns {number} - the length of the resulting polymer
  */
 const performReactions = polymer => {
@@ -58,8 +58,8 @@ const performReactions = polymer => {
  * `polymer`, then calls `performReactions()` on each result. The length of the
  * smallest output polymer is returned.
  *
- * @param {Array} polymer - the input polymer
- * @param {Array} types - the unit types to try removing 
+ * @param {string[]} polymer - the input polymer
+ * @param {string[]} types - the unit types to try removing
  * @returns {number} - the length of the shortest resulting polymer
  */
 const findBestPolymer = (polymer, types) => types.reduce((best, type) => {

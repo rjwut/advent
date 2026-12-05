@@ -18,7 +18,7 @@ const ROW_CHARS = Math.log2(ROW_COUNT);
  * characters to determine the column index, then compute the seat ID. We
  * `map()` the `decode()` function on each line of the input to produce an
  * array of seat IDs.
- * 
+ *
  * Part one of the puzzle simply wants the largest seat ID, which is super
  * easy. Part two wants the ID of our seat. The flight is completely full, so
  * ours would be the only missing one, except that the front and back rows
@@ -73,7 +73,7 @@ const decode = pass => {
 /**
  * Finds the maximum pass ID among the given pass IDs.
  *
- * @param {Array} passes - the pass IDs
+ * @param {number[]} passes - the pass IDs
  * @returns {number} - the maximum pass ID
  */
 const findMaxId = passes => passes.reduce((max, cur) => max > cur ? max : cur);
@@ -83,7 +83,7 @@ const findMaxId = passes => passes.reduce((max, cur) => max > cur ? max : cur);
  * - is not in the given list
  * - is not on the very first or very last row of the plane
  * - the IDs one less and one greater than it are in the given list
- * @param {Array} ids - the pass IDs
+ * @param {number[]} ids - the pass IDs
  * @returns {number} - the seat ID that meets the criteria
  */
 const findMissingSeat = ids => {

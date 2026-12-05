@@ -7,7 +7,7 @@ class CubeSet extends Map {
    * Creates a new `CubeSet`. Can accept a string description of the cubes (e.g. `'3 blue, 4 red'`)
    * or any argument accepted by `Map`'s constructor.
    *
-   * @param {*} arg - the constructor argument
+   * @param {any} arg - the constructor argument
    */
   constructor(arg) {
     const fromString = typeof arg === 'string';

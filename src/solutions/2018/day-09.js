@@ -16,7 +16,7 @@ const INPUT_REGEXP = /(?<playerCount>\d+) players; last marble is worth (?<lastM
  *
  * @param {string} input - the puzzle input
  * @param {number} part - the puzzle part to run
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const { playerCount, lastMarble } = match(input, INPUT_REGEXP, {

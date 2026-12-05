@@ -95,7 +95,7 @@ module.exports = (input, part) => {
  * Solves a part of the puzzle using the given function to execute the
  * instructions.
  *
- * @param {Array} instructions - the parsed instructions
+ * @param {Object[]} instructions - the parsed instructions
  * @param {Function} executor - the executor function for this part of the
  * puzzle
  * @returns {number} - the puzzle answer
@@ -111,7 +111,7 @@ const solve = (instructions, executor) => {
  * objects representing memory writes using that mask.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the parsed instructions
+ * @returns {Object[]} - the parsed instructions
  */
  const parseInstructions = input => {
   const instructions = [];
@@ -150,7 +150,7 @@ const solve = (instructions, executor) => {
   };
   [ ...str ].forEach(chr => {
     if (chr === 'X') {
-      decomposed.part1.and.push('1');      
+      decomposed.part1.and.push('1');
       decomposed.part1.or.push('0');
     } else {
       decomposed.part1.and.push('0');
@@ -185,7 +185,7 @@ const solve = (instructions, executor) => {
  * Executes the given instructions according to the rules for part one and
  * returns the resulting memory structure.
  *
- * @param {Array} instructions - the parsed instructions
+ * @param {Object[]} instructions - the parsed instructions
  * @returns {Object} - the resulting data in memory
  */
 const executor1 = instructions => {
@@ -202,7 +202,7 @@ const executor1 = instructions => {
  * Executes the given instructions according to the rules for part two and
  * returns the resulting memory structure.
  *
- * @param {Array} instructions - the parsed instructions
+ * @param {Object[]} instructions - the parsed instructions
  * @returns {Object} - the resulting data in memory
  */
 const executor2 = instructions => {
@@ -220,7 +220,7 @@ const executor2 = instructions => {
  * Writes the given value to all memory addresses identified by the given
  * wildcarded address string.
  *
- * @param {Object} memory - the object storing memory values 
+ * @param {Object} memory - the object storing memory values
  * @param {string} wildcardedAddress - the addresses to write to, represented
  * in binary, with `X` in place of each floating bit
  * @param {bigint} value - the value to write at each address
@@ -229,7 +229,7 @@ const executor2 = instructions => {
  */
 const writer2 = (memory, wildcardedAddress, value, partialAddress = '') => {
   const nextX = wildcardedAddress.indexOf('X', partialAddress.length);
-  const limit = nextX === -1 ? wildcardedAddress.length : nextX; 
+  const limit = nextX === -1 ? wildcardedAddress.length : nextX;
   partialAddress += wildcardedAddress.substring(partialAddress.length, limit);
 
   if (nextX !== -1) {

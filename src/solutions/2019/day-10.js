@@ -63,7 +63,7 @@ const parse = input => {
  * - `asteroids`: An array of all asteroids that have the same angle, where
  *   each asteroid is an object
  *
- * @param {Array} asteroids - the list of asteroid positions
+ * @param {number[][]} asteroids - the list of asteroid positions
  * @param {number} i - the index of the "origin" asteroid
  * @returns {Map} - the metrics map
  */

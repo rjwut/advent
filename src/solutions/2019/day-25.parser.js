@@ -6,7 +6,7 @@ const EVENT_REGEXPS = [
   { regexp: /^Items h.+:\n(.+)$/s,   type: 'itemsListed'  },
   { regexp: /\?$/,                   type: 'prompt'       },
   { regexp: /this ship are (\S+)/s,  type: 'rejected'     },
-  { regexp: /^You take the (.+)\.$/, type: 'itemTaken'    }, 
+  { regexp: /^You take the (.+)\.$/, type: 'itemTaken'    },
 ];
 
 /**
@@ -27,15 +27,15 @@ const EVENT_REGEXPS = [
  * - Responses to the `inv` command
  *
  * @param {string} output - the output from the Intcode computer
- * @returns {Array} - the generated event objects
+ * @returns {Object[]} - the generated event objects
  */
 module.exports = output => chunkOutput(output).map(sectionToEvent);
 
 /**
  * Breaks the output into sections, each of which produces a single event.
  *
- * @param {string} output - the output from the Intcode computer 
- * @returns {Array} - the sections
+ * @param {string} output - the output from the Intcode computer
+ * @returns {string[]} - the sections
  */
 const chunkOutput = output => {
   const lines = output.split('\n');

@@ -73,7 +73,7 @@ module.exports = (input, enhancements) => {
  * separate rules.
  *
  * @param {string} input - the puzzle input
- * @returns {Map} - the parsed rules
+ * @returns {Map<string, string>} - the parsed rules
  */
 const parse = input => {
   const rules = new Map();
@@ -98,7 +98,7 @@ const parse = input => {
  * Performs the given number of enhancements and returns the number of lit
  * pixels at the end.
  *
- * @param {Map} rules - the enhancment rules
+ * @param {Map<string, string>} rules - the enhancment rules
  * @param {number} enhancements - the number of enhancements to perform
  * @returns {number} - the number of lit pixels
  */
@@ -117,7 +117,7 @@ const part1 = (rules, enhancements = 5) => {
  * different method than part one, because while this method is more efficient,
  * it only works when the number of enhancements is a multiple of three.
  *
- * @param {Map} rules - the enhancment rules
+ * @param {Map<string, string>} rules - the enhancment rules
  * @returns {number} - the number of lit pixels
  */
 const part2 = rules => {
@@ -151,8 +151,8 @@ const part2 = rules => {
  * 9x9 square into nine 3x3 squares.
  *
  * @param {string} square - the starting square
- * @param {Map} rules - the enhancement rules
- * @returns {Array} - the resulting squares
+ * @param {Map<string, string>} rules - the enhancement rules
+ * @returns {string[]} - the resulting squares
  */
 const threeEnhancements = (square, rules) => {
   let grid = new SimpleGrid({ data: square });
@@ -168,7 +168,7 @@ const threeEnhancements = (square, rules) => {
  * Performs a single enhancement operation.
  *
  * @param {SimpleGrid} grid - the grid to enhance
- * @param {Map} rules - the enhancement rules
+ * @param {Map<string, string>} rules - the enhancement rules
  * @returns {SimpleGrid} - the enhanced grid
  */
 const enhance = (grid, rules) => {
@@ -194,7 +194,7 @@ const enhance = (grid, rules) => {
  *
  * @param {SimpleGrid} grid - the grid to split
  * @param {number} size - the size of each square
- * @returns {Array} - the split squares
+ * @returns {string[]} - the split squares
  */
 const splitGrid = (grid, size) => {
   const squares = [];

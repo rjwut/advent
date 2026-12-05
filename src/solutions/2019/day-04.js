@@ -41,7 +41,7 @@ module.exports = input => {
  * for the valid password range.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the minimum and maximum values for the valid password
+ * @returns {number[]} - the minimum and maximum values for the valid password
  */
 const parseRanges = input => input.split('-')
   .map(part => parseInt(part, 10));

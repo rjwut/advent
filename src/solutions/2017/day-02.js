@@ -9,7 +9,7 @@ const { split } = require('../util');
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part to solve
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const rows = split(input).map(line => split(line, { delimiter: '\t', parseInt: true }));

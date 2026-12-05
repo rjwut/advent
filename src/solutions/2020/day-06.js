@@ -16,12 +16,12 @@ for (let i = 97; i < 123; i++) {
  * separate functions, `anySaidYes` and `allSaidYes`. Each accepts the lines
  * from a group and returns the number of questions where any/all of the
  * group's members said "yes."
- * 
+ *
  * The implementation for `anySaidYes` is pretty easy: simply iterate the lines
  * and iterate the letters in each line, and for each letter found, add them to
  * a `Set`. After all lines are iterated, the number of letters in the `Set` is
  * the number of questions where any member of the group answered "yes."
- * 
+ *
  * Implementing `allSaidYes` is a little trickier. We start with an array with
  * 26 elements and fill them with `true`. This will record whether we have only
  * encountered a "yes" so far for each question. Then we iterate the lines, and
@@ -31,7 +31,7 @@ for (let i = 97; i < 123; i++) {
  * to that question. After all lines are iterated, we count the `true` values
  * in the answer array to learn how many questions had all group members answer
  * "yes."
- * 
+ *
  * With our two aggregation strategies implemented, we simply `map()` the array
  * of groups with the aggregation strategy, and add up the results.
  *
@@ -47,7 +47,7 @@ module.exports = input => {
  * Solves a part of the puzzle. Each group is passed to an aggregation function
  * which returns a single number, and the numbers from all groups are summed.
  *
- * @param {Array} input - the puzzle input as groups of lines
+ * @param {string[][]} input - the puzzle input as groups of lines
  * @param {Function} fn - the aggregation function to apply to each group
  * @returns {number} - the puzzle output
  */
@@ -56,7 +56,7 @@ const solve = (input, fn) => add(input.map(fn));
 /**
  * Returns the number of questions where any member of the group answered yes.
  *
- * @param {Array} group - the input lines for the group
+ * @param {string[]} group - the input lines for the group
  * @returns {number} - how many questions got at least one "yes" from the group
  */
 const anySaidYes = group => {
@@ -70,7 +70,7 @@ const anySaidYes = group => {
 /**
  * Returns the number of questions where all members of the group answered yes.
  *
- * @param {Array} group - the input lines for the group
+ * @param {string[]} group - the input lines for the group
  * @returns {number} - how many questions got "yeses" from every member of the
  * group
  */

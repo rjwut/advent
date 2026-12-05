@@ -12,7 +12,7 @@ const Vm = require('../vm');
  * handle both situations when running our program.
  *
  * Since there are no branching instructions and the program is not self-modifying, we can detect
- * an infinite loops simply by keeping a `Set` of the indexes of all the instructions we have
+ * an infinite loop simply by keeping a `Set` of the indexes of all the instructions we have
  * encountered. Before executing an instruction, we check the `Set` to see if we've already run
  * this instruction before; if so, we've looped. I implemented this as an event listener on the
  * `Vm`, terminating with an error when we detect an infinite loop. This is enough for part one:
@@ -37,7 +37,7 @@ module.exports = input => [
  * Runs the program without modification, and returns the value in the accumulator when the
  * infinite loop is detected.
  *
- * @param {Array} program - the program instructions
+ * @param {string} program - the program instructions
  * @returns {number} - the accumulator value
  */
 const runAsIs = program => {
@@ -51,7 +51,7 @@ const runAsIs = program => {
  * Repairs the program as indicated in the puzzle (by replacing a `jmp` with a `nop` or vice-versa)
  * so that it terminates normally, then returns the value of the accumulator.
  *
- * @param {Array} program - the program instructions
+ * @param {string} program - the program instructions
  * @returns {number} - the accumulator value
  */
 const fixLoop = program => {

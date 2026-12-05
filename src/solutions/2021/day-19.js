@@ -165,7 +165,7 @@ class Scanner {
 
   /**
    * Adds the given `Beacon`s to this `Scanner`.
-   * @param {*} beacons 
+   * @param {any} beacons 
    */
   addBeacons(beacons) {
     this.beacons = [ ...this.beacons, ...beacons ];

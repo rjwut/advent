@@ -115,14 +115,14 @@ class ElfcodeVm extends Vm {
    */
   constructor() {
     super({
-      ipIncrement: 'always',
+      ipIncrement: Vm.IpIncrement.ALWAYS,
       registerNames: [ 0, 1, 2, 3, 4, 5 ],
     });
     OPERATIONS.forEach(({ id, fn }) => {
       this.parser.opcode(id, fn);
     });
     this.#ipBind = null;
-    this.on('prestep', () => {
+    this.on(Vm.Event.PRESTEP, () => {
       // Do not modify the IP bound register if we're already going to terminate
       if (this.ip < 0 || this.ip >= this.program.length) {
         return;
@@ -132,7 +132,7 @@ class ElfcodeVm extends Vm {
         this.setRegister(this.#ipBind, this.ip);
       }
     });
-    this.on('postop', () => {
+    this.on(Vm.Event.POSTOP, () => {
       if (this.#ipBind !== null) {
         this.ip = this.getRegister(this.#ipBind);
       }

@@ -182,7 +182,7 @@ After I have solved each day's puzzle, I will go back and make improvements:
   - _Less than a second:_ Acceptable; no further changes.
   - _Between one and five seconds:_ I'm usually happy with that, but if I see a way to speed it up that doesn't add much in the way of complexity, I'll probably do it.
   - _Between five and fifteen seconds:_ I will definitely spend some time considering how to speed it up, and will be more willing to accept increased complexity as a tradeoff. However, I will still consider it acceptable if I don't think of a good way to improve it.
-  - _Fifteen seconds or more:_ My solution is unacceptably "brute force" and that I may need to completely reconsider my approach. However, in some cases I have decided that it's too hard to be worth redoing and have just left it as is.
+  - _Fifteen seconds or more:_ My solution is unacceptably "brute force" and I likely need to completely reconsider my approach. However, in some cases I have decided that it's too hard to be worth redoing and have just left it as is.
   - All solutions that take at least five seconds to run on my machine are listed in the **TODO** section below.
 - I refactor code as needed to improve readability and testability.
 - I add documentation. The comments for each day's module will describe the solution algorithm. In more complicated cases, I may divide that description up across the documentation for the various functions in the solution, but in that case the main documentation for the module will always describe where to look for the details.

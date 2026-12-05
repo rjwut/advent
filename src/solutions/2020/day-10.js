@@ -49,7 +49,7 @@ module.exports = input => {
  * Given an array containing the ratings of the adapters, computes the solution
  * to part 1 of the puzzle.
  *
- * @param {Array} adapters - the adapter ratings
+ * @param {number[]} adapters - the adapter ratings
  * @returns {number} - part 1 answer
  */
 const part1 = adapters => {
@@ -68,7 +68,7 @@ const part1 = adapters => {
  * Given an array containing the ratings of the adapters, computes the solution
  * to part 2 of the puzzle.
  *
- * @param {Array} adapters - the adapter ratings
+ * @param {number[]} adapters - the adapter ratings
  * @returns {number} - part 2 answer
  */
 const part2 = adapters => {
@@ -90,8 +90,8 @@ const part2 = adapters => {
  * chunks and reduces the overall number of permutations we have to track at
  * once.
  *
- * @param {Array} adapters - the sorted adapter joltage values
- * @returns {Array} - the chunks
+ * @param {number[]} adapters - the sorted adapter joltage values
+ * @returns {number[][]} - the chunks
  */
 const chunkInput = adapters => {
   const chunks = [];
@@ -111,8 +111,8 @@ const chunkInput = adapters => {
 /**
  * Count the number of permutations in the given adapter chain chunk.
  *
- * @param {Array} chunk - the adapter chain chunk 
- * @param {Array} lookup - the adapter lookup table
+ * @param {number[]} chunk - the adapter chain chunk
+ * @param {boolean[]} lookup - the adapter lookup table
  * @returns {number} - permutation count
  */
 const countPermutations = (chunk, lookup) => {

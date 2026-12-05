@@ -35,7 +35,7 @@ const TIME_TARGETS = [ 20, 50_000_000_000 ];
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part number to return
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const firstNewLineIndex = input.indexOf('\n');

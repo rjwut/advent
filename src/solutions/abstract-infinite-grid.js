@@ -63,7 +63,7 @@ class AbstractInfiniteGrid {
    * Returns the value of the given coordinates in the grid.
    *
    * @param {number[]} coords - the coordinates of the value to return
-   * @returns {*} - the value
+   * @returns {any} - the value
    * @throws {Error} - if there is a dimension count mismatch
    */
   get(coords) {

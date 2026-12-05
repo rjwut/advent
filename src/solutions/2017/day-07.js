@@ -59,10 +59,10 @@ module.exports = input => {
  * Parses the input, builds it into a tree representing the tower, and returns
  * the root program. Each program is an object with the following properties:
  *
- * - `name` (string): the name of the program
- * - `weight` (number): the weight of the program
- * - `above` (Array): the list of programs above this one
- * - `below` (Object): the program below this one (omitted if this is the root)
+ * - `name: string`: the name of the program
+ * - `weight: number`: the weight of the program
+ * - `above: Object[]`: the list of programs above this one
+ * - `below: Object`: the program below this one (omitted if this is the root)
  *
  * @param {string} input - the puzzle input
  * @returns {Object} - the root program
@@ -125,7 +125,7 @@ const computeTotalWeight = program => {
  * this function returns `null`.
  *
  * @param {Object} program - the program to start from in the tree
- * @returns 
+ * @returns
  */
 const getCorrectWeight = program => {
   // Group the programs by total weight

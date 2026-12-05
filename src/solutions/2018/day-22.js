@@ -181,7 +181,7 @@ const parse = input => {
           geologicIndex = left.erosionLevel * up.erosionLevel;
         }
       }
-  
+
       const erosionLevel = (geologicIndex + depth) % 20183;
       const type = erosionLevel % 3;
       region = { erosionLevel, type };
@@ -198,7 +198,7 @@ const parse = input => {
 };
 
 /**
- * Computes the answer to part one. 
+ * Computes the answer to part one.
  *
  * @param {Object} caveData - the cave data API
  * @returns {number} - the total risk level for the described area
@@ -233,12 +233,12 @@ const part2 = caveData => {
    * each region. If the node in question does not currently exist, it will be
    * created and addedto the grid. Each node has the following properties:
    *
-   * - `coords` (Array): The coordinates of the node
-   * - `info` (Object): A reference to the region object as retrieved from
+   * - `coords: number[]`: The coordinates of the node
+   * - `info: Object`: A reference to the region object as retrieved from
    *   `caveData`
-   * - `time` (number): The fastest time we have found so far to get to this
+   * - `time: number`: The fastest time we have found so far to get to this
    *   node
-   * - `visited (boolean): Whether this node has been visited yet
+   * - `visited: boolean`: Whether this node has been visited yet
    *
    * @param {number[]} coords - the node coordinates
    * @returns {Object} - the node
@@ -277,7 +277,7 @@ const part2 = caveData => {
    *   same region but switching to the torch.
    *
    * @param {Object} node - the node you are querying
-   * @returns {Array} - the coordinates of the adjacent nodes
+   * @returns {number[][]} - the coordinates of the adjacent nodes
    */
   const getAdjacentCoords = node => {
     const [ x, y, t ] = node.coords;
@@ -293,14 +293,14 @@ const part2 = caveData => {
       adjacent = DIRECTIONS.reduce((adjacent, dir) => {
         const nx = x + dir[0];
         const ny = y + dir[1];
-  
+
         if (nx >= 0 && ny >= 0) {
           const adjacentInfo = caveData.get([ nx, ny ]);
           const transitionKey = String(node.info.type) + String(t) + String(adjacentInfo.type);
           const tool = transitionKey in TRANSITIONS ? TRANSITIONS[transitionKey] : t;
           adjacent.push([ nx, ny, tool ]);
         }
-  
+
         return adjacent;
       }, []);
     }
@@ -322,7 +322,7 @@ const part2 = caveData => {
       const moveCost = current.adjacentCoords.length === 1 ? 0 : MOVE_COST;
       current.adjacentCoords.forEach(adjacentCoords => {
         const adjacent = get(adjacentCoords);
-  
+
         if (adjacent.visited) {
           return;
         }
@@ -330,7 +330,7 @@ const part2 = caveData => {
         toVisit.add(adjacent);
         const switchCost = current.coords[2] === adjacent.coords[2] ? 0 : SWITCH_COST;
         const newTime = current.time + moveCost + switchCost;
-  
+
         if (newTime < adjacent.time) {
           adjacent.time = newTime;
         }

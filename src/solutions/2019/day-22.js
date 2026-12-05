@@ -175,11 +175,10 @@ module.exports = (input, config) => {
  * Returns an array of objects representing the shuffle instructions in the
  * puzzle input. Each object has two properties:
  *
- * - `op` (`Array<LinearFunction>`): The `LinearFunction`s that represent
+ * - `op: LinearFunction[]`: The `LinearFunction`s that represent
  *   performing this shuffle operation forward (element `0`) or backward
  *   (element `1`).
- * - `n` (`number`|`undefined`): The numeric argument for this operation, if
- *   present.
+ * - `n?: number`: The numeric argument for this operation, if present.
  *
  * @param {string} input - the puzzle input
  * @returns {Object[]} - the parsed instruciton objects
@@ -224,8 +223,8 @@ const part2 = (instructions, { deckSize, iterations, indexToCheck }) => {
  * Performs the modular multiplicative inverse. It is the number `a^-1` such
  * that `(a * a^-1) mod m = 1`.
  *
- * @param {number} a 
- * @param {number} m 
+ * @param {number} a
+ * @param {number} m
  * @returns {number}
  */
 const modInverse = (a, m) => {
@@ -274,8 +273,8 @@ class LinearFunction {
   /**
    * Creates a new `LinearFunction` with the given `a` and `b` values.
    *
-   * @param {*} a 
-   * @param {*} b 
+   * @param {any} a
+   * @param {any} b
    */
   constructor(a , b) {
     this.#a = a;
@@ -287,7 +286,7 @@ class LinearFunction {
    *
    * @param {number} x - input value
    * @param {number} m - modulus (deck size)
-   * @returns 
+   * @returns
    */
   apply(x, m) {
     return mod(x * this.#a + this.#b, m);

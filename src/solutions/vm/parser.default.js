@@ -32,7 +32,7 @@ class DefaultParser extends Parser {
    * The implementation should not modify the instruction pointer unless execution should move to a
    * different instruction than the next offset.
    *
-   * @param {*} opcode - the opcode to register
+   * @param {any} opcode - the opcode to register
    * @param {Function} fn - the implementation of the corresponding operation
    */
   opcode(opcode, fn) {
@@ -110,7 +110,7 @@ class DefaultParser extends Parser {
   /**
    * Looks up an opcode.
    *
-   * @param {*} opcode - the opcode
+   * @param {any} opcode - the opcode
    * @returns {Function} - the implementation
    * @throws {Error} - if the opcode is not recognized
    */

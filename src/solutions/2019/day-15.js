@@ -193,7 +193,7 @@ const explore = program => {
  * 9. Return the value in the time counter.
  *
  * @param {Grid} grid - the `Grid` created by `explore()`
- * @param {Array} o2 - the coordinates of the oxygen system
+ * @param {number[]} o2 - the coordinates of the oxygen system
  * @returns {number} - time to oxygenate the entire space
  */
 const oxygenate = (grid, o2) => {
@@ -241,7 +241,7 @@ class Droid {
    * Moves the `Droid` in the given direction and returns the result. The
    * result values are enumerated in `Output`.
    *
-   * @param {*} direction
+   * @param {any} direction
    * @returns {number} - `0` for a wall, `1` for empty space, `2` for the O2
    * system
    */
@@ -387,7 +387,7 @@ class Grid {
    *
    * @param {number[]} coords - the coordinates of the starting `Cell`
    * @param {string} tile - the tile to match
-   * @returns {Array} - a list of direction objects pointing to adjacent
+   * @returns {Object[]} - a list of direction objects pointing to adjacent
    * `Cell`s which contain the indicated tile
    */
   getAdjacentDirectionsWithTile(coords, tile) {
@@ -402,8 +402,8 @@ class Grid {
    * the console for debugging purposes. All arguments are optional, but will
    * decorate the output with additional information if provided.
    *
-   * @param {Array} droidCoords - the current location of the `Droid`
-   * @param {Array} o2Coords - the coordinates of the oxygen system
+   * @param {number[]} droidCoords - the current location of the `Droid`
+   * @param {number[]} o2Coords - the coordinates of the oxygen system
    * @param {Object} path - a path as returned by the `pathTo` method
    * @returns {string} - a string representation of the `Grid`
    */
@@ -450,7 +450,7 @@ class Grid {
  *
  * @param {number[]} coords - the starting coordinates
  * @param {Object} direction - the direction to look
- * @returns {Array} - the adjacent coordinates
+ * @returns {number[]} - the adjacent coordinates
  */
 const getAdjacentCoords = (coords, direction) => direction.delta
   .map((deltaCoord, i) => coords[i] + deltaCoord);

@@ -36,7 +36,7 @@ module.exports = async input => {
 /**
  * Creates a `Vm` and loads the input.
  *
- * @param {*} input
+ * @param {any} input
  */
 const buildVm = input => {
   input = input.replaceAll(ADDX_REGEXP, 'noop\naddx ');
@@ -60,7 +60,7 @@ const part1 = vm => {
   vm.setRegister('x', 1);
   let signalSum = 0;
   let nextInterestingCycle = 19;
-  vm.on('poststep', () => {
+  vm.on(Vm.Event.POSTSTEP, () => {
     if (vm.ip === nextInterestingCycle) {
       // Act only on the interesting cycles.
       signalSum += (vm.ip + 1) * vm.getRegister('x');
@@ -81,7 +81,7 @@ const part2 = async vm => {
   vm.reset();
   vm.setRegister('x', 1);
   const display = new Array(SCREEN_ROWS * SCREEN_COLS);
-  vm.on('prestep', () => {
+  vm.on(Vm.Event.PRESTEP, () => {
     // Draw a pixel before each instruction is executed.
     const ip = vm.ip;
     const xDraw = ip % SCREEN_COLS;

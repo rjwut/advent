@@ -114,7 +114,7 @@ const analyzeScaffold = map => {
  *     "north", `1` is "east", `2` is "south", and `3` is "west".
  *   - `position`: The robot's coordinates
  *
- * @param {Array} grid - the two-dimensional array containing the scaffold map
+ * @param {string[][]} grid - the two-dimensional array containing the scaffold map
  * @returns {Object} - the results of the sweep
  */
 const sweepGrid = grid => {
@@ -180,7 +180,7 @@ const sweepGrid = grid => {
  * to visit the entire scaffold. This is returned as a comma-delimited list of
  * commands.
  *
- * @param {Array} param0.grid - the scaffold map
+ * @param {string[][]} param0.grid - the scaffold map
  * @param {number} param0.width - the width of the scaffold map
  * @param {number} param0.height - the height of the scaffold map
  * @param {number} param0.robot.direction - the direction the robot is facing
@@ -310,7 +310,7 @@ const findPath = ({ grid, width, height, robot }) => {
  *   describing a segment chain.
  *
  * @param {string} path - the path to break down into functions
- * @param {Array} [fns=[]] - the list of existing functions
+ * @param {Function[]} [fns=[]] - the list of existing functions
  * @returns {Object} - the functions and main routine
  */
 const buildFunctions = (path, fns = []) => {
@@ -356,7 +356,7 @@ const buildFunctions = (path, fns = []) => {
  *
  * @param {string} program - the Intcode program for the robot
  * @param {string} param1.main - the main routine to give the robot
- * @param {Array} param1.fns - the three functions to give the robot
+ * @param {Function[]} param1.fns - the three functions to give the robot
  * @returns {number} - the amount of dust collected by the robot
  */
 const runRobot = (program, { main, fns }) => {
@@ -373,7 +373,7 @@ const runRobot = (program, { main, fns }) => {
  *
  * @param {string} string - the string to search
  * @param {RegExp} regexp - the regular expression to match
- * @returns {Array} - the matched strings
+ * @returns {string[]} - the matched strings
  */
 const matchAll = (string, regexp) => {
   return [ ...string.matchAll(regexp) ].map(match => match[0]);
@@ -382,7 +382,7 @@ const matchAll = (string, regexp) => {
 /**
  * Iterates all the cells in the grid.
  *
- * @param {Array} grid - the grid to iterate
+ * @param {string[][]} grid - the grid to iterate
  * @param {Function} fn - the callback function
  */
 const iterateGrid = (grid, fn) => {
@@ -404,7 +404,7 @@ const iterateGrid = (grid, fn) => {
  * - The coordinate delta between the neighboring cell and the given cell
  * - The corresponding `DIRECTION` index
  *
- * @param {Array} grid - the scaffold map
+ * @param {string[][]} grid - the scaffold map
  * @param {number[]} coords - the coordinates of the cells whose neighbors should
  * be iterated
  * @param {Function} fn - the callback function

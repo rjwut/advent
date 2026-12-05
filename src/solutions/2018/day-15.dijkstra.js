@@ -27,7 +27,7 @@
  *
  * @param {Battlefield} battlefield - the `Battlefield` object to search
  * @param {Unit} unit - the `Unit` that is moving
- * @param {Array} squares - the target squares's coordinates
+ * @param {Object[]} squares - the target squares's coordinates
  * @returns {Object} - the coordinates of the square that represents the first
  * step on the best path
  */
@@ -53,7 +53,7 @@ module.exports = (battlefield, unit, squares) => {
    * reading order index for the first step square (`via`).
    *
    * @param {Object} a - the data for the first cell
-   * @param {Object} b - the data for the second cell 
+   * @param {Object} b - the data for the second cell
    * @returns {number} - the comparison result
    */
   const cellDataSort = (a, b) => {

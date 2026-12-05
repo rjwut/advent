@@ -36,7 +36,7 @@ const WAIT_FOR_COLLISIONS = 5;
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part to solve
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const particles = parse(input);
@@ -53,15 +53,15 @@ module.exports = (input, part) => {
  * Parses the input into an array of particle objects:
  *
  * - `id` (number): The particle's ID
- * - `p` (Array): The particle's position
- * - `v` (Array): The particle's velocity
- * - `a` (Array): The particle's acceleration
+ * - `p: number[]`: The particle's position
+ * - `v: number[]`: The particle's velocity
+ * - `a: number[]`: The particle's acceleration
  *
  * The position, velocity, and acceleration are represented as arrays with
  * three integer elements, representing the X, Y, and Z dimensions.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the particle objects
+ * @returns {Object[]} - the particle objects
  */
 const parse = input => {
   return match(input, PARTICLE_REGEXP, (particle, id) => ({
@@ -76,7 +76,7 @@ const parse = input => {
  * Determines the ID of the particle that will be closest to the origin long
  * term (the answer to part one).
  *
- * @param {Array} particles - the particles
+ * @param {Object[]} particles - the particles
  * @returns {number} - the ID of the closest particle
  */
 const part1 = particles => {
@@ -87,7 +87,7 @@ const part1 = particles => {
 /**
  * Determines how many particles are left after all collisions have occurred.
  *
- * @param {Array} particles - the particles
+ * @param {Object[]} particles - the particles
  * @returns {number} - the number of remaining particles
  */
 const part2 = particles => {

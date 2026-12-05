@@ -48,7 +48,7 @@ module.exports = input => [ part1, part2 ].map(fn => fn(input));
  * `2` for the verb, and report the value at position `0` when the program
  * terminates.
  *
- * @param {Array} program - the Intcode program
+ * @param {number[]} program - the Intcode program
  * @returns {number} - the value at position `0`
  */
 const part1 = program => {
@@ -65,7 +65,7 @@ const part1 = program => {
  * concatenates and returns them. For this part, debug mode results in the
  * return value always being `undefined`.
  *
- * @param {Array} program - the Intcode program
+ * @param {number[]} program - the Intcode program
  * @param {boolean} [debug=false] - whether to turn on debug mode
  * @returns {string} - the concatenated inputs that produced the target output
  */

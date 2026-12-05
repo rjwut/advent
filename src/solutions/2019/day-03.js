@@ -48,12 +48,12 @@ module.exports = input => {
  * Each wire element is an array of wire segments, where each segment is an
  * object with the following properties:
  *
- * - `direction` (array): the delta for each coordinate in the direction of
+ * - `direction: number[]`: the delta for each coordinate in the direction of
  *   travel
- * - `distance` (number): the distance to travel
+ * - `distance: number`: the distance to travel
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the wire array
+ * @returns {Object[]} - the wire array
  */
 const parseInput = input => {
   return split(input).map(parseWire)};
@@ -67,8 +67,8 @@ const parseInput = input => {
  * - `steps` (number): the combined number of steps required to reach the
  *   intersection
  *
- * @param {Array} wires - the two wire objects
- * @returns {Array} - the intersections found
+ * @param {Object[]} wires - the two wire objects
+ * @returns {Object[]} - the intersections found
  */
 const findIntersections = wires => {
   const coordMap = new Map();
@@ -100,8 +100,8 @@ const findIntersections = wires => {
  * Returns the lowest value from the named property among the given array of
  * intersections.
  *
- * @param {Array} intersections - the intersection objects
- * @param {string} prop - one of `'manhattan'` or `'steps'` 
+ * @param {Object[]} intersections - the intersection objects
+ * @param {string} prop - one of `'manhattan'` or `'steps'`
  * @returns {number} - the lowest value
  */
 const findLowest = (intersections, prop) => {
@@ -114,7 +114,7 @@ const findLowest = (intersections, prop) => {
  * Parses a single line of input into an array of wire segments.
  *
  * @param {string} line - the input line
- * @returns {Array} - an array of wire segments
+ * @returns {Object[]} - an array of wire segments
  */
  const parseWire = line => {
   let coords = [ ...ORIGIN ];
@@ -129,6 +129,7 @@ const findLowest = (intersections, prop) => {
  * in that direction.
  *
  * @param {string} token - the token to parse
+ * @param {number[]} coords - the current coordinates
  * @returns {Object} - the wire segment
  */
 const parseToken = token => {

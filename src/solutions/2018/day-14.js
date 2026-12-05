@@ -54,7 +54,7 @@ const SEED_RECIPES = [ 3, 7 ];
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - which part of the puzzle to solve
- * @returns {Array|string|number} - the puzzle answer(s)
+ * @returns {[ number, string ]|string|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const answers = run(SEED_RECIPES, input);
@@ -65,7 +65,7 @@ module.exports = (input, part) => {
  * Finds and returns both answers to the puzzle as described in the module
  * documentation.
  *
- * @param {Array} seed - the starting recipes
+ * @param {number[]} seed - the starting recipes
  * @param {string} input - the puzzle input
  * @returns {any[]} - the puzzle answers
  */
@@ -107,11 +107,11 @@ const run = (seed, input) => {
     if (!part2) {
       newRecipes.forEach((recipe, i) => {
         tail.push(recipe);
-  
+
         if (tail.length > part2sequence.length) {
           tail.shift();
         }
-  
+
         if (arraysEqual(tail, part2sequence)) {
           const offset = newRecipes.length - i - 1;
           part2 = recipes.size - part2sequence.length - offset;

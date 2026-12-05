@@ -11,7 +11,7 @@ const TURN_LIMITS = [ 2020, 30000000 ];
  * some of the previous solutions, but it still solves in a reasonable amount
  * of time. This one isn't as hard as some of the previous ones, but there are
  * some little things that can trip you up if you're not careful:
- * 
+ *
  * - If you try to store the last times numbers were spoken in an array, it can
  *   really slow down your solution. A `Map` works better: use the number being
  *   spoken as the key, and store under it the last turn it was spoken.
@@ -21,7 +21,7 @@ const TURN_LIMITS = [ 2020, 30000000 ];
  *   be careful to compute the next number to be spoken _before_ you overwrite
  *   the previous number's last spoken index. Otherwise, you'll just get a
  *   string of `1`s.
- * 
+ *
  * This puzzle doesn't substantially change the problem in part 2: instead of
  * providing the 2,020th number, you have to provide the 30,000,000th. If you
  * haven't done anything too slow, you can do part two with essentially no code
@@ -49,7 +49,7 @@ module.exports = (input, n) => {
 /**
  * Finds the `n`th term in the sequence, using the given starting numbers.
  *
- * @param {Array} input - the starting numbers
+ * @param {number[]} input - the starting numbers
  * @param {number} n
  * @returns {number} - the `n`th term
  */

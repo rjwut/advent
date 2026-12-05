@@ -74,11 +74,11 @@ module.exports = input => {
  * Parses the instruction from the given line. The object has the following
  * properties:
  *
- * - `target` (`string`): The name of the wire whose value is to be set
- * - `dependencies` (`Array<string>`): The names of any wires whose values must
+ * - `target: string`: The name of the wire whose value is to be set
+ * - `dependencies: string[]`: The names of any wires whose values must
  *   already be set before the value of the `target` wire can be set
- * - `args` (`Array<string|number>`): The arguments used by this instruction
- * - `apply` (`Function`): The function which executes this instruction
+ * - `args: (string|number)[]`: The arguments used by this instruction
+ * - `apply: Function`: The function which executes this instruction
  *
  * @param {string} line - an instruction line
  * @returns {Object} - the corresponding instruction object

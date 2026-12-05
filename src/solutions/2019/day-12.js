@@ -112,7 +112,7 @@ const parse = input => {
     const kinetic = add(moon.vel.map(Math.abs));
     return potential * kinetic;
   };
-  
+
   return {
     /**
      * Runs a single step of the simulation.
@@ -145,7 +145,7 @@ const parse = input => {
     /**
      * Returns the state of each axis in the system.
      *
-     * @returns {Array} - the axis states
+     * @returns {string[]} - the axis states
      */
     getAxisStates: () => AXIS_INDEXES.map(getAxisState),
   }

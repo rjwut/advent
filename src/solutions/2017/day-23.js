@@ -39,7 +39,7 @@ const part1 = input => {
   const vm = new DuetVm();
   vm.load(input);
   let mulCount = 0;
-  vm.on('prestep', () => {
+  vm.on(DuetVm.Event.PRESTEP, () => {
     const instruction = vm.program.get(vm.ip);
 
     if (instruction?.opcode === 'mul') {

@@ -80,7 +80,7 @@ module.exports = input => {
  * victory and negative for a defeat. If the battle is a stalemate, this
  * function returns `null`.
  *
- * @param {Array} groups - the `Group`s to battle (which will be cloned before
+ * @param {Group[]} groups - the `Group`s to battle (which will be cloned before
  * the battle starts)
  * @param {number} [boost=0] - the boost to apply to units' attack power
  * @returns {number|null} - the margin of victory (or defeat if the return
@@ -136,7 +136,7 @@ const fight = (groups, boost = 0) => {
 /**
  * Determines whether one faction has been eliminated.
  *
- * @param {Array} survivors - the surviving `Group`s
+ * @param {Group[]} survivors - the surviving `Group`s
  * @returns {boolean} - `true` if the battle is over; `false` otherwise
  */
 const battleOver = survivors => {

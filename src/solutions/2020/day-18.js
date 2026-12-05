@@ -86,9 +86,9 @@ const ORDER_OF_OPERATIONS = [
  *      / \
  *     4   5
  * ```
- * 
+ *
  * We can recursively construct the tree by following these steps:
- * 
+ *
  * 1. If the expression has only one token, it is a number; return a number
  *    node containing that value and skip the remaining steps.
  * 2. Find the lowest-priority operator. This is identified as follows:
@@ -106,12 +106,12 @@ const ORDER_OF_OPERATIONS = [
  * 7. Set the `left` and `right` properties of the operator node to the return
  *    values from the recursions.
  * 8. Return the operator node.
- * 
+ *
  * ## Evaluating the Binary Expression Tree
  *
  * Now that we have the tree, we can evaluate it. To do this, we follow these
  * steps, starting at the root node of the tree:
- * 
+ *
  * 1. If the node is a number, just return that number and skip the remaining
  *    steps.
  * 2. Recurse on the `left` and `right` nodes. Each of these will return a
@@ -134,10 +134,10 @@ module.exports = input => {
 };
 
 /**
- * Parses the input in to an array of token lists.
+ * Parses the input into an array of token lists.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - array of token lists
+ * @returns {(string|number)[][]} - array of token lists
  */
 const parse = input => split(input).map(parseLine);
 
@@ -145,7 +145,7 @@ const parse = input => split(input).map(parseLine);
  * Parses a single line into a token list.
  *
  * @param {string} line - the input line
- * @returns {Array} - the resulting token list
+ * @returns {(string|number)[]} - the resulting token list
  */
 const parseLine = line => Array.from(line.matchAll(TOKEN_REGEXP))
   .map(match => match[0])
@@ -154,7 +154,7 @@ const parseLine = line => Array.from(line.matchAll(TOKEN_REGEXP))
 /**
  * Solve a single token list.
  *
- * @param {Array} tokens - the list of tokens 
+ * @param {(string|number)[]} tokens - the list of tokens
  * @param {Object} priorities - an operator priority dictionary
  * @returns {number} - the evaluated expression value
  */
@@ -167,12 +167,12 @@ const solve = (tokens, priorities) => evaluate(buildTree(tokens, priorities));
  * - Parentheses override all other priorities.
  * - The operator with the higher priority value in the dictionary wins.
  * - The left operator wins.
- * 
+ *
  * Each tree node has a `type` (either `'operator'` or `'number'`) and a
  * `value` (the number or operator at that node). If it's an operator, it will
  * also have a `left` node and a `right` node.
- * 
- * @param {Array} tokens - the list of tokens
+ *
+ * @param {(string|number)[]} tokens - the list of tokens
  * @param {Object} priorities - an operator priority dictionary
  * @returns {Object} - the root of the expression tree
  */
@@ -213,7 +213,7 @@ const evaluate = node => {
  * Returns the index of the lowest priority operator in the given array of
  * tokens.
  *
- * @param {Array} tokens - the list of tokens to search
+ * @param {(string|number)[]} tokens - the list of tokens to search
  * @param {Object} priorities - an operator priority dictionary
  * @returns {number} - the index of the lowest priority operator
  */
@@ -246,8 +246,8 @@ const findLowestPriorityOperator = (tokens, priorities) => {
  * Determines whether the entire expression in the given token array is wrapped
  * in parentheses, and if so, strips them off.
  *
- * @param {Array} tokens - the token array
- * @returns {Array} - the stripped token array
+ * @param {(string|number)[]} tokens - the token array
+ * @returns {(string|number)[]} - the stripped token array
  */
 const stripUnneededParentheses = tokens => {
   do {

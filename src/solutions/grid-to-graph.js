@@ -83,7 +83,7 @@ const DIRECTIONS = [
  * The returned `Map` contains each node in the graph keyed under their
  * respective IDs.
  *
- * @param {string|Array} grid - the grid to convert to a graph
+ * @param {string|string[][]} grid - the grid to convert to a graph
  * @param {Object} [options] - the options object
  * @returns {Map} - the resulting graph
  */

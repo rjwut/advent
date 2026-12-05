@@ -91,11 +91,11 @@ module.exports = input => {
 /**
  * Parses the puzzle input. The output is an object with two properties:
  *
- * - `molecule` (`Array<string>`): The elements in the target molecule
- * - `rules` (`Array<Object>`): The replacement rules, where each rule is an
+ * - `molecule: string[]`: The elements in the target molecule
+ * - `rules: Object[]`: The replacement rules, where each rule is an
  *   object with two properties:
- *   - `input` (`string`): The element being replaced
- *   - `output` (`Array<string>`): The replacement elements
+ *   - `input: string`: The element being replaced
+ *   - `output: string[]`: The replacement elements
  *
  * @param {string} input - the puzzle input
  * @returns {Object} - parsing results as described above

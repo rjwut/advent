@@ -50,10 +50,12 @@ const Util = {
    * 2. The index of the element
    * 3. The `Iterable` from which the element came
    *
+   * TODO Replace with native `Map.groupBy()`, since that's a thing now
+   *
    * @param {Iterable} iterable - the elements to group
    * @param {Function} keyFn - a function that returns the group key for the
    * element passed into it
-   * @returns {Map<*, Array>} - the groups
+   * @returns {Map<any, any[]>} - the groups
    */
   group: (iterable, keyFn) => {
     const groups = new Map();

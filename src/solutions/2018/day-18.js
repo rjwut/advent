@@ -42,7 +42,7 @@ const CELL_REGEXP = /[.|#]/gm;
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part to compute
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const getResourceValue = parse(input);

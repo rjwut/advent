@@ -20,7 +20,7 @@ module.exports = input => {
 /**
  * Computes the answer to a part of the puzzle.
  *
- * @param {*} input - the puzzle input (parsed as JSON)
+ * @param {any} input - the puzzle input (parsed as JSON)
  * @param {boolean} skipRed - whether to skip `Object`s containing a property
  * with the value `'red'`
  * @returns {number} - the sum of all selected numeric values found in the
@@ -45,7 +45,7 @@ const compute = (input, skipRed) => {
  *    values is `'red'`, an array of its values will be returned.
  * 5. In any other case, `coerce()` returns `0`.
  *
- * @param {*} input - the input value to coerce
+ * @param {any} input - the input value to coerce
  * @param {boolean} skipRed - whether to skip `Object`s containing a property
  * with the value `'red'`
  * @returns {number|array} - the coerced value

@@ -9,7 +9,7 @@ const CLAIM_REGEXP = /^#(?<id>\d+) @ (?<x>\d+),(?<y>\d+): (?<w>\d+)x(?<h>\d+)$/g
  * the area of the union of those intersections. To simplify the discussion of
  * the algorithm, I will use only three claims in one dimension rather than
  * two. Here they are, each shown separately:
- * 
+ *
  * ```txt
  *       Claim A  ----AAAAAAAAAAAA-------  size = 12
  *       Claim B  --------BBBBBBBBBB-----  size = 10
@@ -134,7 +134,7 @@ module.exports = input => {
  * Parses the input into an array of `Claim` objects.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the `Claim`s
+ * @returns {Claim[]} - the `Claim`s
  */
 const parse = input => [ ...input.matchAll(CLAIM_REGEXP) ]
   .map(match => new Claim(match));
@@ -142,7 +142,7 @@ const parse = input => [ ...input.matchAll(CLAIM_REGEXP) ]
 /**
  * Computes the total area of the union of all the `Claim`s' intersections.
  *
- * @param {Array} claims - the `Claim`s 
+ * @param {Claim[]} claims - the `Claim`s
  * @returns {number} - the answer to part one
  */
 const part1 = claims => {
@@ -196,7 +196,7 @@ const part1 = claims => {
 /**
  * Returns the ID of the one `Claim` that doesn't intersect with any other.
  *
- * @param {Array} claims - the `Claim`s 
+ * @param {Claim[]} claims - the `Claim`s
  * @returns {number} - the answer to part two
  */
 const part2 = claims => claims.find(claim => !claim.overlaps).id;
@@ -282,7 +282,7 @@ class Rectangle {
    * coefficient of the new `Rectangle`.
    *
    * @param {Rectangle} that - the other `Rectangle`
-   * @param {Rectangle} areaCoefficient - the area coefficient to use
+   * @param {number} areaCoefficient - the area coefficient to use
    * @returns {Rectangle|null} - the intersection, or `null` if there is none
    */
   intersection(that, areaCoefficient = 1) {
@@ -328,7 +328,7 @@ class Claim extends Rectangle {
   /**
    * Constructs a new `Claim` from a `RegExp` match.
    *
-   * @param {Array} match - a single match against `CLAIM_REGEXP`
+   * @param {Object[]} match - a single match against `CLAIM_REGEXP`
    */
   constructor(match) {
     const x = parseInt(match.groups.x, 10)

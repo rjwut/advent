@@ -120,7 +120,7 @@ const POSITION_SORT = (a, b) => a.y === b.y ? a.x - b.x : a.y - b.y;
  * Part one just wants to know where the first crash happens, so we just call
  * `step()` until it returns a non-empty array. The first entry in that array
  * is the location of the crash.
- * 
+ *
  * For part two, we immediately remove the crashed carts and continue the
  * simulation, so a cart can't run into the wreckage of a previous crash. This
  * means that every crash always involves exactly two carts. Since the input
@@ -183,7 +183,7 @@ const parse = input => {
   /**
    * Executes a single tick of the simulation.
    *
-   * @returns {Array} - the locations of any crashes
+   * @returns {Object[]} - the locations of any crashes
    */
   const tick = () => {
     carts.sort(POSITION_SORT);
@@ -234,7 +234,7 @@ const parse = input => {
   /**
    * Returns any surviving carts.
    *
-   * @returns {Array} - the surviving carts
+   * @returns {Object[]} - the surviving carts
    */
   const getLiveCarts = () => carts;
 

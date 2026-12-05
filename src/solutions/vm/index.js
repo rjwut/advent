@@ -1,12 +1,54 @@
 const { EventEmitter } = require('events');
 const DefaultParser = require('./parser.default');
 
-const IP_INCREMENT_VALUES = new Set([ 'never', 'unchanged', 'always' ]);
+const Event = Object.freeze({
+  BLOCKED: 'blocked',
+  OUTPUT: 'output',
+  POSTOP: 'postop',
+  POSTSTEP: 'poststep',
+  PREOP: 'preop',
+  PRESTEP: 'prestep',
+  TERMINATED: 'terminated',
+  UNBLOCKED: 'unblocked',
+});
+const IpIncrement = Object.freeze({
+  NEVER: 'never',
+  UNCHANGED: 'unchanged',
+  ALWAYS: 'always',
+});
+const State = Object.freeze({
+  READY: 'ready',
+  RUNNING: 'running',
+  BLOCKED: 'blocked',
+  TERMINATED: 'terminated',
+});
+const IP_INCREMENT_VALUES = new Set(Object.values(IpIncrement));
 
 /**
  * A class for virtual machines. See [README.md](README.md) for details.
  */
 class Vm extends EventEmitter {
+  /**
+   * @returns {Object} - an enum-like object representing the possible VM event names
+   */
+  static get Event() {
+    return Event;
+  }
+
+  /**
+   * @returns {Object} - an enum-like object representing the possible IP increment modes
+   */
+  static get IpIncrement() {
+    return IpIncrement;
+  }
+
+  /**
+   * @returns {Object} - an enum-like object representing the possible VM states
+   */
+  static get State() {
+    return State;
+  }
+
   #options;
   #ip;
   #registers;
@@ -20,13 +62,15 @@ class Vm extends EventEmitter {
 
   /**
    * Creates a new `Vm`.
+   *
+   * @param {Object} options - the options for the VM
    */
   constructor(options) {
     super();
     this.#options = {
       bigint: false,
       bindIp: undefined,
-      ipIncrement: 'unchanged',
+      ipIncrement: IpIncrement.UNCHANGED,
       parser: new DefaultParser(),
       registerNames: undefined,
       throwUnheardErrors: true,
@@ -52,7 +96,7 @@ class Vm extends EventEmitter {
     });
     this.#input = [];
     this.#output = [];
-    this.#state = 'ready';
+    this.#state = State.READY;
     this.#error = null;
     this.#patches = new Map();
   }
@@ -61,7 +105,7 @@ class Vm extends EventEmitter {
    * Loads the given source program. The source can be any value that can be parsed by the `Vm`'s
    * parser. Successfully loading a program will also cause the `Vm` to reset.
    *
-   * @param {*} source - the program to load
+   * @param {any} source - the program to load
    * @throws {Error} - if the program failed to parse
    */
   load(source) {
@@ -72,10 +116,12 @@ class Vm extends EventEmitter {
   /**
    * Returns the VM state, which is one of the following:
    *
-   * - `'ready'`: The VM is ready to execute instructions.
-   * - `'running'`: The VM is currently executing.
-   * - `'blocked'`: The VM is blocked on input.
-   * - `'terminated'`: The VM has terminated.
+   * - `Vm.State.READY`: The VM is ready to execute instructions.
+   * - `Vm.State.RUNNING`: The VM is currently executing.
+   * - `Vm.State.BLOCKED`: The VM is blocked on input.
+   * - `Vm.State.TERMINATED`: The VM has terminated.
+   *
+   * An enum-like object representing these states is available at `Vm.State`.
    *
    * @returns {string} - the current state
    */
@@ -226,16 +272,16 @@ class Vm extends EventEmitter {
    * @throws {TypeError} - if the value is not an integer
    */
   enqueueInput(value) {
-    if (this.#state === 'terminated') {
+    if (this.#state === State.TERMINATED) {
       throw new Error('Program already terminated');
     }
 
     this.#input.push(this.#coerceValue(value));
-    const unblocked = this.#state === 'blocked';
-    this.#state = 'ready';
+    const unblocked = this.#state === State.BLOCKED;
+    this.#state = State.READY;
 
     if (unblocked) {
-      this.emit('unblocked');
+      this.emit(Event.UNBLOCKED);
     }
   }
 
@@ -247,19 +293,19 @@ class Vm extends EventEmitter {
    * @throws {Error} - if the program is terminated or we're already blocked on input
    */
   readInput() {
-    if (this.#state === 'terminated') {
+    if (this.#state === State.TERMINATED) {
       throw new Error('Program already terminated');
     }
 
-    if (this.#state === 'blocked') {
+    if (this.#state === State.BLOCKED) {
       throw new Error('VM is blocked on input');
     }
 
     if (this.#input.length) {
       return this.#input.shift();
     } else {
-      this.#state = 'blocked';
-      this.emit('blocked');
+      this.#state = State.BLOCKED;
+      this.emit(Event.BLOCKED);
     }
   }
 
@@ -271,15 +317,15 @@ class Vm extends EventEmitter {
    * @throws {TypeError} - if `value` is not an integer
    */
   output(value) {
-    if (this.#state === 'terminated') {
+    if (this.#state === State.TERMINATED) {
       throw new Error('Program already terminated');
     }
 
-    if (this.#state === 'blocked') {
+    if (this.#state === State.BLOCKED) {
       throw new Error('VM is blocked on input');
     }
 
-    this.emit('output', this.#coerceValue(value));
+    this.emit(Event.OUTPUT, this.#coerceValue(value));
     this.#output.push(value);
   }
 
@@ -316,15 +362,15 @@ class Vm extends EventEmitter {
   /**
    * Advances execution by one instruction.
    *
-   * @throws {Error} - if `Vm.state` is `'terminated'` or `'blocked'`
+   * @throws {Error} - if `Vm.state` is `Vm.State.TERMINATED` or `Vm.State.BLOCKED`
    */
   step() {
     this.#assertCanRun();
-    this.#state = 'running';
+    this.#state = State.RUNNING;
     this.#step();
 
-    if (this.#state === 'running') {
-      this.#state = 'ready';
+    if (this.#state === State.RUNNING) {
+      this.#state = State.READY;
     }
   }
 
@@ -333,11 +379,11 @@ class Vm extends EventEmitter {
    */
   run() {
     this.#assertCanRun();
-    this.#state = 'running';
+    this.#state = State.RUNNING;
 
     do {
       this.#step();
-    } while(this.#state === 'running');
+    } while(this.#state === State.RUNNING);
   }
 
   /**
@@ -345,11 +391,11 @@ class Vm extends EventEmitter {
    * resumed by invoking `step()` or `run()`.
    */
   halt() {
-    if (this.#state !== 'running') {
+    if (this.#state !== State.RUNNING) {
       throw new Error('Can\'t halt when not running');
     }
 
-    this.#state = 'ready';
+    this.#state = State.READY;
   }
 
   /**
@@ -358,11 +404,11 @@ class Vm extends EventEmitter {
    * @param {Error} [error] - the `Error` to report, if any
    */
   terminate(error) {
-    this.#state = 'terminated';
+    this.#state = State.TERMINATED;
     this.#error = error ?? null;
-    this.emit('terminated', error);
+    this.emit(Event.TERMINATED, error);
 
-    if (error && this.#options.throwUnheardErrors && !this.listenerCount('terminated')) {
+    if (error && this.#options.throwUnheardErrors && !this.listenerCount(Event.TERMINATED)) {
       throw error;
     }
   }
@@ -397,7 +443,7 @@ class Vm extends EventEmitter {
     this.#ip = 0;
     this.#input = [];
     this.#output = [];
-    this.#state = 'ready';
+    this.#state = State.READY;
     this.#error = null;
   }
 
@@ -424,7 +470,7 @@ class Vm extends EventEmitter {
    * first.
    */
   #step() {
-    this.emit('prestep');
+    this.emit(Event.PRESTEP);
     const ip = this.ip;
 
     if (ip < 0 || ip >= this.#program.length) {
@@ -439,19 +485,19 @@ class Vm extends EventEmitter {
       if (patch) {
         patch(this);
       } else {
-        this.emit('preop');
+        this.emit(Event.PREOP);
         this.#program.execute(this, ip);
-        this.emit('postop');
+        this.emit(Event.POSTOP);
       }
 
       // Determine whether we should increment the instruction pointer.
-      if (this.#state === 'running' && this.#options.ipIncrement !== 'never') {
-        if (this.#options.ipIncrement === 'always' || this.ip === ip) {
+      if (this.#state === State.RUNNING && this.#options.ipIncrement !== IpIncrement.NEVER) {
+        if (this.#options.ipIncrement === IpIncrement.ALWAYS || this.ip === ip) {
           this.ip++;
         }
       }
 
-      this.emit('poststep');
+      this.emit(Event.POSTSTEP);
     } catch (error) {
       this.terminate(error);
     }
@@ -461,15 +507,15 @@ class Vm extends EventEmitter {
    * @throws {Error} - if the `Vm` can't run right now.
    */
   #assertCanRun() {
-    if (this.#state === 'terminated') {
+    if (this.#state === State.TERMINATED) {
       throw new Error('Program has already terminated');
     }
 
-    if (this.#state === 'blocked') {
+    if (this.#state === State.BLOCKED) {
       throw new Error('VM is blocked on input');
     }
 
-    if (this.#state === 'running') {
+    if (this.#state === State.RUNNING) {
       throw new Error('Program is already running');
     }
   }

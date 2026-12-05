@@ -75,7 +75,7 @@ const CUBE_SORT = (a, b) => {
  * intersection between the two.
  *
  * Scenario #1:
- * 
+ *
  * ```txt
  * ......a..bbbbbbb
  * .....aaa.bbbbbbb
@@ -87,7 +87,7 @@ const CUBE_SORT = (a, b) => {
  * .....aaa........
  * ......a.........
  * ```
- * 
+ *
  * One or more of the diamond's vertices are inside the square. This is easy
  * enough to figure out: if all the vertex's coordinates fall within the
  * corresponding coordinate range of the square, it's inside.
@@ -149,7 +149,7 @@ module.exports = input => {
  * Computes the number of nanobots in range of the nanobot with the largest
  * range (the answer to part one).
  *
- * @param {Array} nanobots - the nanobots
+ * @param {Object[]} nanobots - the nanobots
  * @returns {number} - the answer to part one
  */
 const part1 = nanobots => {
@@ -163,7 +163,7 @@ const part1 = nanobots => {
  * Computes the Manhattan distance between the origin and the point that is in
  * range of the most nanobots (the answer to part two).
  *
- * @param {Array} nanobots - the nanobots
+ * @param {Object[]} nanobots - the nanobots
  * @returns {number} - the answer to part two
  */
 const part2 = nanobots => {
@@ -203,7 +203,7 @@ const part2 = nanobots => {
  * - has sides whose lengths are a power of 2
  * - completely contains the ranges of all nanobots
  *
- * @param {Array} nanobots - the nanobots
+ * @param {Object[]} nanobots - the nanobots
  * @returns {Object} - the containing cube
  */
 const findStartingCube = nanobots => {
@@ -221,7 +221,7 @@ const findStartingCube = nanobots => {
  * Finds the largest absolute coordinate value of any vertex of any nanobot's
  * range.
  *
- * @param {Array} nanobots - the nanobots
+ * @param {Object[]} nanobots - the nanobots
  * @returns {number} - the largest absolute coordinate value of any nanobot's
  * vertices
  */
@@ -265,7 +265,7 @@ class Nanobot {
   /**
    * Determines whether the given point is in this nanobot's range.
    *
-   * @param {Array} point - the point to check
+   * @param {number[]} point - the point to check
    * @returns {boolean} - `true` if it's in range; `false` otherwise
    */
   inRange(point) {
@@ -291,7 +291,7 @@ class Cube {
    *
    * @param {number[]} coords - the vertex that anchors this `Cube`
    * @param {number} size - the length of this `Cube`'s sides
-   * @param {Array} [nanobots] - the nanobots to check for intersections 
+   * @param {Object[]} [nanobots] - the nanobots to check for intersections
    */
   constructor(coords, size, nanobots) {
     this.coords = coords;
@@ -369,7 +369,7 @@ class Cube {
   /**
    * Determines whether the given point is contained by this `Cube`.
    *
-   * @param {Array} point - the point to check
+   * @param {number[]} point - the point to check
    * @returns {boolean} - `true` if it's inside the `Cube`; `false` otherwise
    */
   contains(point) {
@@ -383,8 +383,8 @@ class Cube {
    * `Cube`s will compute their intersections with the ranges of the given
    * `Nanobot`s.
    *
-   * @param {Array} nanobots - the `Nanobot`s to check for intersections
-   * @returns {Array} - the eight `Cube`s
+   * @param {Object[]} nanobots - the `Nanobot`s to check for intersections
+   * @returns {Cube[]} - the eight `Cube`s
    */
   split(nanobots) {
     const [ x, y, z ] = this.coords;
@@ -404,7 +404,7 @@ class Cube {
    * Counts the number of intersections this `Cube` has with the ranges of the
    * given `Nanobot`s, and stores the result in `this.intersections`.
    *
-   * @param {Array} nanobots - the `Nanobot`s to check for intersections
+   * @param {Object[]} nanobots - the `Nanobot`s to check for intersections
    */
   #countIntersections(nanobots) {
     this.intersections = nanobots.reduce((count, nanobot) => count + (this.#intersects(nanobot) ? 1 : 0), 0);
@@ -429,11 +429,11 @@ class Cube {
     if (nanobot.inRange(this.center)) {
       return true;
     }
-  
+
     if (nanobot.vertices.some(vertex => this.contains(vertex))) {
       return true;
     }
-  
+
     return this.vertices.some(vertex => nanobot.inRange(vertex));
   }
 }

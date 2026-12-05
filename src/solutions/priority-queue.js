@@ -68,7 +68,7 @@ class PriorityQueue {
    * Dequeues the element with the highest priority from the queue. If the queue is empty, this
    * method returns `undefined`.
    *
-   * @returns {*} - the dequeued element, if any
+   * @returns {any} - the dequeued element, if any
    */
   dequeue() {
     if (this.#heap.length === 1) {
@@ -108,7 +108,7 @@ class PriorityQueue {
    * empty or the element does not pass the predicate, this method returns `undefined`.
    *
    * @param {Function} predicate - the predicate to use to test the next element
-   * @returns {*} - the dequeued element, or `undefined` if no element was dequeued
+   * @returns {any} - the dequeued element, or `undefined` if no element was dequeued
    */
   dequeueIf(predicate) {
     if (this.#heap.length === 1 || !predicate(this.#heap[1])) {
@@ -121,7 +121,7 @@ class PriorityQueue {
   /**
    * Enqueues the given element into the queue.
    *
-   * @param {*} element - the element to enqueue
+   * @param {any} element - the element to enqueue
    * @throws {TypeError} - if `element` is `undefined`
    * @throws {Error} - if the comparator function throws an error
    */
@@ -151,7 +151,7 @@ class PriorityQueue {
    * Returns the highest priority element that matches the given predicate.
    *
    * @param {Function} predicate - the predicate to use to test the elements
-   * @returns {*} - the found element, or `undefined` if no matching element is found
+   * @returns {any} - the found element, or `undefined` if no matching element is found
    */
   find(predicate) {
     for (const element of this) {
@@ -167,7 +167,7 @@ class PriorityQueue {
    * Returns the element with the highest priority in the queue, without dequeuing it. If the queue
    * is empty, this method returns `undefined`.
    *
-   * @returns {*} - the highest priority element, if any
+   * @returns {any} - the highest priority element, if any
    */
   peek() {
     return this.#heap[1];
@@ -176,7 +176,7 @@ class PriorityQueue {
   /**
    * Removes the given element from the `PriorityQueue` if it exists.
    *
-   * @param {*} element - the element to remove
+   * @param {any} element - the element to remove
    * @returns {boolean} - `true` if the element was removed, `false` if it wasn't present
    */
   remove(element) {

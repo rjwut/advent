@@ -38,7 +38,7 @@ module.exports = input => {
  * Produces a dictionary for looking up distances between locations.
  *
  * @param {string} input - the puzzle input
- * @returns {Map<Map<number>>} - the dictionary
+ * @returns {Map<string, Map<string, number>>} - the dictionary
  */
 const parse = input => {
   const edges = match(input, REGEXP, { distance: Number });
@@ -68,12 +68,12 @@ const parse = input => {
  * Returns the best path. Paths are objects representing search state with the
  * following properties:
  *
- * - `nodes` (`Array<string>`): The names of the locations visited on this
- *   search branch, in the order they were visited
- * - `unvisited` (`Array<string>`): The names of the unvisited locations
- * - `distance` (`number`): The distance travelled so far
+ * - `nodes: string[]`: The names of the locations visited on this search
+ *   branch, in the order they were visited
+ * - `unvisited: string[]`: The names of the unvisited locations
+ * - `distance: number`: The distance travelled so far
  *
- * @param {Map<Map<number>>} graph - stores the locations and distances
+ * @param {Map<string, Map<string, number>>} graph - stores the locations and distances
  * @param {Function} pathSortFn - the comparator function that determines which
  * path is better
  * @param {Object} [state] - the current search state

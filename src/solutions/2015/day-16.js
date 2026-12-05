@@ -66,10 +66,10 @@ module.exports = input => {
  * Parses the input and returns an array of Sue objects, which have the
  * following properties:
  *
- * - `id` (`number`): This Sue's number
- * - `properties` (`Array<Object>`): The known properties for this Sue:
- *   - `key` (`string`): The name of the property
- *   - `value` (`number`): The property value
+ * - `id: number`: This Sue's number
+ * - `properties: Object[]`: The known properties for this Sue:
+ *   - `key: string`: The name of the property
+ *   - `value: number`: The property value
  *
  * @param {string} input - the puzzle input
  * @returns {Object[]} - the Sue objects

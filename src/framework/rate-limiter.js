@@ -29,7 +29,7 @@ class RateLimiter {
    * invoked too soon after the previous request, this method will wait for the rate limit to expire
    * before making the request.
    *
-   * @param {*} resource - the resource to fetch
+   * @param {any} resource - the resource to fetch
    * @param {RequestInit} [options] - fetch options
    * @returns {Promise<Response>} - the HTTP response
    * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch
@@ -83,9 +83,10 @@ class RateLimiter {
   async #waitForRateLimit() {
     return new Promise(resolve => {
       const sinceLastRequest = Date.now() - this.#lastRequestTime;
+      const waitMs = RATE_LIMIT_MS - sinceLastRequest;
 
-      if (sinceLastRequest < RATE_LIMIT_MS) {
-        setTimeout(resolve, RATE_LIMIT_MS - sinceLastRequest);
+      if (waitMs > 0) {
+        setTimeout(resolve, waitMs);
       } else {
         resolve();
       }

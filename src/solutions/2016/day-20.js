@@ -88,7 +88,7 @@ class Range {
 
   /**
    * Constructs a new `Range` from a `RegExp` match.
-   * @param {*} obj
+   * @param {any} obj
    */
   constructor(obj) {
     this.#min = parseInt(obj.min, 10);

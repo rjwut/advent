@@ -7,7 +7,7 @@ const LINE_REGEXP = /^(?<orbitee>\w+)\)(?<orbiter>\w+)$/;
  * the model has a name. All except the object named `COM` are orbiting some
  * other object in the model. Each line in the input describes a single orbital
  * relationship with the following syntax:
- * 
+ *
  * ```
  * <orbitee>)<orbiter>
  * ```
@@ -73,7 +73,7 @@ const buildTree = input => {
    * Finds a path from COM to the named node.
    *
    * @param {string} target - the name of the target node
-   * @returns {Array} - an array of all node names along the path, or `null` if
+   * @returns {string[]|null} - an array of all node names along the path, or `null` if
    * no path exists
    */
   const findPath = targetName => {
@@ -206,7 +206,7 @@ const part2 = tree => {
  * the corresponding node.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the relationships
+ * @returns {Object[]} - the relationships
  */
 const parse = input => split(input).map(line => {
   const match = line.match(LINE_REGEXP);

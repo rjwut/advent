@@ -62,24 +62,24 @@ const FIELD_VALIDATORS = [
  * each line in a passport, we split the line into tokens which take the form
  * `field:value`, split each token on the colon, and build an object with the
  * given properties. So the parser returns an array of passport objects.
- * 
+ *
  * To solve both parts of the puzzle, I wrote a `solve()` function that accepts
  * the array of passports and an object that provides a validation function for
  * each field, and returns the number of valid passports. The
  * `solve()` function filters the given passports down to those who pass a
  * `validate()` function, then returns how many passed.
- * 
+ *
  * The `validate()` function accepts a passport and the field validators
  * object. The properties of the passport are mapped against the validation
  * functions, and returns `true` if all field validations pass. So now all
  * that's left is to write two passport validation objects, one for each part
  * of the puzzle.
- * 
+ *
  * Part one is easy: `cid` should always pass, while the rest should pass if
  * they're not `undefined`. I define an `ANY_VALUE` function that always
  * returns `true`, and an `IS_DEFINED` function that returns `true` only if the
  * value is defined, and part one is solved.
- * 
+ *
  * For part two, `cid` still uses `ANY_VALUE`. The others have more specific
  * validations. The first three fields (`byr`, `iyr`, and `eyr`) expect the
  * value to be a year within a particular range (although the range differs for
@@ -88,19 +88,19 @@ const FIELD_VALIDATORS = [
  * the value as an integer and assert that it falls within the given range.
  * Wrap that test in a function and it can be used for all three of those
  * fields.
- * 
+ *
  * For the `hgt` field, the value is expected to be a valid height, but it must
  * handle both metric (`cm`) and imperial (`in`) units, with different ranges
  * for each. So I first separate the value into two parts, the count and the
  * unit, then test the range depending on the unit specified.
- * 
+ *
  * The fifth field is `hcl` (hair color), where the value must be a hex color
  * string. The regular expression `/^#[0-9a-f]{6}$/` handles that, no problem.
- * 
+ *
  * Unlike hair color, the `ecl` (eye color) field value is one of a fixed set
  * of values, so I can simply check to see if the value in question is included
  * in an array containing all the valid values. Easy.
- * 
+ *
  * The `pid` (passport ID) field expects a string of nine-digits, which is also
  * easily handled with a regular expression (`/^\d{9}$/`). Since we have two
  * fields (`hcl` and `pid`) that can be validated with just a regular
@@ -118,7 +118,7 @@ const FIELD_VALIDATORS = [
 /**
  * Solves a part of the puzzle, using the given field validators.
  *
- * @param {Array} input - the passport objects
+ * @param {Object[]} input - the passport objects
  * @param {Function} fieldValidators - the field validators to use
  * @returns {number} - the puzzle output
  */
@@ -131,7 +131,7 @@ const solve = (input, fieldValidators) => input
  * Generates an array of passport objects from the given input.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the passport objects
+ * @returns {Object[]} - the passport objects
  */
 const readPassportData = input => {
   return split(input, { group: true })
@@ -152,7 +152,7 @@ const readPassportData = input => {
  * validators.
  *
  * @param {Object} passport - a passport object
- * @param {Object} fieldValidators - the field validators to use
+ * @param {Record<string, Function>} fieldValidators - the field validators to use
  * @returns {boolean}
  */
 const validate = (passport, fieldValidators) => Object.entries(fieldValidators)
@@ -181,7 +181,7 @@ const yearInRange = (yearStr, min, max) => {
  * Returns `true` if the given value is defined and passes the indicated
  * regular expression.
  *
- * @param {string} val - the value to test 
+ * @param {string} val - the value to test
  * @param {RegExp} regexp - the regular expression to test the value against
  * @returns {boolean}
  */

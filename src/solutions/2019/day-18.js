@@ -204,8 +204,8 @@ const part1 = input => {
  * Searches the grid for the start location. This is used in part two so that
  * we can overwrite the area around it.
  *
- * @param {Array} grid - the grid
- * @returns {Array} - the coordinates of the start location
+ * @param {string[][]} grid - the grid
+ * @returns {number[]} - the coordinates of the start location
  */
 const findStart = grid => {
   for (let r = 0; r < grid.length; r++) {
@@ -220,7 +220,7 @@ const findStart = grid => {
 /**
  * Overwrites the start area with the modified vault layout.
  *
- * @param {Array} grid - the grid
+ * @param {string[][]} grid - the grid
  */
 const overwriteStart = grid => {
   const start = findStart(grid);
@@ -253,7 +253,7 @@ const overwriteStart = grid => {
  *   - `node`: The node to which the path leads
  *   - `distance`: The total distance of the path
  *   - `requiredKeys`: An array of the keys required to traverse the path
- * @param {string|Array} input - the vault layout
+ * @param {string|string[][]} input - the vault layout
  * @returns {Map} - the vault data structure
  */
 const buildVault = input => {
@@ -279,7 +279,7 @@ const buildVault = input => {
  * - `requiredKeys`: An array of the keys required to traverse the path
  *
  * @param {Object} start - the start node
- * @returns {Array} - the paths to each node
+ * @returns {Object[]} - the paths to each node
  */
 const findKeyPaths = start => {
   const paths = new Map();

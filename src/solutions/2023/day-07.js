@@ -177,7 +177,7 @@ class Hand {
   /**
    * Parses the given input line into a `Hand`.
    *
-   * @param {*} line
+   * @param {any} line
    */
   constructor(line) {
     const [ cards, bid ] = line.split(' ');

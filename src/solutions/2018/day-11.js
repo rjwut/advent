@@ -62,7 +62,7 @@ module.exports = (input, coords, size = 1) => {
 /**
  * Returns the coordinates for the highest power block found for size `3`.
  *
- * @param {Array} sizes - an array containing the highest power block found in
+ * @param {Object[]} sizes - an array containing the highest power block found in
  * each size
  * @returns {string} - the coordinates of the block
  */
@@ -75,7 +75,7 @@ const part1 = sizes => {
  * Returns the coordinates and size for the highest power block found of any
  * size.
  *
- * @param {Array} sizes - an array containing the highest power block found in
+ * @param {Object[]} sizes - an array containing the highest power block found in
  * each size
  * @returns {string} - the coordinates and size of the block
  */
@@ -90,7 +90,7 @@ const part2 = sizes => {
  * Builds the power table, then a summed area table for the power table, then
  * returns an API to perform lookups for both.
  *
- * @param {number} serial - the serial number of the power grid 
+ * @param {number} serial - the serial number of the power grid
  * @returns {Object} - the lookup API
  */
 const buildTable = serial => {

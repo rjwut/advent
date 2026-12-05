@@ -85,7 +85,7 @@ class Battlefield {
   /**
    * Returns the remaining `Unit`s on the battlefield in "reading order."
    *
-   * @returns {Array} - the remaining units
+   * @returns {Unit[]} - the remaining units
    */
   get units() {
     let units = [ ...this.#units.values() ];
@@ -117,7 +117,7 @@ class Battlefield {
    * Returns the remaining `Unit`s that do not belong to the named faction.
    *
    * @param {string} faction - the faction whose enemies should be returned
-   * @returns {Array} - the remaining enemies
+   * @returns {Unit[]} - the remaining enemies
    */
   getEnemies(faction) {
     return [ ...this.#units.values() ]
@@ -128,7 +128,7 @@ class Battlefield {
    * Returns the unoccupied squares adjacent to the given square.
    *
    * @param {Object} square - a square location
-   * @returns {Array} - the adjacent unoccupied squares
+   * @returns {Object[]} - the adjacent unoccupied squares
    */
   getAdjacentSpaces(square) {
     return DIRECTIONS.map(dir => {
@@ -143,7 +143,7 @@ class Battlefield {
    * Returns the enemy `Unit`s that are adjacent to the given `Unit`.
    *
    * @param {Unit} unit - the `Unit` to check
-   * @returns {Array} - the adjacent enemy `Unit`s
+   * @returns {Unit[]} - the adjacent enemy `Unit`s
    */
   getAdjacentEnemies(unit) {
     return DIRECTIONS.map(dir => {

@@ -62,7 +62,7 @@ module.exports = (input, preambleSize = 25) => {
  * Finds the number that does not conform to the pattern described in part one
  * of the puzzle.
  *
- * @param {Array} input - the input numbers
+ * @param {number[]} input - the input numbers
  * @param {number} preambleSize - the size of the preamble
  * @returns {number} - the number that does not conform to the pattern
  */
@@ -80,7 +80,7 @@ const findTargetValue = (input, preambleSize) => {
  * Finds the contiguous set of values from `input` that sums to `target`. Then
  * the minimum and maximum values from that set are summed and returned.
  *
- * @param {Array} input - the values to search
+ * @param {number[]} input - the values to search
  * @param {number} target
  * @param
  */
@@ -102,9 +102,9 @@ const findWeakness = (input, target) => {
  * set must be contiguous, we can break the input array in to smaller arrays to
  * reduce the search space.
  *
- * @param {Array} input - the input values 
+ * @param {number[]} input - the input values
  * @param {number} target - the target sum
- * @returns {Array} - the chunks of the input array
+ * @returns {number[][]} - the chunks of the input array
  */
 const chunkInput = (input, target) => {
   const chunks = [];
@@ -129,9 +129,9 @@ const chunkInput = (input, target) => {
  * Scans the given array of numbers to find a sub-array with a length of at
  * least two that sums to `target`, and returns it if found.
  *
- * @param {Array} chunk - the input chunk to scan
+ * @param {number[]} chunk - the input chunk to scan
  * @param {number} target - the target sum
- * @returns {Array}
+ * @returns {number[]|undefined} - the selected subarray, if found
  */
 const scanChunk = (chunk, target) => {
   const iLimit = chunk.length - 2;
@@ -156,7 +156,7 @@ const scanChunk = (chunk, target) => {
 /**
  * Computes whether any pair of numbers from `numberPool` add up to `sum`.
  *
- * @param {Array} numberPool - the numbers from which to draw terms to add
+ * @param {number[]} numberPool - the numbers from which to draw terms to add
  * @param {number} sum - the desired sum
  * @returns {boolean}
  */
@@ -176,4 +176,4 @@ const findSum = (numberPool, sum) => {
   }
 
   return false;
-}
+};

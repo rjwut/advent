@@ -128,10 +128,10 @@ test('rcv (version 1)', () => {
   vm.load('rcv a');
   vm.run();
   expect(vm.getRegister('a')).toBe(0);
-  expect(vm.state).toBe('blocked');
+  expect(vm.state).toBe(DuetVm.State.BLOCKED);
   expect(() => vm.run()).toThrow('VM is blocked on input');
   vm.enqueueInput(7);
   vm.run();
   expect(vm.getRegister('a')).toBe(7);
-  expect(vm.state).toBe('terminated');
+  expect(vm.state).toBe(DuetVm.State.TERMINATED);
 });

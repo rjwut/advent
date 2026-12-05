@@ -98,7 +98,7 @@ module.exports = (input, options) => {
  * Computes the order in which the steps must be completed if performed by one
  * worker.
  *
- * @param {Array} steps - the steps to be completed
+ * @param {Object[]} steps - the steps to be completed
  * @returns {string} - the concatenated step IDs, in completion order
  */
 const part1 = steps => {
@@ -133,7 +133,7 @@ const part1 = steps => {
  *   Each task will take an additional amount of time based on its ID.
  * - `workerCount` (number): The number of workers
  *
- * @param {Array} steps - the steps to be completed
+ * @param {Object[]} steps - the steps to be completed
  * @param {Object} options - the options for the computation
  * @returns {number} - the elapsed time when the steps are completed
  */
@@ -195,12 +195,12 @@ const part2 = (steps, options) => {
 /**
  * Parses the puzzle input into step objects. Each object has these properties:
  *
- * - `id` (string): The step's ID
- * - `prereqs` (Array): The IDs of the steps that must be completed before this
+ * - `id: string`: The step's ID
+ * - `prereqs: string[]`: The IDs of the steps that must be completed before this
  *   step can be started
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the step objects
+ * @returns {Object[]} - the step objects
  */
 const parse = input => {
   const steps = match(input, REQ_REGEXP)

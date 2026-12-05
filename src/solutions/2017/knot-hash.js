@@ -7,10 +7,10 @@ const DEFAULT_SIZE = 256;
  * Computes the sparse hash using the given lengths array, using the specified
  * number of rounds and circle size.
  *
- * @param {Array} lengths - the lengths to process
+ * @param {number[]} lengths - the lengths to process
  * @param {number} [rounds=256] - the number of rounds to perform
- * @param {number} [size=256] - the size of the circle 
- * @returns {Array} - the resulting sparse hash
+ * @param {number} [size=256] - the size of the circle
+ * @returns {number[]} - the resulting sparse hash
  */
 const computeSparseHash = (lengths, rounds = DEFAULT_ROUNDS, size = DEFAULT_SIZE) => {
   const numbers = new Array(size);
@@ -28,11 +28,11 @@ const computeSparseHash = (lengths, rounds = DEFAULT_ROUNDS, size = DEFAULT_SIZE
       const sequence = circle.sequence(length);
       const index = sequence.indexOf(circle.peek(start));
       circle.splice(length, sequence.reverse());
-  
+
       if (index > 0) {
         circle.rotate(index, start);
       }
-  
+
       circle.rotate(length + skip++);
     }
   }
@@ -43,8 +43,8 @@ const computeSparseHash = (lengths, rounds = DEFAULT_ROUNDS, size = DEFAULT_SIZE
 /**
  * Returns the knot hash for the given input.
  *
- * @param {Array|string} input - the input to hash
- * @returns {Array} - the resulting list
+ * @param {number[]|string} input - the input to hash
+ * @returns {string[]} - the resulting list
  */
 const computeKnotHash = input => {
   if (typeof input === 'string') {

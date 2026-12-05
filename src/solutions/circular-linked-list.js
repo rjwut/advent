@@ -65,7 +65,7 @@ class CircularLinkedList {
    * empty.
    *
    * @param {number} [pointerId=0] - the ID of the pointer to use
-   * @returns {*} - the element at the current pointer position
+   * @returns {any} - the element at the current pointer position
    * @throws {Error} - if `pointerId` is not a valid pointer ID
    */
   peek(pointerId = 0) {
@@ -102,7 +102,7 @@ class CircularLinkedList {
    * found, the pointer will end up in the same position as it was when
    * `seek()` was first called.
    *
-   * @param {*} element - the element to seek
+   * @param {any} element - the element to seek
    * @param {boolean} [reverse=false] - if `true`, seeks through the list
    * backward instead of forward
    * @param {number} [pointerId=0] - the ID of the pointer to move
@@ -139,7 +139,7 @@ class CircularLinkedList {
    * After inserting an element, the pointer is moved to that new element. If
    * the list was empty, all pointers are moved to the new element.
    *
-   * @param {*} element - the element to insert
+   * @param {any} element - the element to insert
    * @param {number} [pointerId=0] - the ID of the pointer to use
    * @throws {Error} - if `pointerId` is not a valid pointer ID
    */
@@ -154,7 +154,7 @@ class CircularLinkedList {
    * After inserting an element, the pointer is moved to that new element. If
    * the list was empty, all pointers are moved to the new element.
    *
-   * @param {*} element - the element to insert
+   * @param {any} element - the element to insert
    * @param {number} [pointerId=0] - the ID of the pointer to use
    * @throws {Error} - if `pointerId` is not a valid pointer ID
    */
@@ -171,7 +171,7 @@ class CircularLinkedList {
    * before the removal, nothing happens and this method returns `undefined`.
    *
    * @param {number} [pointerId=0] - the ID of the pointer to use
-   * @returns {*} - the removed element
+   * @returns {any} - the removed element
    * @throws {Error} - if `pointerId` is not a valid pointer ID
    */
   remove(pointerId = 0) {
@@ -429,7 +429,7 @@ class CircularLinkedList {
    * nodes, and points the pointer with the given ID at it. If the insertion
    * happens while the list is empty, all pointers are moved to the new node.
    *
-   * @param {*} element - the element to insert
+   * @param {any} element - the element to insert
    * @param {Object} before - the node before the new node
    * @param {Object} after - the node after the new node
    * @param {number} pointerId - the ID of the pointer used to insert

@@ -50,15 +50,15 @@ const INFINITE_COST_ENTRY = { cost: Infinity };
  * repeatedly follow the `prev` keys until you arrive back at the start node (where `prev` will be
  * `null`).
  *
- * @param {*} startNode - the starting node from which to perform the search
+ * @param {any} startNode - the starting node from which to perform the search
  * @param {Function} edgeFn - a function which receives a node and returns an array of edge objects
  * adjacent to the node
  * @param {Object} options - search options
  * @param {Function} [options.keyFn] - a function which produces a unique key for each node; if
  * omitted, the nodes themselves are used as keys
- * @param {*} [options.goal] - an optional goal, either the key for a goal node, or a predicate
+ * @param {any} [options.goal] - an optional goal, either the key for a goal node, or a predicate
  * function that returns `true` if the given node represents a goal
- * @returns {Map<*, Object>} - the shortest path to each node from the starting node
+ * @returns {Map<any, Object>} - the shortest path to each node from the starting node
  */
 module.exports = (startNode, edgeFn, options) => {
   options = {

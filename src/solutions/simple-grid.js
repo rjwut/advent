@@ -40,7 +40,7 @@ class SimpleGrid {
    * - `rows` (number): The number of rows in the grid.
    * - `cols` (number): The number of columns in the grid.
    *
-   * @param {*} options - the options object
+   * @param {any} options - the options object
    */
   constructor(options) {
     if (INTERNAL in options) {
@@ -90,7 +90,7 @@ class SimpleGrid {
    *
    * @param {number} r - the row
    * @param {number} c - the column
-   * @returns {*} - the value stored there
+   * @returns {any} - the value stored there
    */
   get(r, c) {
     return this.#grid[this.getIndex(r, c)];
@@ -101,7 +101,7 @@ class SimpleGrid {
    *
    * @param {number} r - the row
    * @param {number} c - the column
-   * @param {*} value - the value to store
+   * @param {any} value - the value to store
    */
   set(r, c, value) {
     this.#grid[this.getIndex(r, c)] = value;
@@ -115,7 +115,7 @@ class SimpleGrid {
    * @param {number} c0 - the column of the region's upper-left corner
    * @param {number} w - the region width
    * @param {number} h - the region height
-   * @param {*} value - the value to populate
+   * @param {any} value - the value to populate
    */
   fill(r0, c0, w, h, value) {
     const r1 = r0 + h;
@@ -131,7 +131,7 @@ class SimpleGrid {
   /**
    * Locates the first instance (in row-major order) of the given value in the grid.
    *
-   * @param {*} value - the value to find
+   * @param {any} value - the value to find
    * @returns {Object|null} - an object with `r` and `c` properties, if found; `null` otherwise
    */
   coordsOf(value) {
@@ -313,7 +313,7 @@ class SimpleGrid {
    * the original `SimpleGrid`'s contents will be shifted by `size` in both directions.
    *
    * @param {number} size - the width of the border in number of cells
-   * @param {*} [fill] - the value to copy into the border cells; defaults to `undefined`
+   * @param {any} [fill] - the value to copy into the border cells; defaults to `undefined`
    * @returns {SimpleGrid} - the new, expanded grid
    */
   expand(size, fill) {
@@ -355,8 +355,8 @@ class SimpleGrid {
    * `callback`. When all cells are iterated, the accumulator value is returned.
    *
    * @param {Function} callback - the callback function
-   * @param {*} initialValue - the first accumulator value
-   * @returns {*} - the final accumulator value
+   * @param {any} initialValue - the first accumulator value
+   * @returns {any} - the final accumulator value
    */
   reduce(callback, initialValue) {
     let acc = initialValue;

@@ -83,7 +83,7 @@ module.exports = input => {
  * Parses the input string into an array of instruction objects.
  *
  * @param {string} input - the input string
- * @returns {Array} - the instruction array
+ * @returns {Object[]} - the instruction array
  */
  const parse = input => split(input)
  .map(line => ({
@@ -95,7 +95,7 @@ module.exports = input => {
  * Starting at 0,0 facing east, follows the given instructions and returns the
  * resulting state.
  *
- * @param {Array} instructions - the instruction array
+ * @param {Object[]} instructions - the instruction array
  * @param {Function} interpreter - the function that interprets the instruction
  *   and returns the resulting state
  * @returns {Object}
@@ -112,7 +112,7 @@ const navigate = (instructions, interpreter) => {
  * Interprets the given instruction according to part one's rules, and updates
  * the state object accordingly.
  *
- * @param {Object} state - the state of the ferry 
+ * @param {Object} state - the state of the ferry
  * @param {Object} instruction - the instruction object
  * @returns {Object} - the state object
  */
@@ -147,7 +147,7 @@ const interpreter1 = (state, instruction) => {
  * Interprets the given instruction according to part two's rules, and updates
  * the state object accordingly.
  *
- * @param {Object} state - the state of the ferry 
+ * @param {Object} state - the state of the ferry
  * @param {Object} instruction - the instruction object
  * @returns {Object} - the state object
  */
@@ -158,7 +158,7 @@ const interpreter1 = (state, instruction) => {
     E: (state, value) => MOVE.E(state.waypoint, value),
     W: (state, value) => MOVE.W(state.waypoint, value),
     L: (state, value) => rotateWaypoint(state, (4 - value / 90) % 4),
-    R: (state, value) => rotateWaypoint(state, (value / 90) % 4), 
+    R: (state, value) => rotateWaypoint(state, (value / 90) % 4),
     F: (state, value) => {
       for (let i = 0; i < value; i++) {
         state.ship.x += state.waypoint.x;

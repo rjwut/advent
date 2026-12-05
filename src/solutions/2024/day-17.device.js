@@ -21,7 +21,7 @@ class Device extends Vm {
   constructor() {
     super({
       bigint: true,
-      ipIncrement: 'never',
+      ipIncrement: Vm.IpIncrement.NEVER,
       parser: new DeviceParser(),
       registerNames: [ 'A', 'B', 'C' ],
     });

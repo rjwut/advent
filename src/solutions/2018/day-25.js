@@ -19,7 +19,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * [ 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J' ]
- * 
+ *
  * // Constellations
  * []
  * ```
@@ -31,7 +31,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * [ 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J' ]
- * 
+ *
  * // Constellations
  * [
  *   [ 'A' ],
@@ -48,7 +48,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * [ 'B', 'C', 'E', 'F', 'G', 'H', 'J' ]
- * 
+ *
  * // Constellations
  * [
  *   [ 'A', 'D', 'I' ],
@@ -63,7 +63,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * [ 'B', 'E', 'F', 'G', 'H', 'J' ]
- * 
+ *
  * // Constellations
  * [
  *   [ 'A', 'D', 'I', 'C' ],
@@ -80,7 +80,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * [ 'B', 'E', 'F', 'H', 'J' ]
- * 
+ *
  * // Constellations
  * [
  *   [ 'A', 'D', 'I', 'C', 'G' ],
@@ -95,7 +95,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * [ 'E', 'F', 'H', 'J' ]
- * 
+ *
  * // Constellations
  * [
  *   [ 'A', 'D', 'I', 'C', 'G' ],
@@ -111,7 +111,7 @@ const MAX_DISTANCE = 3;
  * ```js
  * // Ungrouped points
  * []
- * 
+ *
  * // Constellations
  * [
  *   [ 'A', 'D', 'I', 'C', 'G' ],
@@ -142,8 +142,8 @@ module.exports = input => {
  * point in the given array. Those points will be removed from that array and
  * returned as a separate array.
  *
- * @param {Array} points - the points that could be part of the constellation
- * @returns {Array} - the new constellation
+ * @param {number[][]} points - the points that could be part of the constellation
+ * @returns {number[][]} - the new constellation
  */
 const findConstellation = points => {
   const constellation = [ points.shift() ];

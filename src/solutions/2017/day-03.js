@@ -16,7 +16,7 @@ const DIRECTIONS = [
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - which part of the puzzle to solve
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   input = parseInt(input.trim(), 10);

@@ -46,7 +46,7 @@ module.exports = (input, part) => {
  * given phase settings.
  *
  * @param {string} program - the amplifier program
- * @param {Array} phaseSettings - the phase settings to try
+ * @param {number[]} phaseSettings - the phase settings to try
  * @returns {number} - the maximum signal
  */
 const findMaxSignal = (program, phaseSettings) => {
@@ -65,7 +65,7 @@ const findMaxSignal = (program, phaseSettings) => {
  * Returns the signal produced by the given permutation of phase settings.
  *
  * @param {string} program - the amplifier program
- * @param {Array} permutation - the phase settings permutation to try
+ * @param {number[]} permutation - the phase settings permutation to try
  * @returns {number} - the resulting signal
  */
 const tryPermutation = (program, permutation) => {

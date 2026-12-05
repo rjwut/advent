@@ -139,7 +139,7 @@ const runNetwork = (program, nat) => {
    * A function that is passed to the NAT's `onIdle()` method to allow it to
    * send a packet to the computer at address `0`.
    *
-   * @param {Array} packet - the packet to send
+   * @param {number[]} packet - the packet to send
    */
   const sendTo0 = packet => {
     network[0].inputQueue.push(packet);

@@ -53,7 +53,7 @@ module.exports = async (input, skipOcr) => {
  * - `axis` (string): The name of the axis on which the fold is performed
  * - `coord` (number): The coordinate of the fold on that axis
  *
- * @param {*} input 
+ * @param {any} input 
  * @returns 
  */
 const parse = input => {

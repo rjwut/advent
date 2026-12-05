@@ -30,7 +30,7 @@ const ENTRY_REGEX = /^(?<val1>\d+)-(?<val2>\d+) (?<chr>\S): (?<password>\S+)$/;
  * Solves a part of the puzzle, returning the number of valid passwords in the
  * input, using the given validator.
  *
- * @param {Array} input - the puzzle input rows
+ * @param {string[]} input - the puzzle input rows
  * @param {Function} validator - the password validation function to use
  * @returns {number} - the puzzle output
  */

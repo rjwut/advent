@@ -20,7 +20,7 @@ const DuetVm = require('./duetvm');
  *
  * @param {string} input - the puzzle input
  * @param {number} [part] - the part of the puzzle to solve
- * @returns {Array|number} - the puzzle answer(s)
+ * @returns {number[]|number} - the puzzle answer(s)
  */
 module.exports = (input, part) => {
   const parts = [ part1, part2 ];

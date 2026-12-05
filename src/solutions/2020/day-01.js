@@ -23,7 +23,7 @@ module.exports = input => {
 /**
  * Solves a part of the puzzle for the given number of terms to search for.
  *
- * @param {Array} input - the input numbers
+ * @param {number[]} input - the input numbers
  * @param {number} termCount - the number of terms being summed to find the target
  * @returns {number} - the puzzle output
  */
@@ -35,10 +35,10 @@ const solve = (input, termCount) => {
 /**
  * Finds `termCount` terms that equal `TARGET` when summed.
  *
- * @param {Array} input - the array of input numbers
+ * @param {number[]} input - the array of input numbers
  * @param {number} termCount - the number of terms
- * @param {Array} terms - the terms collected so far in this recursive pass
- * @returns {Array} - the found terms
+ * @param {number[]} terms - the terms collected so far in this recursive pass
+ * @returns {number[]} - the found terms
  */
 const find = (input, termCount, terms) => {
   if (terms.length + 1 === termCount) {

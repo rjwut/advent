@@ -3,9 +3,9 @@ const { split } = require('../util');
 /**
  * Comparator for part one: Prefer the stronger bridge.
  *
- * @param {Array} best - the current best bridge
- * @param {Array} current - the bridge currently being considered
- * @returns {Array} - the better of the two bridges
+ * @param {number[][]} best - the current best bridge
+ * @param {number[][]} current - the bridge currently being considered
+ * @returns {number[][]} - the better of the two bridges
  */
 const STRONGER = (best, current) => current.strength > best.strength ? current : best;
 
@@ -13,9 +13,9 @@ const STRONGER = (best, current) => current.strength > best.strength ? current :
  * Comparator for part two: Prefer the longer bridge, then the stronger if
  * they're the same length.
  *
- * @param {Array} best - the current best bridge
- * @param {Array} current - the bridge currently being considered
- * @returns {Array} - the better of the two bridges
+ * @param {number[][]} best - the current best bridge
+ * @param {number[][]} current - the bridge currently being considered
+ * @returns {number[][]} - the better of the two bridges
  */
 const LONGER_THEN_STRONGER = (best, current) => {
   if (best.length === current.length) {

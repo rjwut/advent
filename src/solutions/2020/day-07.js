@@ -184,7 +184,7 @@ module.exports = input => {
  * contain.
  *
  * @param {string} input - the puzzle input
- * @returns {Array} - the resulting rules
+ * @returns {Object[]} - the resulting rules
  */
 const parse = input => match(input, SENTENCE_REGEXP, matchObj => ({
   color: matchObj.color,
@@ -200,7 +200,7 @@ const parse = input => match(input, SENTENCE_REGEXP, matchObj => ({
  * - `bags`: The number of bags you're holding (directly and indirectly) when
  *   you hold a bag of this color.
  *
- * @param {Array} rules - the rules
+ * @param {Object[]} rules - the rules
  * @returns {Object} - the results of the rules
  */
 const computeContents = rules => {
@@ -235,8 +235,8 @@ const computeContents = rules => {
  * - No result entry exists for that bag color in the results object.
  * - All contained bag colors declared by that rule have result entries.
  *
- * @param {Array} queue - the queue to populate
- * @param {Array} rules - the rules
+ * @param {Object[]} queue - the queue to populate
+ * @param {Object[]} rules - the rules
  * @param {Object} results - the results object
  */
 const pushToQueue = (queue, rules, results) => {

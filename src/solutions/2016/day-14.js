@@ -1,18 +1,10 @@
-const crypto = require('crypto');
+const HashGenerator = require('./day-14.generator');
 
 const REGEXP = /(.)\1{2,}/;
+const BATCH_SIZE = 200;
 
 /**
  * # [Advent of Code 2016 Day 14](https://adventofcode.com/2016/day/14)
- *
- * After having a slower implementation for quite some time, I eventually revisited this solution
- * and improved it. It's still slower than I'd like (about 15 seconds on my machine), but a cursory
- * Google search indicates that MD5 hashing in Node
- * [is known to be slow](https://stackoverflow.com/questions/28845659/expected-performance-of-md5-calculation-in-javascript).
- * It may be possible to compensate for this by resorting to worker threads, but I'm adequately
- * convinced that my implementation would be fast if the performance of Node's MD5 implementation
- * were on par with that of other languages. As it is, the performance of my solution has been
- * improved by more than 10×, so I'm content to leave it as is.
  *
  * There are several things that can trip you up with this puzzle:
  *
@@ -67,12 +59,22 @@ const REGEXP = /(.)\1{2,}/;
  *    it may not be the most recent one we verified. Sort the verified key indices, then return the
  *    64th one.
  *
+ * ----
+ *
+ * It's been a long journey getting this solution to work efficiently. MD5 hashing in Node is
+ * slow compared to other languages because `crypto.hash()` is a wrapper around OpenSSL. Nearly 10
+ * years after the puzzle was first released, I've gotten it to perform acceptably through
+ * parallelization using worker threads. I had tried other optimizations such as using a pure JS MD5
+ * implementation to avoid the overhead of `crypto.hash()`'s calls to OpenSSL, and re-using a
+ * `Buffer` for part two's repeated hashes to reduce memory allocations, but these actually resulted
+ * in my solution taking _longer_, so I'm content with my solution as it is.
+ *
  * @param {string} input - the puzzle input
- * @returns {any[]} - the puzzle answers
+ * @returns {Promise<number[]>} - resovles to the puzzle answers
  */
-module.exports = input => {
+module.exports = async input => {
   const salt = input.trim();
-  return [ 1, 2017 ].map(stretch => findKeys(salt, stretch));
+  return Promise.all([ 1, 2017 ].map(stretch => findKeys(salt, stretch)));
 };
 
 /**
@@ -80,67 +82,68 @@ module.exports = input => {
  *
  * @param {string} salt - the salt string
  * @param {number} stretch - the number of times to apply the hash function
- * @returns {number} - the index of the 64th key
+ * @returns {Promise<number>} - the index of the 64th key
  */
-const findKeys = (salt, stretch) => {
-  let index = -1;
-  const unverifiedKeyIndices = new Map();
+const findKeys = async (salt, stretch) => {
+  const generator = new HashGenerator(salt, stretch, BATCH_SIZE);
   let verifiedKeyIndices = [];
-  let latestUnverifiedKeyIndex;
-  let limit = Infinity;
 
-  // Initialize the Map of unverified key indices
-  for (let i = 0; i < 16; i++) {
-    unverifiedKeyIndices.set(i.toString(16), []);
-  }
+  try {
+    const unverifiedKeyIndices = new Map();
+    let latestUnverifiedKeyIndex;
+    let limit = Infinity;
 
-  do {
-    // Generate the hash
-    let hash = salt + ++index;
-
-    for (let i = 0; i < stretch; i++) {
-      hash = crypto.hash('md5', hash);
+    // Initialize the Map of unverified key indices
+    for (let i = 0; i < 16; i++) {
+      unverifiedKeyIndices.set(i.toString(16), []);
     }
 
-    // Check for a triplet
-    const match = hash.match(REGEXP);
+    do {
+      // Generate the hash
+      const hash = await generator.next();
 
-    if (!match) {
-      continue;
-    }
+      // Check for a triplet
+      const match = hash.match(REGEXP);
 
-    const [ matchStr, nibble ] = match;
-    latestUnverifiedKeyIndex = index;
-    let unverifiedKeyIndicesForTriplet = unverifiedKeyIndices.get(nibble);
-
-    if (matchStr.length > 4) {
-      // We've actually found a quint; check for keys that it would verify
-      const oldestIndex = index - 1000;
-      const unexpiredTriplets = unverifiedKeyIndicesForTriplet.filter(
-        tripleIndex => tripleIndex >= oldestIndex
-      );
-
-      for (const tripletIndex of unexpiredTriplets) {
-        // We've got a verified key!
-        verifiedKeyIndices.push(tripletIndex);
-
-        if (verifiedKeyIndices.length === 64) {
-          // We've verified 64 keys, but there might be more with lower indices because their
-          // verifying quints might occur later, so keep searching until we've processed 1000 hashes
-          // after the last unverified key.
-          limit = latestUnverifiedKeyIndex + 1000;
-        }
+      if (!match) {
+        continue;
       }
 
-      // All the previously unverified keys we'd stored for this hex digit are either now verified
-      // or too old; clear the list.
-      unverifiedKeyIndicesForTriplet = [];
-      unverifiedKeyIndices.set(nibble, unverifiedKeyIndicesForTriplet);
-    }
+      const [ matchStr, nibble ] = match;
+      latestUnverifiedKeyIndex = generator.index;
+      let unverifiedKeyIndicesForTriplet = unverifiedKeyIndices.get(nibble);
 
-    // Remember this triplet for future verification.
-    unverifiedKeyIndicesForTriplet.push(index);
-  } while (index < limit);
+      if (matchStr.length > 4) {
+        // We've actually found a quint; check for keys that it would verify
+        const oldestIndex = generator.index - 1000;
+        const unexpiredTriplets = unverifiedKeyIndicesForTriplet.filter(
+          tripleIndex => tripleIndex >= oldestIndex
+        );
+
+        for (const tripletIndex of unexpiredTriplets) {
+          // We've got a verified key!
+          verifiedKeyIndices.push(tripletIndex);
+
+          if (verifiedKeyIndices.length === 64) {
+            // We've verified 64 keys, but there might be more with lower indices because their
+            // verifying quints might occur later, so keep searching until we've processed 1000 hashes
+            // after the last unverified key.
+            limit = latestUnverifiedKeyIndex + 1000;
+          }
+        }
+
+        // All the previously unverified keys we'd stored for this hex digit are either now verified
+        // or too old; clear the list.
+        unverifiedKeyIndicesForTriplet = [];
+        unverifiedKeyIndices.set(nibble, unverifiedKeyIndicesForTriplet);
+      }
+
+      // Remember this triplet for future verification.
+      unverifiedKeyIndicesForTriplet.push(generator.index);
+    } while (generator.index < limit);
+  } finally {
+    await generator.dispose();
+  }
 
   // Sort the verified key indices and return the 64th one.
   return verifiedKeyIndices.sort((a, b) => a - b)[63];

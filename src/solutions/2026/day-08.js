@@ -23,7 +23,7 @@ const INPUT_REGEXP = /Seed: (?<seed>\w+)\nPassword start: (?<start>\d+)\nPasswor
  * sequence. So to find which value of `n` added a character at position `i`, we'd need to find the
  * smallest triangular number that is greater than or equal to `i`, then determine its position in
  * the triangular number sequence. You can solve for this with the inverse triangular number
- * formula, applying the `ceil()` function to account for the fact that `i` may not be a triangular
+ * formula, applying the `ceil()` function to account for the fact that `i` may not be triangular.
  * But first, we have to subtract the length of the seed from `i` so that it will line up with the
  * triangular number sequence:
  *

@@ -8,7 +8,7 @@ const BUTTON_REGEXP = /\[(.+?)\]/g;
  * The first step is to match the text on each button with a regular expression, then convert each
  * to a function which performs the action that button represents on a given display value. These
  * functions are stored in an array. It's important to note that the most the current display value
- * can be increased would be by a `[9]` button, which updates the display to `values * 10 + 9`.
+ * can be increased would be by a `[9]` button, which updates the display to `value * 10 + 9`.
  * Therefore, the display will never have more digits than the number of button presses.
  *
  * We set up an array `states` containing the display states we are going to process, which starts
@@ -31,7 +31,7 @@ const BUTTON_REGEXP = /\[(.+?)\]/g;
  * and to an array that represents the states that will be process in the next pass.
  *
  * At the end of a pass, if we discovered any new states during this pass, we replace `states` with
- * that new array. This continues until we have a pass were no new states are discovered. At that
+ * that new array. This continues until we have a pass where no new states are discovered. At that
  * point, the answers to both parts can be computed simply by summing all the values in
  * `seenWithinThreePresses` and `seen`, respectively.
  *

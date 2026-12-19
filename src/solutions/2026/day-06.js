@@ -28,7 +28,7 @@ const ORIENTATIONS = [
  * elements are the IDs of its neighbors. Then I stored them in a `Map`, with node IDs for keys and
  * arrays of neighbor IDs for values.
  *
- * ## Step 2: Arrange the graph nodes into a grid.the graph nodes into a grid.
+ * ## Step 2: Arrange the graph nodes into a grid.
  *
  * This was the most complex part of the solution:
  *
